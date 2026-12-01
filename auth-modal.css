@@ -1,0 +1,211 @@
+/* ==========================================================================
+   SOLESTOCK - GUEST AUTH MODAL (auth-modal.css)
+   Universal popup for Guest users across all store pages
+   ========================================================================== */
+
+.auth-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.28s;
+}
+
+.auth-modal-backdrop.active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  display: flex !important;
+}
+
+.auth-modal-card {
+  background: #ffffff;
+  border-radius: 22px;
+  width: 100%;
+  max-width: 440px;
+  padding: 38px 32px 32px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  position: relative;
+  text-align: center;
+  transform: translateY(24px) scale(0.96);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(229, 231, 235, 0.8);
+}
+
+.auth-modal-backdrop.active .auth-modal-card {
+  transform: translateY(0) scale(1);
+}
+
+/* Tombol Tutup X */
+.auth-modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f3f4f6;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 2;
+}
+
+.auth-modal-close:hover {
+  background: #e5e7eb;
+  color: #0a0a0a;
+  transform: rotate(90deg);
+}
+
+.auth-modal-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Badge Icon */
+.auth-modal-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #fff3ec;
+  color: #f26a0f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  box-shadow: 0 10px 24px rgba(242, 106, 15, 0.2);
+  border: 2px solid rgba(242, 106, 15, 0.15);
+}
+
+.auth-modal-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+/* Judul & Teks Modal */
+.auth-modal-title {
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.42rem;
+  font-weight: 800;
+  color: #0a0a0a;
+  letter-spacing: -0.4px;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+.auth-modal-subtitle {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.92rem;
+  color: #6b7280;
+  line-height: 1.55;
+  margin-bottom: 26px;
+}
+
+/* Grup Tombol Pilihan */
+.auth-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-modal-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 20px;
+  background-color: #f26a0f;
+  color: #ffffff;
+  border-radius: 12px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(242, 106, 15, 0.32);
+  transition: all 0.22s ease;
+}
+
+.btn-modal-login:hover {
+  background-color: #d95a05;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(242, 106, 15, 0.42);
+  color: #ffffff;
+}
+
+.btn-modal-register {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px 20px;
+  background-color: #f8f9fa;
+  color: #111827;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.22s ease;
+}
+
+.btn-modal-register:hover {
+  background-color: #ffffff;
+  border-color: #f26a0f;
+  color: #f26a0f;
+  transform: translateY(-1px);
+}
+
+.auth-modal-continue {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 0.82rem;
+  color: #9ca3af;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s;
+  background: none;
+  border: none;
+}
+
+.auth-modal-continue:hover {
+  color: #4b5563;
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .auth-modal-card {
+    padding: 30px 20px 24px;
+    border-radius: 18px;
+  }
+
+  .auth-modal-title {
+    font-size: 1.25rem;
+  }
+
+  .auth-modal-subtitle {
+    font-size: 0.86rem;
+  }
+
+  .btn-modal-login,
+  .btn-modal-register {
+    padding: 12px 16px;
+    font-size: 0.88rem;
+  }
+}

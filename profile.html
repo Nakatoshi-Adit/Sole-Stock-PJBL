@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Saya | SoleStock Athletic Gear</title>
+
+  <!-- Google Web Fonts: Space Grotesk & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Profile Stylesheet -->
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- ================= SITE HEADER ================= -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        
+        <!-- Brand Logo -->
+        <a href="index.html" class="logo" aria-label="SoleStock Beranda">
+          <img src="images/Logo SoleStock.png" alt="SoleStock Logo" class="logo-img">
+          <span class="logo-text">
+            <strong>SoleStock</strong>
+            <small>ATHLETIC GEAR</small>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Bar -->
+        <nav class="main-nav" aria-label="Navigasi Utama">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="Shop.html" class="nav-link">Shop</a>
+          <a href="Shop.html#best-sellers" class="nav-link">Best Sellers</a>
+          <a href="Shop.html#all-products" class="nav-link">New Arrivals</a>
+        </nav>
+
+        <!-- Search Bar -->
+        <form class="search" role="search" onsubmit="event.preventDefault(); const q = this.querySelector('input').value.trim(); if(typeof SearchHistory !== 'undefined') SearchHistory.save(q); if(q) { window.location.href='Search.html?q=' + encodeURIComponent(q); } else { window.location.href='Search.html'; }">
+          <span class="search-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+          </span>
+          <input type="search" placeholder="Cari seri sepatu atau performa..." aria-label="Cari sepatu">
+          <button type="submit" aria-label="Kirim pencarian">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </form>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <a href="profile.html" class="action-btn active" id="navProfileBtn" aria-label="Akun Profil">
+            <div class="action-icon-box">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 20c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5"/>
+              </svg>
+            </div>
+            <span class="action-text" id="navProfileText">Profil</span>
+          </a>
+
+          <a href="Checkout.html" class="action-btn" aria-label="Keranjang Belanja">
+            <div class="action-icon-box">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 6h15l-1.5 9h-12z"/>
+                <circle cx="9" cy="19" r="1.5"/>
+                <circle cx="18" cy="19" r="1.5"/>
+                <path d="M3 3h3l1 3"/>
+              </svg>
+              <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+            </div>
+            <span class="action-text">Cart</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Mobile Navigation Sub-bar -->
+      <nav class="mobile-nav-bar" aria-label="Navigasi Cepat Mobile">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="Shop.html" class="nav-link">Shop</a>
+        <a href="Shop.html#best-sellers" class="nav-link">Best Sellers</a>
+        <a href="profile.html" class="nav-link active">Profil</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= BREADCRUMB ================= -->
+  <div class="breadcrumb-wrapper">
+    <div class="container">
+      <ul class="breadcrumb-list">
+        <li><a href="index.html">Home</a></li>
+        <li class="breadcrumb-sep">&gt;</li>
+        <li><a href="profile.html">Akun Saya</a></li>
+        <li class="breadcrumb-sep">&gt;</li>
+        <li class="breadcrumb-active" id="breadcrumbActiveText">Profil Saya</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= MAIN PROFILE CONTAINER (2 KOLOM) ================= -->
+  <main class="profile-wrapper">
+
+    <!-- ================= SIDEBAR KIRI ================= -->
+    <aside class="profile-sidebar" aria-label="Menu Akun Pengguna">
+
+      <!-- Header Ringkasan Akun -->
+      <div class="sidebar-user-header">
+        <div class="avatar-wrapper">
+          <div class="avatar-circle" id="sidebarAvatar">ALN</div>
+          <button type="button" class="avatar-edit-badge" id="btnEditAvatar" title="Ubah Foto / Inisial Profil" aria-label="Ubah Foto Profil">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+          </button>
+        </div>
+
+        <h2 class="sidebar-user-name" id="sidebarUserName">Aditya Lionil Nachery</h2>
+        <p class="sidebar-user-email" id="sidebarUserEmail">aditya.lionil@solestock.com</p>
+      </div>
+
+      <!-- 5 Menu Navigasi Sidebar -->
+      <ul class="sidebar-nav">
+        
+        <!-- Menu 1: Profil Saya -->
+        <li class="sidebar-nav-item">
+          <button type="button" class="sidebar-nav-link active" data-tab="tab-overview">
+            <span class="sidebar-nav-left">
+              <svg class="sidebar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <span>Profil Saya</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Menu 2: Pesanan Saya -->
+        <li class="sidebar-nav-item">
+          <button type="button" class="sidebar-nav-link" data-tab="tab-orders" onclick="markBadgeAsRead('orders')">
+            <span class="sidebar-nav-left">
+              <svg class="sidebar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+              <span>Pesanan Saya</span>
+            </span>
+            <span class="sidebar-nav-badge" id="orderCountBadge" style="display: none;">0</span>
+          </button>
+        </li>
+
+        <!-- Menu 3: Alamat Saya -->
+        <li class="sidebar-nav-item">
+          <button type="button" class="sidebar-nav-link" data-tab="tab-addresses" onclick="markBadgeAsRead('addresses')">
+            <span class="sidebar-nav-left">
+              <svg class="sidebar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Alamat Saya</span>
+            </span>
+            <span class="sidebar-nav-badge" id="addressCountBadge" style="display: none;">0</span>
+          </button>
+        </li>
+
+        <!-- Menu 4: Metode Pembayaran -->
+        <li class="sidebar-nav-item">
+          <button type="button" class="sidebar-nav-link" data-tab="tab-payments">
+            <span class="sidebar-nav-left">
+              <svg class="sidebar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                <line x1="1" y1="10" x2="23" y2="10"/>
+              </svg>
+              <span>Metode Pembayaran</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Menu 5: Pengaturan Akun -->
+        <li class="sidebar-nav-item">
+          <button type="button" class="sidebar-nav-link" data-tab="tab-settings">
+            <span class="sidebar-nav-left">
+              <svg class="sidebar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+              <span>Pengaturan Akun</span>
+            </span>
+          </button>
+        </li>
+
+      </ul>
+
+      <!-- Footer Sidebar: Logout -->
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-logout-btn" id="btnSidebarLogout">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Keluar Akun (Logout)</span>
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- ================= AREA KONTEN UTAMA (KANAN) ================= -->
+    <section class="profile-content">
+
+      <!-- ================= TAB 1: PROFIL SAYA (UTAMA) ================= -->
+      <div class="tab-panel active" id="tab-overview">
+        
+        <!-- Header Halaman -->
+        <div class="panel-header">
+          <h1 class="panel-title">Profil Saya</h1>
+          <p class="panel-subtitle">Kelola data personal, alamat pengiriman, dan riwayat pesanan Anda.</p>
+        </div>
+
+        <!-- 1. KARTU INFORMASI AKUN -->
+        <div class="profile-card">
+          <div class="profile-card-header">
+            <h3 class="profile-card-title">
+              <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              Informasi Akun
+            </h3>
+            <button type="button" class="btn-card-action" onclick="openEditProfileModal('all')">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+              Edit Semua
+            </button>
+          </div>
+
+          <div class="info-rows">
+            <!-- Row Nama -->
+            <div class="info-row-item">
+              <span class="info-label">Nama Lengkap</span>
+              <span class="info-value" id="infoRowName">Aditya Lionil Nachery</span>
+              <button type="button" class="btn-row-edit" onclick="openEditProfileModal('name')">Ubah</button>
+            </div>
+
+            <!-- Row Email -->
+            <div class="info-row-item">
+              <span class="info-label">Alamat Email</span>
+              <span class="info-value" id="infoRowEmail">aditya.lionil@solestock.com</span>
+              <button type="button" class="btn-row-edit" onclick="openEditProfileModal('email')">Ubah</button>
+            </div>
+
+            <!-- Row Nomor HP -->
+            <div class="info-row-item">
+              <span class="info-label">Nomor Handphone</span>
+              <span class="info-value" id="infoRowPhone"><span style="color: var(--gray-400); font-weight: normal; font-style: italic;">Belum diisi</span></span>
+              <button type="button" class="btn-row-edit" onclick="openEditProfileModal('phone')">Ubah</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. KARTU ALAMAT SAYA (RINGKASAN UTAMA) -->
+        <div class="profile-card" onclick="markBadgeAsRead('addresses')">
+          <div class="profile-card-header">
+            <h3 class="profile-card-title">
+              <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Alamat Pengiriman Utama</span>
+              <span class="card-notif-badge" id="cardNotifAddresses" style="display: none;">Baru</span>
+            </h3>
+            <button type="button" class="btn-card-action" onclick="openAddAddressModal()">
+              + Tambahkan Alamat
+            </button>
+          </div>
+
+          <div id="overviewAddressContainer">
+            <!-- Diisi secara dinamis melalui JavaScript -->
+          </div>
+        </div>
+
+        <!-- 3. KARTU PESANAN SAYA (RINGKASAN TERAKHIR) -->
+        <div class="profile-card" onclick="markBadgeAsRead('orders')">
+          <div class="profile-card-header">
+            <h3 class="profile-card-title">
+              <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+              <span>Pesanan Terakhir</span>
+              <span class="card-notif-badge" id="cardNotifOrders" style="display: none;">Baru</span>
+            </h3>
+            <button type="button" class="btn-card-action" onclick="switchSidebarTab('tab-orders')">
+              Lihat Semua Pesanan &rarr;
+            </button>
+          </div>
+
+          <div class="table-responsive" id="overviewOrdersTableWrap">
+            <table class="orders-table" id="overviewOrdersTable">
+              <thead>
+                <tr>
+                  <th>No. Pesanan</th>
+                  <th>Tanggal</th>
+                  <th>Item Produk</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="overviewOrdersTbody">
+                <!-- Diisi via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+
+          <div id="overviewEmptyOrders" class="empty-state" style="display: none; padding: 28px 16px; background-color: var(--white); border-radius: var(--radius-md); border: 1.5px dashed var(--gray-200); text-align: center;">
+            <div class="empty-state-icon" style="margin-bottom: 10px;">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gray-400);">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              </svg>
+            </div>
+            <p style="font-size: 0.92rem; color: var(--gray-600); margin-bottom: 14px; font-weight: 500;">Belum ada riwayat pesanan</p>
+            <a href="Shop.html" class="btn-primary-orange" style="display: inline-block; padding: 8px 18px; font-size: 0.82rem; text-decoration: none;">Mulai Belanja Sepatu &rarr;</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================= TAB 2: PESANAN SAYA (FOKUS) ================= -->
+      <div class="tab-panel" id="tab-orders">
+        <div class="panel-header">
+          <h1 class="panel-title">Pesanan Saya</h1>
+          <p class="panel-subtitle">Lacak status pengiriman, rincian pembayaran, dan riwayat pesanan sepatu Anda.</p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="order-filter-pills">
+          <button type="button" class="order-filter-btn active" data-filter="all">Semua Pesanan</button>
+          <button type="button" class="order-filter-btn" data-filter="Diproses">Diproses</button>
+          <button type="button" class="order-filter-btn" data-filter="Selesai">Selesai</button>
+        </div>
+
+        <!-- Orders Table Card -->
+        <div class="profile-card">
+          <div class="table-responsive">
+            <table class="orders-table" id="fullOrdersTable">
+              <thead>
+                <tr>
+                  <th>No. Pesanan</th>
+                  <th>Tanggal</th>
+                  <th>Produk Sepatu</th>
+                  <th>Metode Bayar</th>
+                  <th>Total Pembayaran</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Detail</th>
+                </tr>
+              </thead>
+              <tbody id="fullOrdersTbody">
+                <!-- Diisi via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+
+          <div id="emptyOrdersState" class="empty-state" style="display: none;">
+            <div class="empty-state-icon">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              </svg>
+            </div>
+            <h3 class="empty-state-title">Belum Ada Riwayat Pesanan</h3>
+            <p class="empty-state-desc">Sepatu impian Anda masih menunggu. Jelajahi koleksi performa terbaik kami sekarang.</p>
+            <a href="Shop.html" class="btn-primary-orange">Mulai Belanja Sepatu &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 3: ALAMAT SAYA (FOKUS) ================= -->
+      <div class="tab-panel" id="tab-addresses">
+        <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+          <div>
+            <h1 class="panel-title">Alamat Pengiriman</h1>
+            <p class="panel-subtitle">Kelola alamat tujuan untuk mempermudah proses checkout pesanan Anda.</p>
+          </div>
+          <button type="button" class="btn-primary-orange" onclick="openAddAddressModal()">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            + Tambah Alamat Baru
+          </button>
+        </div>
+
+        <div class="cards-grid-2" id="fullAddressesGrid">
+          <!-- Diisi via JavaScript -->
+        </div>
+      </div>
+
+      <!-- ================= TAB 4: METODE PEMBAYARAN ================= -->
+      <div class="tab-panel" id="tab-payments">
+        <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+          <div>
+            <h1 class="panel-title">Metode Pembayaran</h1>
+            <p class="panel-subtitle">Simpan metode pembayaran favorit untuk transaksi yang lebih cepat dan aman.</p>
+          </div>
+          <button type="button" class="btn-primary-orange" onclick="showToast('Fitur Tambah Pembayaran', 'Metode pembayaran baru siap digunakan pada transaksi Checkout berikutnya.')">
+            + Tambah Metode
+          </button>
+        </div>
+
+        <div class="cards-grid-2" id="paymentMethodsGrid">
+          
+          <!-- Card Payment 1 -->
+          <div class="payment-method-card primary">
+            <div>
+              <div class="payment-card-top">
+                <div class="payment-brand-badge">
+                  <span class="payment-type-logo" style="background: #eef2ff; color: #3730a3;">BCA VA</span>
+                  <span>BCA Virtual Account</span>
+                </div>
+                <span class="badge-status completed">Utama</span>
+              </div>
+              <div class="payment-account-number">8271 •••• •••• 7890</div>
+              <div class="payment-account-holder" id="holderNameBca">Atas Nama: Aditya Lionil Nachery</div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--gray-200); padding-top: 12px;">
+              <span style="font-size: 0.78rem; color: var(--green); font-weight: 700;">✓ Terhubung Otomatis</span>
+              <button type="button" class="btn-addr-link" onclick="showToast('Pengaturan Pembayaran', 'Metode BCA VA aktif sebagai pembayaran utama.')">Kelola</button>
+            </div>
+          </div>
+
+          <!-- Card Payment 2 -->
+          <div class="payment-method-card">
+            <div>
+              <div class="payment-card-top">
+                <div class="payment-brand-badge">
+                  <span class="payment-type-logo" style="background: #ecfdf5; color: #065f46;">QRIS</span>
+                  <span>E-Wallet & QRIS SoleStock</span>
+                </div>
+                <span class="badge-label-addr">Siap Pakai</span>
+              </div>
+              <div class="payment-account-number">0812 •••• 7890</div>
+              <div class="payment-account-holder">GoPay, OVO, ShopeePay, DANA</div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--gray-200); padding-top: 12px;">
+              <span style="font-size: 0.78rem; color: var(--gray-500);">Instant Settlement</span>
+              <button type="button" class="btn-addr-link" onclick="showToast('Metode Pembayaran', 'E-Wallet & QRIS siap dipakai saat checkout.')">Pilih</button>
+            </div>
+          </div>
+
+          <!-- Card Payment 3 -->
+          <div class="payment-method-card">
+            <div>
+              <div class="payment-card-top">
+                <div class="payment-brand-badge">
+                  <span class="payment-type-logo" style="background: #fffbeb; color: #92400e;">MANDIRI</span>
+                  <span>Mandiri Livin' VA</span>
+                </div>
+                <span class="badge-label-addr">Tersimpan</span>
+              </div>
+              <div class="payment-account-number">8902 •••• •••• 7890</div>
+              <div class="payment-account-holder" id="holderNameMandiri">Atas Nama: Aditya Lionil Nachery</div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--gray-200); padding-top: 12px;">
+              <span style="font-size: 0.78rem; color: var(--gray-500);">Virtual Account</span>
+              <button type="button" class="btn-addr-link" onclick="showToast('Metode Pembayaran', 'Mandiri VA diaktifkan.')">Jadikan Utama</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================= TAB 5: PENGATURAN AKUN ================= -->
+      <div class="tab-panel" id="tab-settings">
+        <div class="panel-header">
+          <h1 class="panel-title">Pengaturan Akun</h1>
+          <p class="panel-subtitle">Perbarui kata sandi akun dan sesuaikan preferensi notifikasi Anda.</p>
+        </div>
+
+        <!-- Form Ubah Kata Sandi -->
+        <div class="profile-card">
+          <div class="profile-card-header">
+            <h3 class="profile-card-title">
+              <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              Keamanan &amp; Kata Sandi
+            </h3>
+          </div>
+
+          <form id="passwordChangeForm" onsubmit="handlePasswordChange(event)">
+            <div class="form-group">
+              <label for="currentPassword" class="form-label">Kata Sandi Saat Ini</label>
+              <input type="password" id="currentPassword" class="form-control" placeholder="Masukkan kata sandi lama Anda" required>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="newPassword" class="form-label">Kata Sandi Baru</label>
+                <input type="password" id="newPassword" class="form-control" placeholder="Minimal 6 karakter" required minlength="6">
+              </div>
+              <div class="form-group">
+                <label for="confirmNewPassword" class="form-label">Konfirmasi Kata Sandi Baru</label>
+                <input type="password" id="confirmNewPassword" class="form-control" placeholder="Ulangi kata sandi baru" required minlength="6">
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary-orange">Simpan Kata Sandi Baru</button>
+          </form>
+        </div>
+
+        <!-- Pengaturan Notifikasi -->
+        <div class="profile-card">
+          <div class="profile-card-header">
+            <h3 class="profile-card-title">
+              <svg class="card-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              Preferensi Notifikasi
+            </h3>
+          </div>
+
+          <div>
+            <div class="toggle-item">
+              <div class="toggle-info">
+                <h4>Promo Khusus &amp; Diskon Eksklusif 10%</h4>
+                <p>Terima penawaran kupon spesial dan voucher belanja melalui email.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="notifPromo" checked onchange="saveNotificationPrefs()">
+                <span class="slider-round"></span>
+              </label>
+            </div>
+
+            <div class="toggle-item">
+              <div class="toggle-info">
+                <h4>Status Pengiriman &amp; Pelacakan Paket</h4>
+                <p>Dapatkan pembaruan langsung saat pesanan diproses dan dikirim kurir.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="notifShipping" checked onchange="saveNotificationPrefs()">
+                <span class="slider-round"></span>
+              </label>
+            </div>
+
+            <div class="toggle-item">
+              <div class="toggle-info">
+                <h4>Rilis Koleksi Sepatu Terbaru</h4>
+                <p>Jadilah yang pertama tahu saat sepatu lari edisi khusus dan carbon plate rilis.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="notifNewDrops" checked onchange="saveNotificationPrefs()">
+                <span class="slider-round"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ================= MODAL EDIT INFORMASI AKUN ================= -->
+  <div class="modal-backdrop" id="editProfileModal" role="dialog" aria-modal="true" aria-labelledby="editProfileTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" onclick="closeEditProfileModal()" aria-label="Tutup form">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-header">
+        <h2 class="modal-title" id="editProfileTitle">Ubah Informasi Akun</h2>
+        <p class="modal-subtitle">Perbarui data nama, email, atau nomor kontak aktif Anda.</p>
+      </div>
+
+      <form id="editProfileForm" onsubmit="saveProfileData(event)">
+        <div class="form-group" id="groupEditName">
+          <label for="editFullName" class="form-label">Nama Lengkap</label>
+          <input type="text" id="editFullName" class="form-control" required>
+        </div>
+
+        <div class="form-group" id="groupEditEmail">
+          <label for="editEmail" class="form-label">Alamat Email</label>
+          <input type="email" id="editEmail" class="form-control" required>
+        </div>
+
+        <div class="form-group" id="groupEditPhone">
+          <label for="editPhone" class="form-label">Nomor Handphone</label>
+          <input type="tel" id="editPhone" class="form-control" placeholder="Contoh: +62 812-3456-7890">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-modal-cancel" onclick="closeEditProfileModal()">Batal</button>
+          <button type="submit" class="btn-primary-orange">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL TAMBAH / UBAH ALAMAT ================= -->
+  <div class="modal-backdrop" id="addressModal" role="dialog" aria-modal="true" aria-labelledby="addressModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" onclick="closeAddressModal()" aria-label="Tutup form alamat">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-header">
+        <h2 class="modal-title" id="addressModalTitle">Tambah Alamat Baru</h2>
+        <p class="modal-subtitle">Pastikan data alamat lengkap dan jelas untuk kurir pengiriman.</p>
+      </div>
+
+      <form id="addressForm" onsubmit="saveAddressData(event)">
+        <input type="hidden" id="editAddressIndex" value="-1">
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="addrLabelInput" class="form-label">Label Alamat</label>
+            <input type="text" id="addrLabelInput" class="form-control" placeholder="Contoh: Rumah, Kantor, Kos" required>
+          </div>
+          <div class="form-group">
+            <label for="addrRecipientInput" class="form-label">Nama Penerima</label>
+            <input type="text" id="addrRecipientInput" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="addrPhoneInput" class="form-label">Nomor Handphone</label>
+            <input type="tel" id="addrPhoneInput" class="form-control" placeholder="08123456789" required>
+          </div>
+          <div class="form-group">
+            <label for="addrCityInput" class="form-label">Kota / Kabupaten</label>
+            <input type="text" id="addrCityInput" class="form-control" placeholder="Contoh: Jakarta Utara" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="addrCompleteInput" class="form-label">Alamat Lengkap</label>
+          <textarea id="addrCompleteInput" class="form-control" rows="3" placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="addrZipInput" class="form-label">Kode Pos</label>
+          <input type="text" id="addrZipInput" class="form-control" placeholder="Contoh: 14240" required>
+        </div>
+
+        <div style="margin: 12px 0 16px;">
+          <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; cursor: pointer;">
+            <input type="checkbox" id="addrIsPrimary" style="accent-color: var(--orange); width: 16px; height: 16px;">
+            <span>Jadikan sebagai alamat pengiriman utama</span>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-modal-cancel" onclick="closeAddressModal()">Batal</button>
+          <button type="submit" class="btn-primary-orange">Simpan Alamat</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL KONFIRMASI HAPUS ALAMAT ================= -->
+  <div class="modal-backdrop" id="deleteAddressModal" role="dialog" aria-modal="true" aria-labelledby="deleteAddressModalTitle">
+    <div class="modal-card modal-delete">
+      <button type="button" class="modal-close-btn" onclick="closeDeleteAddressModal()" aria-label="Tutup dialog konfirmasi">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="delete-modal-icon">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          <line x1="10" y1="11" x2="10" y2="17"></line>
+          <line x1="14" y1="11" x2="14" y2="17"></line>
+        </svg>
+      </div>
+
+      <h2 class="modal-title" id="deleteAddressModalTitle">Hapus Alamat Pengiriman</h2>
+      <p class="modal-subtitle" id="deleteAddressModalDesc" style="margin-top: 6px; font-size: 0.88rem; color: var(--gray-600); line-height: 1.5;">
+        Apakah Anda yakin ingin menghapus alamat ini? Tindakan ini tidak dapat dibatalkan.
+      </p>
+
+      <div class="delete-address-preview" id="deleteAddressPreview">
+        <!-- Render detail alamat yang akan dihapus -->
+      </div>
+
+      <div class="modal-footer" style="justify-content: center; gap: 12px; margin-top: 24px; padding-top: 20px;">
+        <button type="button" class="btn-modal-cancel" style="min-width: 120px;" onclick="closeDeleteAddressModal()">Batal</button>
+        <button type="button" class="btn-danger-confirm" id="btnConfirmDeleteAddress" style="min-width: 140px;" onclick="executeDeleteAddress()">Hapus Alamat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL DETAIL PESANAN ================= -->
+  <div class="modal-backdrop" id="orderDetailModal" role="dialog" aria-modal="true" aria-labelledby="orderDetailTitle">
+    <div class="modal-card modal-large">
+      <button type="button" class="modal-close-btn" onclick="closeOrderDetailModal()" aria-label="Tutup detail pesanan">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+          <div>
+            <h2 class="modal-title" id="orderDetailInvoice">#SS-2026881</h2>
+            <p class="modal-subtitle" id="orderDetailDate">21 Nov 2026, 13:30 WIB</p>
+          </div>
+          <span class="badge-status processing" id="orderDetailStatusBadge">Diproses</span>
+        </div>
+      </div>
+
+      <!-- Info Pengiriman & Penerima -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background-color: var(--gray-50); padding: 14px; border-radius: var(--radius-sm); margin-bottom: 16px;">
+        <div>
+          <div style="font-size: 0.76rem; font-weight: 700; color: var(--gray-500); text-transform: uppercase;">Penerima &amp; Alamat</div>
+          <div style="font-weight: 700; font-size: 0.9rem;" id="modalOrderRecipient">-</div>
+          <div style="font-size: 0.82rem; color: var(--gray-600); line-height: 1.4; margin-top: 2px;" id="modalOrderAddress">-</div>
+        </div>
+        <div>
+          <div style="font-size: 0.76rem; font-weight: 700; color: var(--gray-500); text-transform: uppercase;">Pengiriman &amp; Bayar</div>
+          <div style="font-size: 0.85rem; font-weight: 600; color: var(--black);" id="modalOrderCourier">JNE Regular (1-3 Hari)</div>
+          <div style="font-size: 0.82rem; color: var(--gray-600); margin-top: 2px;" id="modalOrderPayment">Transfer Virtual Account</div>
+          <div style="font-size: 0.78rem; color: var(--orange); font-weight: 700; margin-top: 4px;">Resi: JNE991827462ID</div>
+        </div>
+      </div>
+
+      <!-- Daftar Item Sepatu -->
+      <div style="font-size: 0.84rem; font-weight: 700; color: var(--gray-700); margin-bottom: 6px;">Produk Sepatu:</div>
+      <div class="order-detail-items" id="modalOrderItemsList">
+        <!-- Diisi dinamis -->
+      </div>
+
+      <!-- Ringkasan Biaya -->
+      <div class="order-summary-box">
+        <div class="order-summary-row">
+          <span>Subtotal Produk</span>
+          <span id="modalOrderSubtotal">Rp 0</span>
+        </div>
+        <div class="order-summary-row">
+          <span>Ongkos Kirim</span>
+          <span id="modalOrderShipping">GRATIS</span>
+        </div>
+        <div class="order-summary-row" id="modalOrderDiscountRow" style="display: none; color: var(--green);">
+          <span>Diskon Kupon Promo</span>
+          <span id="modalOrderDiscount">- Rp 0</span>
+        </div>
+        <div class="order-summary-row total-row">
+          <span>Total Pembayaran</span>
+          <span id="modalOrderGrandTotal" style="color: var(--orange);">Rp 0</span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-modal-cancel" onclick="closeOrderDetailModal()">Tutup</button>
+        <button type="button" class="btn-primary-orange" onclick="showToast('Status Pesanan', 'Pembaruan pesanan terbaru akan dikirimkan otomatis melalui WhatsApp & Email.')">
+          Lacak Pengiriman
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL KONFIRMASI LOGOUT ================= -->
+  <div class="modal-backdrop" id="logoutConfirmModal" role="dialog" aria-modal="true" aria-labelledby="logoutModalTitle">
+    <div class="modal-card" style="max-width: 420px; text-align: center;">
+      <div style="width: 60px; height: 60px; border-radius: 50%; background-color: var(--red-light); color: var(--red); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </div>
+
+      <h2 class="modal-title" id="logoutModalTitle" style="font-size: 1.3rem;">Keluar Dari Akun?</h2>
+      <p class="modal-subtitle" style="margin-top: 6px;">Apakah Anda yakin ingin keluar dari akun SoleStock? Anda tetap dapat menjelajahi katalog sebagai tamu (guest).</p>
+
+      <div style="display: flex; gap: 12px; margin-top: 24px;">
+        <button type="button" class="btn-modal-cancel" style="flex: 1;" onclick="closeLogoutModal()">Batal</button>
+        <button type="button" class="btn-primary-orange" style="flex: 1; background-color: var(--red);" onclick="confirmLogoutAction()">
+          Ya, Keluar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="images/Logo SoleStock.png" alt="SoleStock Logo" class="logo-img">
+            <span class="logo-text">
+              <strong>SoleStock</strong>
+              <small>ATHLETIC GEAR</small>
+            </span>
+          </a>
+          <p>
+            Toko perlengkapan atletik &amp; sepatu lari nomor satu di Indonesia. Dedikasi performa tinggi untuk setiap langkah perjalanan Anda.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Tentang Kami</h4>
+          <a href="index.html">Profil SoleStock</a>
+          <a href="index.html">Karir &amp; Tim</a>
+          <a href="index.html">Blog &amp; Artikel</a>
+          <a href="index.html">Program Komunitas</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Bantuan</h4>
+          <a href="index.html">FAQ &amp; Panduan</a>
+          <a href="index.html">Informasi Pengiriman</a>
+          <a href="index.html">Garansi &amp; Pengembalian</a>
+          <a href="index.html">Panduan Ukuran Sepatu</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Hubungi Kami</h4>
+          <a href="#" class="social">
+            <span class="social-icon">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="#fff"/>
+              </svg>
+            </span>
+            @solestock.id
+          </a>
+          <a href="mailto:support@solestock.com" class="social">
+            <span class="social-icon">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </span>
+            support@solestock.com
+          </a>
+          <a href="#" class="social">
+            <span class="social-icon">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+              </svg>
+            </span>
+            SoleStock Indonesia
+          </a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 SoleStock Athletic Gear. Seluruh hak cipta dilindungi undang-undang.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Syarat &amp; Ketentuan</a>
+          <a href="#">Keamanan Berbelanja</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    /* ==========================================================
+       SOLESTOCK - USER PROFILE CONTROLLER
+       ========================================================== */
+
+    // 1. CEK STATUS LOGIN (PROTEKSI HALAMAN)
+    function checkAuthProtection() {
+      try {
+        if (localStorage.getItem('soleStockRole') === 'owner') {
+          window.location.replace('Owner.html');
+          return null;
+        }
+        const raw = localStorage.getItem('soleStockUser') || localStorage.getItem('solestock_user');
+        if (!raw) {
+          window.location.replace('Login.html?redirect=profile.html');
+          return null;
+        }
+        if (raw === 'true' || raw === '1') {
+          return { name: 'Aditya Lionil Nachery', email: 'aditya.lionil@solestock.com', phone: '', loggedIn: true };
+        }
+        const user = JSON.parse(raw);
+        if (user && (user.loggedIn === true || user.loggedIn === 'true' || user.email)) {
+          return user;
+        }
+        window.location.replace('Login.html?redirect=profile.html');
+        return null;
+      } catch (e) {
+        window.location.replace('Login.html?redirect=profile.html');
+        return null;
+      }
+    }
+
+    const currentUser = checkAuthProtection();
+
+    // 2. DATA USER DI LOCALSTORAGE (DEFAULT: ADITYA LIONIL NACHERY)
+    function getUserProfileData() {
+      let data = {
+        name: 'Aditya Lionil Nachery',
+        email: 'aditya.lionil@solestock.com',
+        phone: ''
+      };
+
+      try {
+        const raw = localStorage.getItem('soleStockUser') || localStorage.getItem('solestock_user');
+        if (raw && raw !== 'true' && raw !== '1') {
+          const parsed = JSON.parse(raw);
+          if (parsed.name && parsed.name !== 'runner' && parsed.name !== 'Member') data.name = parsed.name;
+          if (parsed.email) data.email = parsed.email;
+          if (parsed.phone && parsed.phone !== '+62 812-3456-7890') data.phone = parsed.phone;
+        }
+      } catch (e) {}
+
+      return data;
+    }
+
+    function saveUserProfileData(data) {
+      try {
+        const updated = Object.assign({}, currentUser || {}, data, { loggedIn: true });
+        localStorage.setItem('soleStockUser', JSON.stringify(updated));
+        localStorage.setItem('solestock_user', JSON.stringify(updated));
+      } catch (e) {}
+    }
+
+    // Hitung inisial nama untuk Avatar modern
+    function getInitials(name) {
+      if (!name) return 'ALN';
+      const parts = name.trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+      if (parts.length === 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return (parts[0][0] + parts[1][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    // Render data profil ke UI
+    function renderProfileHeader() {
+      const u = getUserProfileData();
+      const initials = getInitials(u.name);
+
+      const avatarEl = document.getElementById('sidebarAvatar');
+      const nameEl = document.getElementById('sidebarUserName');
+      const emailEl = document.getElementById('sidebarUserEmail');
+
+      const rowName = document.getElementById('infoRowName');
+      const rowEmail = document.getElementById('infoRowEmail');
+      const rowPhone = document.getElementById('infoRowPhone');
+
+      const holderBca = document.getElementById('holderNameBca');
+      const holderMandiri = document.getElementById('holderNameMandiri');
+      const navProfileText = document.getElementById('navProfileText');
+
+      if (avatarEl) avatarEl.textContent = initials;
+      if (nameEl) nameEl.textContent = u.name;
+      if (emailEl) emailEl.textContent = u.email;
+
+      if (rowName) rowName.textContent = u.name;
+      if (rowEmail) rowEmail.textContent = u.email;
+      if (rowPhone) {
+        if (u.phone && u.phone.trim() !== '') {
+          rowPhone.textContent = u.phone;
+          rowPhone.style.color = '';
+          rowPhone.style.fontStyle = '';
+        } else {
+          rowPhone.innerHTML = '<span style="color: var(--gray-400); font-weight: normal; font-style: italic;">Belum diisi</span>';
+        }
+      }
+
+      if (holderBca) holderBca.textContent = `Atas Nama: ${u.name}`;
+      if (holderMandiri) holderMandiri.textContent = `Atas Nama: ${u.name}`;
+      if (navProfileText) navProfileText.textContent = u.name.split(' ')[0];
+    }
+
+    // 3. TOAST NOTIFICATION
+    function showToast(title, message, isError = false) {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className = `toast ${isError ? 'toast-error' : ''}`;
+      toast.innerHTML = `
+        <div class="toast-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            ${isError ? `
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            ` : `
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            `}
+          </svg>
+        </div>
+        <div>
+          <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 2px;">${title}</div>
+          <div style="font-size: 0.82rem; color: rgba(255,255,255,0.85);">${message}</div>
+        </div>
+      `;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.add('show'));
+
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 250);
+      }, 3500);
+    }
+
+    // 4. KELOLA DATA ALAMAT (LOCALSTORAGE)
+    function getAddresses() {
+      try {
+        const stored = localStorage.getItem('solestock_addresses');
+        if (stored) {
+          let parsed = JSON.parse(stored);
+          if (Array.isArray(parsed)) {
+            // Hapus data contoh/dummy lama jika masih tersisa
+            parsed = parsed.filter(a => a.id !== 'addr-default-1');
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveAddresses(addresses) {
+      try {
+        localStorage.setItem('solestock_addresses', JSON.stringify(addresses));
+      } catch (e) {}
+      renderAddresses();
+    }
+
+    // Helper status baca notifikasi
+    function getSeenBadges() {
+      try {
+        return JSON.parse(localStorage.getItem('solestock_seen_badges') || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function markBadgeAsRead(type) {
+      try {
+        const seen = getSeenBadges();
+        seen[type] = true;
+        localStorage.setItem('solestock_seen_badges', JSON.stringify(seen));
+      } catch (e) {}
+
+      if (type === 'orders') {
+        const orderBadge = document.getElementById('orderCountBadge');
+        if (orderBadge) orderBadge.style.display = 'none';
+        const cardNotif = document.getElementById('cardNotifOrders');
+        if (cardNotif) cardNotif.style.display = 'none';
+      } else if (type === 'addresses') {
+        const addrBadge = document.getElementById('addressCountBadge');
+        if (addrBadge) addrBadge.style.display = 'none';
+        const cardNotif = document.getElementById('cardNotifAddresses');
+        if (cardNotif) cardNotif.style.display = 'none';
+      }
+    }
+
+    function renderAddresses() {
+      const addresses = getAddresses();
+      const countBadge = document.getElementById('addressCountBadge');
+      const cardNotif = document.getElementById('cardNotifAddresses');
+      const seen = getSeenBadges();
+
+      if (countBadge) {
+        countBadge.textContent = addresses.length;
+        countBadge.style.display = (seen.addresses || addresses.length === 0) ? 'none' : 'inline-flex';
+      }
+      if (cardNotif) {
+        cardNotif.style.display = (seen.addresses || addresses.length === 0) ? 'none' : 'inline-flex';
+      }
+
+      // Render Alamat Utama di Tab Overview
+      const overviewContainer = document.getElementById('overviewAddressContainer');
+      const primaryAddr = addresses.find(a => a.isPrimary) || addresses[0];
+
+      if (overviewContainer) {
+        if (!primaryAddr || addresses.length === 0) {
+          overviewContainer.innerHTML = `
+            <div class="empty-state" style="padding: 28px 16px; background-color: var(--white); border-radius: var(--radius-md); border: 1.5px dashed var(--gray-200); text-align: center;">
+              <div class="empty-state-icon" style="margin-bottom: 10px;">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gray-400);">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <p style="font-size: 0.92rem; color: var(--gray-600); margin-bottom: 14px; font-weight: 500;">Belum ada alamat tersimpan</p>
+              <button type="button" class="btn-primary-orange" style="padding: 8px 18px; font-size: 0.82rem;" onclick="openAddAddressModal()">+ Tambahkan Alamat</button>
+            </div>
+          `;
+        } else {
+          overviewContainer.innerHTML = `
+            <div class="address-card-box primary">
+              <div class="address-box-top">
+                <div class="address-tag-wrap">
+                  <span class="badge-primary-addr">Utama</span>
+                  <span class="badge-label-addr">${primaryAddr.label}</span>
+                </div>
+                <span style="font-size: 0.8rem; color: var(--gray-500); font-weight: 600;">Pilihan Pengiriman Default</span>
+              </div>
+              <div class="address-recipient">${primaryAddr.recipient}</div>
+              <div class="address-phone">${primaryAddr.phone}</div>
+              <div class="address-text">${primaryAddr.address}, ${primaryAddr.city} (${primaryAddr.zip})</div>
+              <div class="address-actions">
+                <button type="button" class="btn-addr-link" onclick="openEditAddressModal(${addresses.indexOf(primaryAddr)})">Ubah Alamat</button>
+                <button type="button" class="btn-addr-link btn-addr-delete" onclick="openDeleteAddressModal(${addresses.indexOf(primaryAddr)})">Hapus</button>
+                <button type="button" class="btn-addr-link" style="margin-left: auto;" onclick="switchSidebarTab('tab-addresses')">Lihat Semua Alamat (${addresses.length}) &rarr;</button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // Render Daftar Lengkap di Tab Alamat Saya
+      const fullGrid = document.getElementById('fullAddressesGrid');
+      if (fullGrid) {
+        if (addresses.length === 0) {
+          fullGrid.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1; padding: 48px 20px; background-color: var(--white); border-radius: var(--radius-md); border: 1px solid var(--gray-200); text-align: center;">
+              <div class="empty-state-icon" style="margin-bottom: 12px;">
+                <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gray-400);">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <h3 class="empty-state-title" style="margin-bottom: 6px;">Belum Ada Alamat Pengiriman</h3>
+              <p class="empty-state-desc" style="max-width: 440px; margin: 0 auto 18px; font-size: 0.88rem; color: var(--gray-500);">Tambahkan alamat pengiriman utama untuk mempermudah dan mempercepat proses checkout pesanan sepatu Anda.</p>
+              <button type="button" class="btn-primary-orange" onclick="openAddAddressModal()">+ Tambah Alamat Baru</button>
+            </div>
+          `;
+        } else {
+          fullGrid.innerHTML = addresses.map((addr, idx) => `
+            <div class="address-card-box ${addr.isPrimary ? 'primary' : ''}">
+              <div class="address-box-top">
+                <div class="address-tag-wrap">
+                  ${addr.isPrimary ? '<span class="badge-primary-addr">Utama</span>' : ''}
+                  <span class="badge-label-addr">${addr.label}</span>
+                </div>
+              </div>
+              <div class="address-recipient">${addr.recipient}</div>
+              <div class="address-phone">${addr.phone}</div>
+              <div class="address-text">${addr.address}, ${addr.city} (${addr.zip})</div>
+              <div class="address-actions">
+                <button type="button" class="btn-addr-link" onclick="openEditAddressModal(${idx})">Ubah</button>
+                ${!addr.isPrimary ? `<button type="button" class="btn-addr-link" onclick="setPrimaryAddress(${idx})">Jadikan Utama</button>` : ''}
+                <button type="button" class="btn-addr-link btn-addr-delete" onclick="openDeleteAddressModal(${idx})">Hapus</button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    function setPrimaryAddress(index) {
+      const addresses = getAddresses();
+      if (!addresses[index]) return;
+      addresses.forEach((a, i) => a.isPrimary = (i === index));
+      saveAddresses(addresses);
+      showToast('Alamat Utama Diperbarui', `${addresses[index].label} dijadikan sebagai alamat pengiriman utama.`);
+    }
+
+    let addressToDeleteIndex = -1;
+
+    function openDeleteAddressModal(index) {
+      const addresses = getAddresses();
+      const addr = addresses[index];
+      if (!addr) return;
+      addressToDeleteIndex = index;
+
+      const descEl = document.getElementById('deleteAddressModalDesc');
+      const previewEl = document.getElementById('deleteAddressPreview');
+      const modal = document.getElementById('deleteAddressModal');
+
+      if (descEl) {
+        descEl.innerHTML = `Apakah Anda yakin ingin menghapus alamat <strong>${addr.recipient}</strong> — ${addr.address}, ${addr.city}?`;
+      }
+
+      if (previewEl) {
+        previewEl.innerHTML = `
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <span class="badge-label-addr">${addr.label || 'Alamat'}</span>
+            ${addr.isPrimary ? '<span class="badge-primary-addr">Utama</span>' : ''}
+          </div>
+          <div style="font-weight: 700; color: var(--black); margin-bottom: 4px; font-size: 0.92rem;">${addr.recipient} (${addr.phone || 'Tanpa No. HP'})</div>
+          <div style="color: var(--gray-600); font-size: 0.84rem;">${addr.address}, ${addr.city} ${addr.zip ? `(${addr.zip})` : ''}</div>
+        `;
+      }
+
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeDeleteAddressModal() {
+      const modal = document.getElementById('deleteAddressModal');
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+      addressToDeleteIndex = -1;
+    }
+
+    function executeDeleteAddress() {
+      if (addressToDeleteIndex < 0) return;
+      const addresses = getAddresses();
+      if (!addresses[addressToDeleteIndex]) return;
+
+      const deletedLabel = addresses[addressToDeleteIndex].label || 'Alamat';
+      addresses.splice(addressToDeleteIndex, 1);
+
+      if (addresses.length > 0 && !addresses.some(a => a.isPrimary)) {
+        addresses[0].isPrimary = true;
+      }
+
+      saveAddresses(addresses);
+      closeDeleteAddressModal();
+      showToast('Alamat Berhasil Dihapus', `Alamat "${deletedLabel}" telah dihapus dari daftar akun Anda.`);
+    }
+
+    function deleteAddress(index) {
+      openDeleteAddressModal(index);
+    }
+
+    // 5. KELOLA PESANAN SAYA (SINKRON DENGAN CHECKOUT.HTML)
+    function getOrders() {
+      try {
+        const stored = localStorage.getItem('solestock_orders');
+        if (stored) {
+          let parsed = JSON.parse(stored);
+          if (Array.isArray(parsed)) {
+            // Hapus data contoh/dummy lama jika masih tersisa
+            parsed = parsed.filter(o => o.id !== '#SS-2026881');
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num).toLocaleString('id-ID');
+    }
+
+    let activeFilter = 'all';
+
+    function renderOrders() {
+      const orders = getOrders();
+      const countBadge = document.getElementById('orderCountBadge');
+      const cardNotif = document.getElementById('cardNotifOrders');
+      const seen = getSeenBadges();
+
+      if (countBadge) {
+        countBadge.textContent = orders.length;
+        countBadge.style.display = (seen.orders || orders.length === 0) ? 'none' : 'inline-flex';
+      }
+      if (cardNotif) {
+        cardNotif.style.display = (seen.orders || orders.length === 0) ? 'none' : 'inline-flex';
+      }
+
+      // Render 2-3 pesanan terbaru di Tab Overview
+      const overviewTbody = document.getElementById('overviewOrdersTbody');
+      const overviewWrap = document.getElementById('overviewOrdersTableWrap');
+      const overviewEmpty = document.getElementById('overviewEmptyOrders');
+
+      if (orders.length === 0) {
+        if (overviewWrap) overviewWrap.style.display = 'none';
+        if (overviewEmpty) overviewEmpty.style.display = 'block';
+      } else {
+        if (overviewWrap) overviewWrap.style.display = 'block';
+        if (overviewEmpty) overviewEmpty.style.display = 'none';
+        if (overviewTbody) {
+          overviewTbody.innerHTML = orders.slice(0, 3).map((o, idx) => {
+            const itemCount = (o.items || []).reduce((acc, it) => acc + (it.qty || 1), 0);
+            const firstItemName = (o.items && o.items[0]) ? o.items[0].name : 'Produk Sepatu';
+            const itemSnippet = itemCount > 1 ? `${firstItemName} (+${itemCount - 1} lainnya)` : firstItemName;
+            const statusClass = (o.status === 'Selesai') ? 'completed' : 'processing';
+
+            return `
+              <tr>
+                <td><strong class="order-code">${o.id}</strong></td>
+                <td><span style="font-size: 0.85rem; color: var(--gray-600);">${o.date}</span></td>
+                <td><span class="order-items-snippet">${itemSnippet}</span></td>
+                <td><span class="order-price">${formatRupiah(o.total)}</span></td>
+                <td><span class="badge-status ${statusClass}">${o.status || 'Diproses'}</span></td>
+                <td style="text-align: right;">
+                  <button type="button" class="btn-order-view" onclick="openOrderDetailModal('${o.id}')" title="Lihat Rincian Pesanan">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+
+      // Render di Tab Pesanan Saya (dengan Filter)
+      const fullTbody = document.getElementById('fullOrdersTbody');
+      const emptyState = document.getElementById('emptyOrdersState');
+      const fullTable = document.getElementById('fullOrdersTable');
+
+      const filtered = (activeFilter === 'all') ? orders : orders.filter(o => o.status === activeFilter);
+
+      if (filtered.length === 0) {
+        if (fullTable) fullTable.style.display = 'none';
+        if (emptyState) emptyState.style.display = 'block';
+      } else {
+        if (fullTable) fullTable.style.display = 'table';
+        if (emptyState) emptyState.style.display = 'none';
+
+        if (fullTbody) {
+          fullTbody.innerHTML = filtered.map(o => {
+            const itemCount = (o.items || []).reduce((acc, it) => acc + (it.qty || 1), 0);
+            const firstItemName = (o.items && o.items[0]) ? o.items[0].name : 'Produk Sepatu';
+            const itemSnippet = itemCount > 1 ? `${firstItemName} (+${itemCount - 1} lainnya)` : firstItemName;
+            const statusClass = (o.status === 'Selesai') ? 'completed' : 'processing';
+
+            return `
+              <tr>
+                <td><strong class="order-code">${o.id}</strong></td>
+                <td><span style="font-size: 0.85rem; color: var(--gray-600);">${o.date}</span></td>
+                <td><span class="order-items-snippet">${itemSnippet} (${itemCount} pasang)</span></td>
+                <td><span style="font-size: 0.84rem; color: var(--gray-700);">${o.payment || 'Virtual Account'}</span></td>
+                <td><span class="order-price">${formatRupiah(o.total)}</span></td>
+                <td><span class="badge-status ${statusClass}">${o.status || 'Diproses'}</span></td>
+                <td style="text-align: right;">
+                  <button type="button" class="btn-primary-orange" style="padding: 6px 12px; font-size: 0.78rem;" onclick="openOrderDetailModal('${o.id}')">
+                    Detail &rarr;
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+    }
+
+    // 6. INTERAKSI TAB SIDEBAR
+    function switchSidebarTab(targetTabId) {
+      if (targetTabId === 'tab-orders') {
+        markBadgeAsRead('orders');
+      } else if (targetTabId === 'tab-addresses') {
+        markBadgeAsRead('addresses');
+      }
+
+      const links = document.querySelectorAll('.sidebar-nav-link');
+      const panels = document.querySelectorAll('.tab-panel');
+      const breadcrumb = document.getElementById('breadcrumbActiveText');
+
+      links.forEach(link => {
+        const isMatch = link.getAttribute('data-tab') === targetTabId;
+        link.classList.toggle('active', isMatch);
+      });
+
+      panels.forEach(panel => {
+        panel.classList.toggle('active', panel.id === targetTabId);
+      });
+
+      const tabTitles = {
+        'tab-overview': 'Profil Saya',
+        'tab-orders': 'Pesanan Saya',
+        'tab-addresses': 'Alamat Saya',
+        'tab-payments': 'Metode Pembayaran',
+        'tab-settings': 'Pengaturan Akun'
+      };
+
+      if (breadcrumb && tabTitles[targetTabId]) {
+        breadcrumb.textContent = tabTitles[targetTabId];
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.sidebar-nav-link').forEach(link => {
+      link.addEventListener('click', function() {
+        const target = this.getAttribute('data-tab');
+        if (target) switchSidebarTab(target);
+      });
+    });
+
+    // Filter Pesanan Buttons
+    document.querySelectorAll('.order-filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.order-filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        activeFilter = this.getAttribute('data-filter') || 'all';
+        renderOrders();
+      });
+    });
+
+    // 7. MODAL EDIT INFORMASI PROFIL
+    const editProfileModal = document.getElementById('editProfileModal');
+    function openEditProfileModal(focusField = 'all') {
+      const u = getUserProfileData();
+      document.getElementById('editFullName').value = u.name;
+      document.getElementById('editEmail').value = u.email;
+      document.getElementById('editPhone').value = u.phone || '';
+
+      if (editProfileModal) {
+        editProfileModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+
+        setTimeout(() => {
+          if (focusField === 'name') document.getElementById('editFullName').focus();
+          else if (focusField === 'email') document.getElementById('editEmail').focus();
+          else if (focusField === 'phone') document.getElementById('editPhone').focus();
+        }, 100);
+      }
+    }
+
+    function closeEditProfileModal() {
+      if (editProfileModal) {
+        editProfileModal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function saveProfileData(e) {
+      e.preventDefault();
+      const newName = document.getElementById('editFullName').value.trim();
+      const newEmail = document.getElementById('editEmail').value.trim();
+      const newPhone = document.getElementById('editPhone').value.trim();
+
+      if (!newName || !newEmail) {
+        showToast('Data Belum Lengkap', 'Nama lengkap dan email wajib diisi.', true);
+        return;
+      }
+
+      saveUserProfileData({
+        name: newName,
+        email: newEmail,
+        phone: newPhone
+      });
+
+      renderProfileHeader();
+      closeEditProfileModal();
+      showToast('Perubahan Disimpan', 'Data profil personal Anda berhasil diperbarui!');
+    }
+
+    // 8. MODAL TAMBAH / UBAH ALAMAT
+    const addressModal = document.getElementById('addressModal');
+    function openAddAddressModal() {
+      document.getElementById('addressModalTitle').textContent = 'Tambah Alamat Baru';
+      document.getElementById('editAddressIndex').value = '-1';
+      document.getElementById('addrLabelInput').value = '';
+      
+      const u = getUserProfileData();
+      document.getElementById('addrRecipientInput').value = u.name;
+      document.getElementById('addrPhoneInput').value = u.phone || '';
+      document.getElementById('addrCityInput').value = '';
+      document.getElementById('addrCompleteInput').value = '';
+      document.getElementById('addrZipInput').value = '';
+      document.getElementById('addrIsPrimary').checked = false;
+
+      if (addressModal) {
+        addressModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function openEditAddressModal(index) {
+      const addresses = getAddresses();
+      const item = addresses[index];
+      if (!item) return;
+
+      document.getElementById('addressModalTitle').textContent = 'Ubah Alamat Pengiriman';
+      document.getElementById('editAddressIndex').value = index;
+      document.getElementById('addrLabelInput').value = item.label || '';
+      document.getElementById('addrRecipientInput').value = item.recipient || '';
+      document.getElementById('addrPhoneInput').value = item.phone || '';
+      document.getElementById('addrCityInput').value = item.city || '';
+      document.getElementById('addrCompleteInput').value = item.address || '';
+      document.getElementById('addrZipInput').value = item.zip || '';
+      document.getElementById('addrIsPrimary').checked = !!item.isPrimary;
+
+      if (addressModal) {
+        addressModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeAddressModal() {
+      if (addressModal) {
+        addressModal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function saveAddressData(e) {
+      e.preventDefault();
+      const index = parseInt(document.getElementById('editAddressIndex').value, 10);
+      const addresses = getAddresses();
+
+      const newAddr = {
+        id: index >= 0 ? addresses[index].id : 'addr-' + Date.now(),
+        label: document.getElementById('addrLabelInput').value.trim(),
+        recipient: document.getElementById('addrRecipientInput').value.trim(),
+        phone: document.getElementById('addrPhoneInput').value.trim(),
+        city: document.getElementById('addrCityInput').value.trim(),
+        address: document.getElementById('addrCompleteInput').value.trim(),
+        zip: document.getElementById('addrZipInput').value.trim(),
+        isPrimary: document.getElementById('addrIsPrimary').checked
+      };
+
+      if (newAddr.isPrimary) {
+        addresses.forEach(a => a.isPrimary = false);
+      }
+
+      if (index >= 0) {
+        addresses[index] = newAddr;
+      } else {
+        if (addresses.length === 0) newAddr.isPrimary = true;
+        addresses.push(newAddr);
+      }
+
+      saveAddresses(addresses);
+      closeAddressModal();
+      showToast('Alamat Disimpan', 'Alamat pengiriman berhasil diperbarui!');
+    }
+
+    // 9. MODAL DETAIL PESANAN
+    const orderDetailModal = document.getElementById('orderDetailModal');
+    function openOrderDetailModal(orderId) {
+      const orders = getOrders();
+      const order = orders.find(o => o.id === orderId) || orders[0];
+      if (!order) return;
+
+      document.getElementById('orderDetailInvoice').textContent = order.id;
+      document.getElementById('orderDetailDate').textContent = order.date;
+      
+      const badge = document.getElementById('orderDetailStatusBadge');
+      if (badge) {
+        badge.textContent = order.status || 'Diproses';
+        badge.className = `badge-status ${(order.status === 'Selesai') ? 'completed' : 'processing'}`;
+      }
+
+      const cust = order.customer || {};
+      document.getElementById('modalOrderRecipient').textContent = `${cust.name || 'Aditya Lionil Nachery'}${cust.phone ? ' (' + cust.phone + ')' : ''}`;
+      document.getElementById('modalOrderAddress').textContent = `${cust.address || '-'}, ${cust.city || ''} (${cust.zip || ''})`;
+
+      document.getElementById('modalOrderCourier').textContent = order.courier || 'JNE Regular (1-3 Hari)';
+      document.getElementById('modalOrderPayment').textContent = order.payment || 'Transfer Virtual Account';
+
+      // Items list
+      const itemsContainer = document.getElementById('modalOrderItemsList');
+      if (itemsContainer) {
+        const items = order.items && order.items.length > 0 ? order.items : [
+          { name: 'Obsidian Kinetic Pulse', variant: 'Ukuran 42', price: order.total, qty: 1, image: 'Images Shoes/Obsidian Potential.jpg' }
+        ];
+
+        itemsContainer.innerHTML = items.map(it => `
+          <div class="order-detail-item">
+            <img src="${it.image || 'images/Logo SoleStock.png'}" alt="${it.name}" class="order-detail-img" onerror="this.src='images/Logo SoleStock.png'">
+            <div class="order-detail-info">
+              <div class="order-detail-name">${it.name}</div>
+              <div class="order-detail-meta">${it.variant || 'Ukuran 42'} • Qty: ${it.qty || 1}</div>
+            </div>
+            <div class="order-detail-price">${formatRupiah((it.price || 0) * (it.qty || 1))}</div>
+          </div>
+        `).join('');
+      }
+
+      // Calculations
+      document.getElementById('modalOrderSubtotal').textContent = formatRupiah(order.subtotal || order.total);
+      document.getElementById('modalOrderShipping').textContent = (order.shippingCost === 0 || !order.shippingCost) ? 'GRATIS' : formatRupiah(order.shippingCost);
+
+      const discountRow = document.getElementById('modalOrderDiscountRow');
+      if (order.discount && order.discount > 0) {
+        discountRow.style.display = 'flex';
+        document.getElementById('modalOrderDiscount').textContent = `- ${formatRupiah(order.discount)}`;
+      } else {
+        discountRow.style.display = 'none';
+      }
+
+      document.getElementById('modalOrderGrandTotal').textContent = formatRupiah(order.total);
+
+      if (orderDetailModal) {
+        orderDetailModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeOrderDetailModal() {
+      if (orderDetailModal) {
+        orderDetailModal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // 10. PENGATURAN KATA SANDI & NOTIFIKASI
+    function handlePasswordChange(e) {
+      e.preventDefault();
+      const cur = document.getElementById('currentPassword').value;
+      const nw = document.getElementById('newPassword').value;
+      const conf = document.getElementById('confirmNewPassword').value;
+
+      if (nw !== conf) {
+        showToast('Konfirmasi Gagal', 'Kata sandi baru dan konfirmasi tidak cocok.', true);
+        return;
+      }
+
+      if (nw.length < 6) {
+        showToast('Kata Sandi Lemah', 'Kata sandi minimal 6 karakter.', true);
+        return;
+      }
+
+      document.getElementById('passwordChangeForm').reset();
+      showToast('Kata Sandi Berhasil Diubah', 'Gunakan kata sandi baru saat login berikutnya.');
+    }
+
+    function saveNotificationPrefs() {
+      const prefs = {
+        promo: document.getElementById('notifPromo').checked,
+        shipping: document.getElementById('notifShipping').checked,
+        newDrops: document.getElementById('notifNewDrops').checked
+      };
+      try {
+        localStorage.setItem('solestock_notifications', JSON.stringify(prefs));
+      } catch (e) {}
+      showToast('Pengaturan Disimpan', 'Preferensi notifikasi akun Anda telah diperbarui.');
+    }
+
+    // 11. LOGOUT ACTION
+    const logoutModal = document.getElementById('logoutConfirmModal');
+    const btnLogout = document.getElementById('btnSidebarLogout');
+
+    if (btnLogout) {
+      btnLogout.addEventListener('click', () => {
+        if (logoutModal) {
+          logoutModal.classList.add('active');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+    }
+
+    function closeLogoutModal() {
+      if (logoutModal) {
+        logoutModal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function confirmLogoutAction() {
+      try {
+        localStorage.removeItem('soleStockUser');
+        localStorage.removeItem('solestock_user');
+      } catch (e) {}
+
+      showToast('Berhasil Keluar', 'Anda telah keluar dari akun. Mengalihkan ke Beranda...');
+
+      setTimeout(() => {
+        window.location.replace('index.html');
+      }, 700);
+    }
+
+    // Close modal on backdrop click / ESC
+    const deleteAddressModalEl = document.getElementById('deleteAddressModal');
+    [editProfileModal, addressModal, deleteAddressModalEl, orderDetailModal, logoutModal].forEach(modal => {
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+          }
+        });
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeEditProfileModal();
+        closeAddressModal();
+        closeDeleteAddressModal();
+        closeOrderDetailModal();
+        closeLogoutModal();
+      }
+    });
+
+    // ==========================================
+    // SOLESTOCK SEARCH HISTORY MANAGER
+    // ==========================================
+    const SearchHistory = {
+      STORAGE_KEY: 'solestock_search_history',
+      MAX_ITEMS: 6,
+
+      getItems() {
+        try {
+          const data = localStorage.getItem(this.STORAGE_KEY);
+          return data ? JSON.parse(data) : [];
+        } catch (e) {
+          return [];
+        }
+      },
+
+      save(keyword) {
+        const q = (keyword || '').trim();
+        if (!q || q.length < 2) return;
+        let items = this.getItems();
+        items = items.filter(item => item.toLowerCase() !== q.toLowerCase());
+        items.unshift(q);
+        if (items.length > this.MAX_ITEMS) items = items.slice(0, this.MAX_ITEMS);
+        try {
+          localStorage.setItem(this.STORAGE_KEY, JSON.stringify(items));
+        } catch (e) {}
+      },
+
+      remove(keyword) {
+        let items = this.getItems();
+        items = items.filter(item => item.toLowerCase() !== (keyword || '').toLowerCase());
+        try {
+          localStorage.setItem(this.STORAGE_KEY, JSON.stringify(items));
+        } catch (e) {}
+      },
+
+      clear() {
+        try {
+          localStorage.removeItem(this.STORAGE_KEY);
+        } catch (e) {}
+      },
+
+      init(formSelector = '.search', inputSelector = 'input[type="search"]') {
+        const forms = document.querySelectorAll(formSelector);
+        forms.forEach(form => {
+          const input = form.querySelector(inputSelector);
+          if (!input) return;
+
+          let dropdown = form.querySelector('.search-history-dropdown');
+          if (!dropdown) {
+            dropdown = document.createElement('div');
+            dropdown.className = 'search-history-dropdown';
+            form.appendChild(dropdown);
+          }
+
+          const renderDropdown = () => {
+            const history = this.getItems();
+            if (history.length === 0) {
+              dropdown.innerHTML = `
+                <div class="search-history-header">
+                  <span class="search-history-title">Riwayat Pencarian</span>
+                </div>
+                <div class="search-history-empty">Belum ada riwayat pencarian</div>
+              `;
+              return false;
+            }
+
+            let listHtml = '';
+            history.forEach(item => {
+              const safeItem = item.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+              listHtml += `
+                <li class="search-history-item" data-query="${safeItem}">
+                  <div class="search-history-item-left">
+                    <span class="search-history-icon">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                      </svg>
+                    </span>
+                    <span class="search-history-text">${safeItem}</span>
+                  </div>
+                  <button type="button" class="search-history-remove-btn" title="Hapus riwayat" data-remove="${safeItem}">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                  </button>
+                </li>
+              `;
+            });
+
+            dropdown.innerHTML = `
+              <div class="search-history-header">
+                <span class="search-history-title">Riwayat Pencarian</span>
+                <button type="button" class="search-history-clear-all" id="clearAllSearchHistoryBtn">Hapus Riwayat</button>
+              </div>
+              <ul class="search-history-list">
+                ${listHtml}
+              </ul>
+            `;
+
+            dropdown.querySelectorAll('.search-history-item').forEach(li => {
+              li.addEventListener('click', (e) => {
+                if (e.target.closest('.search-history-remove-btn')) return;
+                const q = li.getAttribute('data-query');
+                input.value = q;
+                SearchHistory.save(q);
+                dropdown.classList.remove('active');
+                window.location.href = 'Search.html?q=' + encodeURIComponent(q);
+              });
+            });
+
+            dropdown.querySelectorAll('.search-history-remove-btn').forEach(btn => {
+              btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const q = btn.getAttribute('data-remove');
+                SearchHistory.remove(q);
+                const stillHas = renderDropdown();
+                if (!stillHas) dropdown.classList.remove('active');
+              });
+            });
+
+            const clearBtn = dropdown.querySelector('#clearAllSearchHistoryBtn');
+            if (clearBtn) {
+              clearBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                SearchHistory.clear();
+                renderDropdown();
+                dropdown.classList.remove('active');
+              });
+            }
+
+            return true;
+          };
+
+          const showDropdown = () => {
+            const hasItems = renderDropdown();
+            if (hasItems) dropdown.classList.add('active');
+            else dropdown.classList.remove('active');
+          };
+
+          input.addEventListener('focus', showDropdown);
+          input.addEventListener('click', showDropdown);
+
+          document.addEventListener('click', (e) => {
+            if (!form.contains(e.target)) dropdown.classList.remove('active');
+          });
+
+          input.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') dropdown.classList.remove('active');
+          });
+        });
+      }
+    };
+
+    // 12. INITIALIZATION
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProfileHeader();
+      renderAddresses();
+      renderOrders();
+      SearchHistory.init();
+
+      // Sinkronisasi Cart Badge
+      try {
+        const cart = JSON.parse(localStorage.getItem('solestock_cart') || '[]');
+        const badge = document.getElementById('cartBadge');
+        if (badge) {
+          const total = cart.reduce((sum, it) => sum + (it.qty || 1), 0);
+          badge.textContent = total;
+          badge.style.display = total > 0 ? 'flex' : 'none';
+        }
+      } catch (e) {}
+
+      // Avatar edit trigger
+      const editAvatarBtn = document.getElementById('btnEditAvatar');
+      if (editAvatarBtn) {
+        editAvatarBtn.addEventListener('click', () => openEditProfileModal('name'));
+      }
+    });
+  </script>
+
+</body>
+</html>

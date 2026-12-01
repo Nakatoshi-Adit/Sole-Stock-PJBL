@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesanan Berhasil | Tahap 3 Selesai - SoleStock Athletic Gear</title>
+  
+  <!-- Google Fonts: Space Grotesk & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Selesai Stylesheet -->
+  <link rel="stylesheet" href="Selesai.css">
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- ================= STICKY NAVBAR ================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="header-logo" aria-label="SoleStock Beranda">
+        <img src="images/Logo SoleStock.png" alt="SoleStock Logo Official" onerror="this.src='images/Logo SoleStock.png'">
+        <div class="header-logo-text">
+          <strong>SoleStock</strong>
+          <small>ATHLETIC GEAR</small>
+        </div>
+      </a>
+
+      <!-- Stepper 3 Tahap: Selesai Semua -->
+      <nav class="checkout-stepper" aria-label="Tahapan Transaksi">
+        <div class="step-item completed">
+          <span class="step-circle" aria-hidden="true">✓</span>
+          <span class="step-label">Keranjang</span>
+        </div>
+
+        <div class="step-line completed"></div>
+
+        <div class="step-item completed">
+          <span class="step-circle" aria-hidden="true">✓</span>
+          <span class="step-label">Pengiriman &amp; Bayar</span>
+        </div>
+
+        <div class="step-line completed"></div>
+
+        <div class="step-item active">
+          <span class="step-circle" aria-hidden="true">✓</span>
+          <span class="step-label">Selesai</span>
+        </div>
+      </nav>
+
+      <!-- Actions in Header -->
+      <div class="header-actions">
+        <a href="profile.html" class="back-shop-btn" id="navProfileBtn" aria-label="Profil Akun Saya">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span id="navProfileText">Profil</span>
+        </a>
+        <a href="Shop.html" class="back-shop-btn" aria-label="Katalog Belanja">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          <span>Katalog Sepatu</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT: TAHAP 3 SELESAI ================= -->
+  <main class="success-container">
+
+    <!-- 1. Hero Confirmation Card -->
+    <section class="success-hero-card">
+      <div class="success-icon-badge">
+        <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h1 class="success-title">Pesanan Berhasil Dibuat!</h1>
+      <p class="success-subtitle">
+        Terima kasih telah mempercayakan performa lari Anda bersama SoleStock. Rincian pesanan telah berhasil dicatat dan sedang disiapkan oleh tim logistik kami untuk segera dikirim.
+      </p>
+    </section>
+
+    <!-- 2. Struk Transaksi Resmi -->
+    <article class="receipt-card" id="receiptCard">
+      
+      <!-- Header Invoice Bar -->
+      <div class="receipt-header-bar">
+        <div class="receipt-invoice-info">
+          <span class="receipt-inv-label">Nomor Transaksi / Invoice</span>
+          <div class="receipt-inv-number-wrap">
+            <span class="receipt-inv-number" id="receiptInvoice">#SLS-2026-881923</span>
+            <button type="button" class="btn-copy-code" id="btnCopyInvoice" title="Salin Nomor Invoice">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Salin</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="receipt-date-status">
+          <span class="receipt-date-text" id="receiptDate">23 Nov 2026, 12:30 WIB</span>
+          <span class="badge-order-status" id="receiptStatus">Diproses (Menunggu Kurir)</span>
+        </div>
+      </div>
+
+      <!-- Info Penerima & Ekspedisi Grid -->
+      <div class="receipt-meta-grid">
+        <!-- Penerima -->
+        <div class="receipt-meta-box">
+          <span class="receipt-meta-heading">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Tujuan Pengiriman
+          </span>
+          <div class="receipt-meta-name" id="receiptCustomerName">Aditya Lionil Nachery</div>
+          <div class="receipt-meta-text" id="receiptCustomerPhone">+62 812-3456-7890</div>
+          <div class="receipt-meta-text" id="receiptCustomerAddress" style="margin-top: 4px;">
+            Jl. Boulevard Raya Blok A4 No. 18, Kelapa Gading Timur, Jakarta Utara (14240)
+          </div>
+        </div>
+
+        <!-- Ekspedisi & Bayar -->
+        <div class="receipt-meta-box">
+          <span class="receipt-meta-heading">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+              <line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+            Kurir &amp; Pembayaran
+          </span>
+          <div class="receipt-meta-name" id="receiptCourier">JNE Regular (1-3 Hari Kerja)</div>
+          <div class="receipt-meta-text" id="receiptPayment">Transfer Virtual Account (BCA)</div>
+          <div class="receipt-meta-text" style="color: var(--green); font-weight: 700; margin-top: 4px;">
+            ✓ Status Pembayaran: Terverifikasi
+          </div>
+        </div>
+      </div>
+
+      <!-- Daftar Sepatu yang Dibeli -->
+      <h3 class="receipt-section-title">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        Daftar Sepatu yang Dipesan
+      </h3>
+
+      <div class="receipt-items-list" id="receiptItemsList">
+        <!-- Render dinamis item pesanan -->
+      </div>
+
+      <!-- Rincian Biaya -->
+      <div class="receipt-summary-box">
+        <div class="summary-row">
+          <span>Subtotal Produk</span>
+          <span id="receiptSubtotal" style="font-weight: 600;">Rp 2.399.000</span>
+        </div>
+        <div class="summary-row">
+          <span>Biaya Pengiriman</span>
+          <span id="receiptShipping" style="font-weight: 600; color: var(--green);">GRATIS</span>
+        </div>
+        <div class="summary-row" id="receiptDiscountRow" style="display: none; color: var(--green);">
+          <span>Diskon Promo Member</span>
+          <span id="receiptDiscount">- Rp 0</span>
+        </div>
+        <div class="summary-row total-row">
+          <span class="total-label">Total Pembayaran</span>
+          <span class="total-value" id="receiptGrandTotal">Rp 2.399.000</span>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- 3. Dua Tombol Aksi Utama -->
+    <div class="action-buttons-group">
+      <a href="profile.html" class="btn-action-primary">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>Lihat Pesanan Saya</span>
+      </a>
+
+      <a href="Shop.html" class="btn-action-secondary">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Lanjut Belanja</span>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        
+        <!-- Brand Info -->
+        <div class="footer-col">
+          <div class="header-logo" style="margin-bottom: 14px;">
+            <img src="images/Logo SoleStock.png" alt="SoleStock Logo" onerror="this.src='images/Logo SoleStock.png'">
+            <div class="header-logo-text">
+              <strong>SoleStock</strong>
+              <small>ATHLETIC GEAR</small>
+            </div>
+          </div>
+          <p>
+            Destinasi resmi sepatu lari dan performa kelas dunia di Indonesia. Kami menjamin 100% keaslian produk Brand New In Box (BNIB) untuk kenyamanan lari terbaik Anda.
+          </p>
+        </div>
+
+        <!-- Belanja -->
+        <div class="footer-col">
+          <h4>Kategori Belanja</h4>
+          <a href="Shop.html">Road Running</a>
+          <a href="Shop.html">Marathon Race Series</a>
+          <a href="Shop.html">Trail Running</a>
+          <a href="Shop.html">Aksesoris &amp; Kaos Kaki</a>
+        </div>
+
+        <!-- Bantuan -->
+        <div class="footer-col">
+          <h4>Bantuan Pelanggan</h4>
+          <a href="#">Status Pengiriman</a>
+          <a href="#">Kebijakan Garansi BNIB</a>
+          <a href="#">Panduan Ukuran Sepatu</a>
+          <a href="#">Syarat &amp; Ketentuan</a>
+        </div>
+
+        <!-- Kontak -->
+        <div class="footer-col">
+          <h4>Hubungi Kami</h4>
+          <p style="margin-bottom: 8px;">WhatsApp: 0812-3456-7890</p>
+          <p style="margin-bottom: 8px;">Email: support@solestock.com</p>
+          <p>Senin - Minggu: 08.00 - 21.00 WIB</p>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 SoleStock Athletic Gear. Seluruh hak cipta dilindungi undang-undang.</p>
+        <p>Garansi 100% Original BNIB Resmi Indonesia</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    /* ==========================================================
+       SOLESTOCK - SELESAI / CONFIRMATION CONTROLLER
+       ========================================================== */
+
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function showToast(title, message) {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--green);">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <div>
+          <div style="font-weight: 700; font-size: 0.88rem;">${title}</div>
+          <div style="font-size: 0.8rem; color: rgba(255,255,255,0.85);">${message}</div>
+        </div>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3200);
+    }
+
+    function copyToClipboard(text, label) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Tersalin!', `${label} ${text} berhasil disalin ke clipboard.`);
+        }).catch(() => {
+          fallbackCopyText(text, label);
+        });
+      } else {
+        fallbackCopyText(text, label);
+      }
+    }
+
+    function fallbackCopyText(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Tersalin!', `${label} ${text} berhasil disalin ke clipboard.`);
+      } catch (err) {}
+      document.body.removeChild(ta);
+    }
+
+    // 1. Ambil Data Pesanan Terakhir
+    function getLastOrderData() {
+      try {
+        const rawLast = localStorage.getItem('solestock_last_order');
+        if (rawLast) {
+          const parsed = JSON.parse(rawLast);
+          if (parsed && parsed.id) return parsed;
+        }
+      } catch (e) {}
+
+      // Fallback ke riwayat pesanan pertama jika ada
+      try {
+        const rawOrders = localStorage.getItem('solestock_orders');
+        if (rawOrders) {
+          const orders = JSON.parse(rawOrders);
+          if (Array.isArray(orders) && orders.length > 0) return orders[0];
+        }
+      } catch (e) {}
+
+      // Fallback demo data jika halaman dibuka langsung tanpa checkout
+      return {
+        id: '#SLS-2026-' + Math.floor(100000 + Math.random() * 900000),
+        date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB',
+        customer: {
+          name: 'Pelari SoleStock',
+          phone: '+62 812-3456-7890',
+          address: 'Jl. Boulevard Raya No. 18',
+          city: 'Jakarta Utara',
+          zip: '14240'
+        },
+        items: [
+          {
+            name: 'Obsidian Kinetic Pulse',
+            variant: 'Ukuran 42 • Obsidian Jet Black',
+            price: 2399000,
+            qty: 1,
+            image: 'Images Shoes/Obsidian Potential.jpg'
+          }
+        ],
+        courier: 'JNE Regular (1-3 Hari Kerja)',
+        payment: 'Transfer Virtual Account (BCA)',
+        subtotal: 2399000,
+        shippingCost: 0,
+        discount: 0,
+        total: 2399000,
+        status: 'Diproses'
+      };
+    }
+
+    // 2. Render Struk Transaksi
+    function renderReceipt() {
+      const order = getLastOrderData();
+
+      document.getElementById('receiptInvoice').textContent = order.id;
+      document.getElementById('receiptDate').textContent = order.date;
+      document.getElementById('receiptStatus').textContent = order.status || 'Diproses';
+
+      const cust = order.customer || {};
+      document.getElementById('receiptCustomerName').textContent = cust.name || 'Pelari SoleStock';
+      document.getElementById('receiptCustomerPhone').textContent = cust.phone || '-';
+      document.getElementById('receiptCustomerAddress').textContent = `${cust.address || '-'}, ${cust.city || ''} ${cust.zip ? `(${cust.zip})` : ''}`;
+
+      document.getElementById('receiptCourier').textContent = order.courier || 'JNE Regular (1-3 Hari Kerja)';
+      document.getElementById('receiptPayment').textContent = order.payment || 'Virtual Account';
+
+      // Items list
+      const itemsContainer = document.getElementById('receiptItemsList');
+      const items = (order.items && order.items.length > 0) ? order.items : [
+        {
+          name: 'Obsidian Kinetic Pulse',
+          variant: 'Ukuran 42',
+          price: order.total || 2399000,
+          qty: 1,
+          image: 'Images Shoes/Obsidian Potential.jpg'
+        }
+      ];
+
+      itemsContainer.innerHTML = items.map(item => `
+        <div class="receipt-item-row">
+          <img src="${item.image || 'images/Logo SoleStock.png'}" alt="${item.name}" class="receipt-item-thumb" onerror="this.src='images/Logo SoleStock.png'">
+          <div class="receipt-item-details">
+            <div class="receipt-item-name">${item.name}</div>
+            <div class="receipt-item-meta">${item.variant || 'Ukuran 42'} • Qty: ${item.qty || 1}</div>
+          </div>
+          <div class="receipt-item-price">${formatRupiah((item.price || 0) * (item.qty || 1))}</div>
+        </div>
+      `).join('');
+
+      // Calculations
+      document.getElementById('receiptSubtotal').textContent = formatRupiah(order.subtotal || order.total);
+      
+      const shipEl = document.getElementById('receiptShipping');
+      if (order.shippingCost === 0 || !order.shippingCost) {
+        shipEl.textContent = 'GRATIS';
+        shipEl.style.color = 'var(--green)';
+      } else {
+        shipEl.textContent = formatRupiah(order.shippingCost);
+        shipEl.style.color = '';
+      }
+
+      const discRow = document.getElementById('receiptDiscountRow');
+      if (order.discount && order.discount > 0) {
+        discRow.style.display = 'flex';
+        document.getElementById('receiptDiscount').textContent = '- ' + formatRupiah(order.discount);
+      } else {
+        discRow.style.display = 'none';
+      }
+
+      document.getElementById('receiptGrandTotal').textContent = formatRupiah(order.total);
+
+      // Button Copy
+      const btnCopy = document.getElementById('btnCopyInvoice');
+      if (btnCopy) {
+        btnCopy.onclick = () => copyToClipboard(order.id, 'Nomor Invoice');
+      }
+    }
+
+    // 3. Sinkronisasi Profile Navbar
+    function setupProfileNav() {
+      const btn = document.getElementById('navProfileBtn');
+      const txt = document.getElementById('navProfileText');
+      if (!btn) return;
+
+      const isOwner = localStorage.getItem('soleStockRole') === 'owner';
+      if (isOwner) {
+        if (txt) txt.textContent = 'Owner';
+        btn.href = 'Owner.html';
+        btn.setAttribute('title', 'Dashboard Owner SoleStock HQ');
+        return;
+      }
+
+      try {
+        const raw = localStorage.getItem('soleStockUser') || localStorage.getItem('solestock_user');
+        if (raw && (raw === 'true' || raw === '1' || JSON.parse(raw).loggedIn)) {
+          let u = { name: 'Member' };
+          if (raw !== 'true' && raw !== '1') u = JSON.parse(raw);
+          const name = u.name || (u.email ? u.email.split('@')[0] : 'Member');
+          if (txt) txt.textContent = name.split(' ')[0];
+          btn.href = 'profile.html';
+          btn.setAttribute('title', `Akun: ${name} (Buka Profil)`);
+          return;
+        }
+      } catch (e) {}
+
+      if (txt) txt.textContent = 'Profil';
+      btn.href = 'Login.html';
+    }
+
+    // 4. Search History Manager
+    const SearchHistory = {
+      STORAGE_KEY: 'solestock_search_history',
+      MAX_ITEMS: 6,
+      getItems() {
+        try {
+          const data = localStorage.getItem(this.STORAGE_KEY);
+          return data ? JSON.parse(data) : [];
+        } catch (e) {
+          return [];
+        }
+      },
+      save(keyword) {
+        const q = (keyword || '').trim();
+        if (!q || q.length < 2) return;
+        let items = this.getItems();
+        items = items.filter(item => item.toLowerCase() !== q.toLowerCase());
+        items.unshift(q);
+        if (items.length > this.MAX_ITEMS) items = items.slice(0, this.MAX_ITEMS);
+        try { localStorage.setItem(this.STORAGE_KEY, JSON.stringify(items)); } catch (e) {}
+      },
+      clear() {
+        try { localStorage.removeItem(this.STORAGE_KEY); } catch (e) {}
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderReceipt();
+      setupProfileNav();
+    });
+  </script>
+
+</body>
+</html>

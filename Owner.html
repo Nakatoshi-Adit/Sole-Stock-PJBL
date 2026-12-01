@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Dashboard HQ - SoleStock Athletic Gear</title>
+
+  <!-- Immediate Owner Auth Guard -->
+  <script>
+    (function() {
+      try {
+        var role = localStorage.getItem('soleStockRole');
+        if (role !== 'owner') {
+          window.location.replace('Login.html?redirect=Owner.html');
+        }
+      } catch (e) {
+        window.location.replace('Login.html?redirect=Owner.html');
+      }
+    })();
+  </script>
+
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Dashboard Stylesheet -->
+  <link rel="stylesheet" href="Owner.css">
+</head>
+<body>
+
+  <div class="owner-app">
+
+    <!-- ======================================================================
+         SIDEBAR KIRI
+         ====================================================================== -->
+    <aside class="owner-sidebar" id="ownerSidebar">
+      
+      <!-- Brand Logo & HQ Badge -->
+      <div class="sidebar-header">
+        <a href="Owner.html" class="sidebar-logo">
+          <img src="images/Logo SoleStock.png" alt="SoleStock Logo">
+          <div class="sidebar-logo-text">
+            <strong>SoleStock</strong>
+            <small>ATHLETIC GEAR</small>
+          </div>
+        </a>
+        <span class="badge-hq">HQ</span>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Menu Utama</div>
+        <ul class="sidebar-menu">
+          <li>
+            <button type="button" class="sidebar-link active" data-tab="tab-overview" data-title="Ringkasan Eksekutif">
+              <span class="sidebar-link-content">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span>Ringkasan / Dashboard</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sidebar-link" data-tab="tab-inventory" data-title="Katalog & Stok Gudang">
+              <span class="sidebar-link-content">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                <span>Katalog &amp; Stok</span>
+              </span>
+              <span class="nav-badge-count" id="inventoryCountBadge">12</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sidebar-link" data-tab="tab-orders" data-title="Manajemen Pesanan Masuk">
+              <span class="sidebar-link-content">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9" cy="21" r="1"></circle>
+                  <circle cx="20" cy="21" r="1"></circle>
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <span>Pesanan Masuk</span>
+              </span>
+              <span class="nav-badge-count" id="pendingOrdersBadge">0</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sidebar-link" data-tab="tab-customers" data-title="Basis Data Pelanggan">
+              <span class="sidebar-link-content">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span>Pelanggan</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sidebar-link" data-tab="tab-finance" data-title="Laporan Keuangan & Penjualan">
+              <span class="sidebar-link-content">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="1" x2="12" y2="23"></line>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+                <span>Laporan Keuangan</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sidebar-link" data-tab="tab-settings" data-title="Pengaturan Toko SoleStock">
+              <span class="sidebar-link-content">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span>Pengaturan Toko</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="nav-section-label" style="margin-top: 18px;">Akses Toko</div>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="index.html" class="sidebar-link" style="color: var(--white); background: rgba(242, 106, 15, 0.15); border-color: rgba(242, 106, 15, 0.35);">
+              <span class="sidebar-link-content">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+                <span style="font-weight: 700; color: #fff;">Lihat Toko (index.html)</span>
+              </span>
+              <span style="font-size: 0.8rem; color: var(--orange); font-weight: 800;">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a href="Shop.html" class="sidebar-link">
+              <span class="sidebar-link-content">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <span>Katalog Shop.html</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Bottom: Warehouse Status & Logout -->
+      <div class="sidebar-footer">
+        <div class="warehouse-status-box">
+          <div class="warehouse-status-top">
+            <span class="status-indicator-wrap">
+              <span class="indicator-pulse"></span>
+              Operasional Aktif
+            </span>
+          </div>
+          <div class="warehouse-sub">Gudang Utama Jakarta &bull; JKT-01</div>
+        </div>
+
+        <button type="button" class="btn-sidebar-logout" id="ownerLogoutBtn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Keluar Sesi Owner</span>
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- ======================================================================
+         MAIN CONTENT WRAPPER
+         ====================================================================== -->
+    <main class="owner-main">
+
+      <!-- Topbar Header -->
+      <header class="owner-topbar">
+        <div class="topbar-left">
+          <button type="button" class="btn-mobile-menu" id="mobileMenuToggle" aria-label="Buka Menu">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="topbar-breadcrumb">
+            <span>SoleStock HQ</span>
+            <span>/</span>
+            <strong id="breadcrumbActive">Ringkasan Eksekutif</strong>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Quick Store View Link -->
+          <a href="index.html" class="btn-secondary-action" style="padding: 7px 14px; font-size: 0.82rem; font-weight: 700; color: var(--orange); border-color: rgba(242, 106, 15, 0.4); background-color: var(--orange-light);">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span>Lihat Toko (index.html)</span>
+          </a>
+
+          <!-- Notification Bell Dropdown -->
+          <div class="notification-wrap">
+            <button type="button" class="btn-icon-notify" id="notifyBtn" aria-label="Notifikasi Toko">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span class="notify-badge-dot"></span>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div class="notify-dropdown" id="notifyDropdown">
+              <div class="notify-dropdown-head">
+                <strong>Notifikasi Toko</strong>
+                <span id="unreadNotifyCount">3 Baru</span>
+              </div>
+              <ul class="notify-dropdown-list" id="notifyList">
+                <li class="notify-item">
+                  <div class="notify-item-icon">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="9" cy="21" r="1"></circle>
+                      <circle cx="20" cy="21" r="1"></circle>
+                      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="notify-item-title">Pesanan baru <strong id="notifyLastOrderId">#SLS-2026-784912</strong> masuk untuk pengiriman via J&amp;T Express.</div>
+                    <div class="notify-item-time">Baru saja &bull; Real Time</div>
+                  </div>
+                </li>
+                <li class="notify-item">
+                  <div class="notify-item-icon" style="background-color: var(--amber-light); color: var(--amber);">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                      <line x1="12" y1="9" x2="12" y2="13"></line>
+                      <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="notify-item-title">Stok <strong>Velocita Carbon Elite</strong> tersisa 14 pasang di Gudang JKT-01.</div>
+                    <div class="notify-item-time">15 menit yang lalu</div>
+                  </div>
+                </li>
+                <li class="notify-item">
+                  <div class="notify-item-icon" style="background-color: var(--green-light); color: var(--green);">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="notify-item-title">Target omset mingguan Rp 140.000.000 telah tercapai 100%!</div>
+                    <div class="notify-item-time">1 jam yang lalu</div>
+                  </div>
+                </li>
+              </ul>
+              <div class="notify-dropdown-foot">
+                <button type="button" onclick="showToast('Notifikasi', 'Semua notifikasi telah ditandai dibaca.')">Tandai Semua Dibaca</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Owner Profile Head Card -->
+          <div class="owner-profile-pill">
+            <div class="owner-avatar">AL</div>
+            <div class="owner-info-text">
+              <strong>Aditya Lionil N.</strong>
+              <small>Store Owner</small>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Body Content -->
+      <div class="owner-body">
+
+        <!-- ==================================================================
+             EXECUTIVE HEADER (Title, Dynamic Date, Actions)
+             ================================================================== -->
+        <div class="executive-header">
+          <div>
+            <div class="exec-eyebrow">
+              <span class="sync-dot"></span>
+              RINGKASAN EKSEKUTIF &bull; REAL TIME SYNC
+            </div>
+            <h1 class="exec-title">Selamat Datang, Owner</h1>
+            <div class="exec-date" id="execDateText">Memuat tanggal operasional...</div>
+          </div>
+          <div class="exec-actions">
+            <button type="button" class="btn-secondary-action" id="btnExportReport">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Unduh Laporan</span>
+            </button>
+            <button type="button" class="btn-primary-orange" id="btnOpenAddProduct">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>+ Tambah Produk</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             TAB 1: OVERVIEW / RINGKASAN
+             ================================================================== -->
+        <section class="tab-content-panel active" id="tab-overview">
+
+          <!-- 4 KPI Cards Grid -->
+          <div class="kpi-grid">
+            
+            <!-- KPI 1: Pendapatan -->
+            <div class="kpi-card">
+              <div class="kpi-card-head">
+                <span class="kpi-label">Total Pendapatan Bulan Ini</span>
+                <div class="kpi-icon-box orange">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-value" id="kpiRevenue">Rp 148.520.000</div>
+              <div class="kpi-footer">
+                <span class="trend-badge up">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="18 15 12 9 6 15"></polyline>
+                  </svg>
+                  +14.2%
+                </span>
+                <span>vs bulan lalu</span>
+              </div>
+            </div>
+
+            <!-- KPI 2: Pesanan Baru -->
+            <div class="kpi-card">
+              <div class="kpi-card-head">
+                <span class="kpi-label">Total Pesanan Baru</span>
+                <div class="kpi-icon-box blue">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-value" id="kpiTotalOrders">48 Pesanan</div>
+              <div class="kpi-footer">
+                <span class="trend-badge up">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="18 15 12 9 6 15"></polyline>
+                  </svg>
+                  +8.5%
+                </span>
+                <span>transaksi aktif</span>
+              </div>
+            </div>
+
+            <!-- KPI 3: Produk Terjual -->
+            <div class="kpi-card">
+              <div class="kpi-card-head">
+                <span class="kpi-label">Produk Terjual</span>
+                <div class="kpi-icon-box green">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-value">1.284 Pasang</div>
+              <div class="kpi-footer">
+                <span class="trend-badge up">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="18 15 12 9 6 15"></polyline>
+                  </svg>
+                  Semua Seri
+                </span>
+                <span>running &amp; race</span>
+              </div>
+            </div>
+
+            <!-- KPI 4: Stok Gudang -->
+            <div class="kpi-card">
+              <div class="kpi-card-head">
+                <span class="kpi-label">Status Stok Gudang</span>
+                <div class="kpi-icon-box purple">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-value">Normal &amp; Aman</div>
+              <div class="kpi-footer">
+                <span class="trend-badge up" style="background-color: #f3e8ff; color: #9333ea;">
+                  84% Terisi
+                </span>
+                <span>ready kirim hari ini</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- 2-Column Layout Grid -->
+          <div class="overview-layout-grid">
+            
+            <!-- KOLOM KIRI: Tabel Pesanan Masuk Terbaru -->
+            <div class="dashboard-card">
+              <div class="card-header-row">
+                <div class="card-title-group">
+                  <h3>Pesanan Masuk Terbaru</h3>
+                  <p>Sinkronisasi otomatis dengan transaksi pembeli di Checkout</p>
+                </div>
+                <button type="button" class="btn-card-action" onclick="switchTab('tab-orders')">
+                  Lihat Semua Pesanan &rarr;
+                </button>
+              </div>
+
+              <div class="table-responsive">
+                <table class="dashboard-table">
+                  <thead>
+                    <tr>
+                      <th>No. Pesanan</th>
+                      <th>Pelanggan &amp; Tanggal</th>
+                      <th>Item Footwear</th>
+                      <th>Nominal</th>
+                      <th>Status</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overviewOrdersTableBody">
+                    <!-- Populated dynamically via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- KOLOM KANAN: Produk Terlaris & Status Gudang -->
+            <div class="right-panels-col">
+              
+              <!-- Card: Produk Terlaris Minggu Ini -->
+              <div class="dashboard-card">
+                <div class="card-header-row" style="margin-bottom: 16px;">
+                  <div class="card-title-group">
+                    <h3>Produk Terlaris Minggu Ini</h3>
+                    <p>Volume penjualan tertinggi katalog</p>
+                  </div>
+                </div>
+
+                <div class="top-shoes-list">
+                  
+                  <!-- Rank 1: Obsidian Kinetic Pulse -->
+                  <div class="top-shoe-item">
+                    <div class="top-shoe-left">
+                      <div class="top-shoe-rank">1</div>
+                      <img src="Images Shoes/Obsidian.jpg" alt="Obsidian Kinetic Pulse" class="top-shoe-img">
+                      <div class="top-shoe-info">
+                        <strong>Obsidian Kinetic Pulse</strong>
+                        <span>Performance Lifestyle</span>
+                      </div>
+                    </div>
+                    <div class="top-shoe-stat">
+                      <div class="top-shoe-sales">312 terjual</div>
+                      <div class="top-shoe-rev">Rp 748.488.000</div>
+                    </div>
+                  </div>
+
+                  <!-- Rank 2: Velocita Carbon Elite -->
+                  <div class="top-shoe-item">
+                    <div class="top-shoe-left">
+                      <div class="top-shoe-rank">2</div>
+                      <img src="Images Shoes/Velocita Carbon Elite.jpg" alt="Velocita Carbon Elite" class="top-shoe-img">
+                      <div class="top-shoe-info">
+                        <strong>Velocita Carbon Elite</strong>
+                        <span>Elite Carbon Racing</span>
+                      </div>
+                    </div>
+                    <div class="top-shoe-stat">
+                      <div class="top-shoe-sales">284 terjual</div>
+                      <div class="top-shoe-rev">Rp 709.716.000</div>
+                    </div>
+                  </div>
+
+                  <!-- Rank 3: Ortuseight Hypersonic 2.0 -->
+                  <div class="top-shoe-item">
+                    <div class="top-shoe-left">
+                      <div class="top-shoe-rank">3</div>
+                      <img src="Images Shoes/Sepatu Ortuseight Running Hypersonic 2_0 White Ortrange Premium Quality Limited Editon Exclusice New.jpg" alt="Ortuseight Hypersonic 2.0" class="top-shoe-img">
+                      <div class="top-shoe-info">
+                        <strong>Ortuseight Hypersonic 2.0</strong>
+                        <span>Carbon Race Edition</span>
+                      </div>
+                    </div>
+                    <div class="top-shoe-stat">
+                      <div class="top-shoe-sales">256 terjual</div>
+                      <div class="top-shoe-rev">Rp 409.344.000</div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Card: Status Stok Gudang & Ekspedisi -->
+              <div class="dashboard-card">
+                <div class="card-header-row" style="margin-bottom: 14px;">
+                  <div class="card-title-group">
+                    <h3>Kapasitas Gudang JKT-01</h3>
+                    <p>Status penyimpanan &amp; mitra logistik</p>
+                  </div>
+                </div>
+
+                <div class="warehouse-status-content">
+                  <div class="capacity-meter-box">
+                    <div class="capacity-labels">
+                      <span>Kapasitas Terisi</span>
+                      <strong>84% (1.680 / 2.000 Pasang)</strong>
+                    </div>
+                    <div class="capacity-track">
+                      <div class="capacity-fill"></div>
+                    </div>
+                  </div>
+
+                  <div class="courier-status-grid">
+                    <div class="courier-pill">
+                      <span>J&amp;T Express</span>
+                      <span class="dot"></span>
+                    </div>
+                    <div class="courier-pill">
+                      <span>SiCepat</span>
+                      <span class="dot"></span>
+                    </div>
+                    <div class="courier-pill">
+                      <span>JNE Cargo</span>
+                      <span class="dot"></span>
+                    </div>
+                    <div class="courier-pill">
+                      <span>POS Indonesia</span>
+                      <span class="dot"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- ==================================================================
+             TAB 2: KATALOG & STOK GUDANG
+             ================================================================== -->
+        <section class="tab-content-panel" id="tab-inventory">
+          <div class="dashboard-card">
+            <div class="card-header-row">
+              <div class="card-title-group">
+                <h3>Katalog &amp; Manajemen Stok Sepatu</h3>
+                <p>Kelola 12 seri sepatu aktif, harga katalog, dan jumlah stok siap kirim</p>
+              </div>
+              <button type="button" class="btn-primary-orange" onclick="openAddProductModal()">
+                + Tambah Produk Baru
+              </button>
+            </div>
+
+            <div class="panel-toolbar">
+              <div class="panel-search-box">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="inventorySearchInput" placeholder="Cari seri sepatu atau kategori...">
+              </div>
+
+              <div class="toolbar-right-group">
+                <select class="filter-select" id="inventoryCategoryFilter" aria-label="Filter Kategori">
+                  <option value="all">Semua Kategori</option>
+                  <option value="MARATHON">Marathon &amp; Road Run</option>
+                  <option value="CARBON">Carbon Race Series</option>
+                  <option value="SPEED">Speed Trainer</option>
+                  <option value="CUSHION">Cushion Road</option>
+                  <option value="PERFORMANCE LIFESTYLE">Performance Lifestyle</option>
+                  <option value="TRAIL">All-Terrain Trail</option>
+                </select>
+
+                <select class="filter-select" id="inventorySortSelect" aria-label="Urutkan Produk">
+                  <option value="default">Urutkan: Default</option>
+                  <option value="name-asc">Nama Produk: A – Z</option>
+                  <option value="name-desc">Nama Produk: Z – A</option>
+                  <option value="price-asc">Harga: Terendah – Tertinggi</option>
+                  <option value="price-desc">Harga: Tertinggi – Terendah</option>
+                  <option value="stock-asc">Stok: Paling Sedikit</option>
+                  <option value="stock-desc">Stok: Terbanyak</option>
+                </select>
+
+                <div class="per-page-wrap">
+                  <label for="inventoryPerPage">Baris:</label>
+                  <select class="filter-select" id="inventoryPerPage">
+                    <option value="5" selected>5</option>
+                    <option value="10">10</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filter Abjad A-Z Katalog -->
+            <div class="alpha-filter-bar" id="inventoryAlphaBar" aria-label="Filter Abjad Produk A sampai Z"></div>
+
+            <div class="table-responsive">
+              <table class="dashboard-table" id="inventoryTable">
+                <thead>
+                  <tr>
+                    <th class="col-no">No.</th>
+                    <th class="sortable-th" data-inv-sort="name">Produk &amp; Gambar <span class="sort-indicator">↕</span></th>
+                    <th>Kategori</th>
+                    <th class="sortable-th" data-inv-sort="price">Harga Retail <span class="sort-indicator">↕</span></th>
+                    <th class="sortable-th" data-inv-sort="stock">Stok Tersedia <span class="sort-indicator">↕</span></th>
+                    <th>Status Gudang</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="inventoryTableBody">
+                  <!-- Populated dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination Footer Katalog -->
+            <div class="table-pagination-bar">
+              <div class="pagination-info" id="inventoryPaginationInfo">Menampilkan 0–0 dari 0 produk</div>
+              <div class="pagination-controls" id="inventoryPaginationControls"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 3: PESANAN MASUK LENGKAP
+             ================================================================== -->
+        <section class="tab-content-panel" id="tab-orders">
+          <div class="dashboard-card">
+            <div class="card-header-row">
+              <div class="card-title-group">
+                <h3>Semua Pesanan Masuk SoleStock</h3>
+                <p>Daftar transaksi pesanan masuk pembeli yang tersimpan di sistem</p>
+              </div>
+              <button type="button" class="btn-secondary-action" onclick="exportOrdersToCSV()">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Ekspor CSV</span>
+              </button>
+            </div>
+
+            <div class="panel-toolbar">
+              <div class="panel-search-box">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="orderSearchInput" placeholder="Cari No. Pesanan, nama pembeli...">
+              </div>
+
+              <div class="toolbar-right-group">
+                <select class="filter-select" id="orderStatusFilter" aria-label="Filter Status Pesanan">
+                  <option value="all">Semua Status Pesanan</option>
+                  <option value="Diproses">Sedang Diproses</option>
+                  <option value="Selesai">Selesai Dikirim</option>
+                </select>
+
+                <select class="filter-select" id="orderSortSelect" aria-label="Urutkan Pesanan">
+                  <option value="date-desc">Tanggal: Terbaru</option>
+                  <option value="date-asc">Tanggal: Terlama</option>
+                  <option value="name-asc">Pelanggan: A – Z</option>
+                  <option value="name-desc">Pelanggan: Z – A</option>
+                  <option value="total-asc">Nominal: Terendah – Tertinggi</option>
+                  <option value="total-desc">Nominal: Tertinggi – Terendah</option>
+                </select>
+
+                <div class="per-page-wrap">
+                  <label for="orderPerPage">Baris:</label>
+                  <select class="filter-select" id="orderPerPage">
+                    <option value="5" selected>5</option>
+                    <option value="10">10</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filter Abjad A-Z Pelanggan -->
+            <div class="alpha-filter-bar" id="orderAlphaBar" aria-label="Filter Abjad Pelanggan A sampai Z"></div>
+
+            <div class="table-responsive">
+              <table class="dashboard-table" id="ordersFullTable">
+                <thead>
+                  <tr>
+                    <th class="col-no">No.</th>
+                    <th class="sortable-th sort-active" data-ord-sort="date">No. Pesanan &amp; Tgl <span class="sort-indicator">↓</span></th>
+                    <th class="sortable-th" data-ord-sort="name">Pelanggan &amp; Kontak <span class="sort-indicator">↕</span></th>
+                    <th>Item Footwear</th>
+                    <th>Ekspedisi &amp; Bayar</th>
+                    <th class="sortable-th" data-ord-sort="total">Total Belanja <span class="sort-indicator">↕</span></th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersFullTableBody">
+                  <!-- Populated dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination Footer Pesanan -->
+            <div class="table-pagination-bar">
+              <div class="pagination-info" id="orderPaginationInfo">Menampilkan 0–0 dari 0 pesanan</div>
+              <div class="pagination-controls" id="orderPaginationControls"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 4: BASIS DATA PELANGGAN
+             ================================================================== -->
+        <section class="tab-content-panel" id="tab-customers">
+          <div class="dashboard-card">
+            <div class="card-header-row">
+              <div class="card-title-group">
+                <h3>Data Pelanggan Terdaftar</h3>
+                <p>Direktori pembeli terdaftar dan riwayat loyalitas belanja</p>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="dashboard-table">
+                <thead>
+                  <tr>
+                    <th>Nama Pelanggan</th>
+                    <th>Email &amp; Kontak</th>
+                    <th>Wilayah Pengiriman</th>
+                    <th>Total Transaksi</th>
+                    <th>Total Belanja</th>
+                    <th>Status Akun</th>
+                  </tr>
+                </thead>
+                <tbody id="customersTableBody">
+                  <tr>
+                    <td><strong>Budi Santoso</strong></td>
+                    <td>budi.santoso@gmail.com<br><small style="color:var(--gray-400);">0812-3456-7890</small></td>
+                    <td>Jakarta Selatan, DKI Jakarta</td>
+                    <td><span class="status-pill diproses" style="font-weight:700;">3 Order</span></td>
+                    <td><strong>Rp 6.847.000</strong></td>
+                    <td><span class="status-pill selesai">Aktif</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Siti Rahmawati</strong></td>
+                    <td>siti.rahma@yahoo.com<br><small style="color:var(--gray-400);">0857-1122-3344</small></td>
+                    <td>Surabaya, Jawa Timur</td>
+                    <td><span class="status-pill diproses" style="font-weight:700;">2 Order</span></td>
+                    <td><strong>Rp 4.098.000</strong></td>
+                    <td><span class="status-pill selesai">Aktif</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Dimas Pratama</strong></td>
+                    <td>dimas.pratama@gmail.com<br><small style="color:var(--gray-400);">0813-9988-7766</small></td>
+                    <td>Bandung, Jawa Barat</td>
+                    <td><span class="status-pill diproses" style="font-weight:700;">4 Order</span></td>
+                    <td><strong>Rp 8.196.000</strong></td>
+                    <td><span class="status-pill selesai">Aktif</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Amanda Lestari</strong></td>
+                    <td>amanda.lestari@gmail.com<br><small style="color:var(--gray-400);">0821-4455-6677</small></td>
+                    <td>Tangerang Selatan, Banten</td>
+                    <td><span class="status-pill diproses" style="font-weight:700;">1 Order</span></td>
+                    <td><strong>Rp 1.899.000</strong></td>
+                    <td><span class="status-pill selesai">Aktif</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Kevin Sanjaya</strong></td>
+                    <td>kevin.sanjaya@gmail.com<br><small style="color:var(--gray-400);">0878-5566-7788</small></td>
+                    <td>Semarang, Jawa Tengah</td>
+                    <td><span class="status-pill diproses" style="font-weight:700;">2 Order</span></td>
+                    <td><strong>Rp 4.798.000</strong></td>
+                    <td><span class="status-pill selesai">Aktif</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 5: LAPORAN KEUANGAN
+             ================================================================== -->
+        <section class="tab-content-panel" id="tab-finance">
+          <div class="kpi-grid" style="margin-bottom: 24px;">
+            <div class="kpi-card">
+              <span class="kpi-label">Laba Bersih Toko</span>
+              <div class="kpi-value" style="color: var(--green); margin-top: 8px;">Rp 48.240.000</div>
+              <div class="kpi-footer"><span>Marjin laba 32.4%</span></div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Rata-Rata Nilai Order</span>
+              <div class="kpi-value" style="margin-top: 8px;">Rp 2.140.000</div>
+              <div class="kpi-footer"><span>Per keranjang belanja</span></div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Total Ongkos Kirim Diteruskan</span>
+              <div class="kpi-value" style="margin-top: 8px;">Rp 7.640.000</div>
+              <div class="kpi-footer"><span>Semua mitra logistik</span></div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Pembayaran Berhasil</span>
+              <div class="kpi-value" style="margin-top: 8px;">99.4%</div>
+              <div class="kpi-footer"><span class="trend-badge up">Optimal</span></div>
+            </div>
+          </div>
+
+          <div class="dashboard-card">
+            <div class="card-header-row">
+              <div class="card-title-group">
+                <h3>Distribusi Metode Pembayaran</h3>
+                <p>Pilihan kanal pembayaran terpopuler oleh pembeli</p>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="dashboard-table">
+                <thead>
+                  <tr>
+                    <th>Metode Pembayaran</th>
+                    <th>Jumlah Transaksi</th>
+                    <th>Total Nominal</th>
+                    <th>Pangsa Pasar</th>
+                    <th>Status Gateway</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>BCA Virtual Account</strong></td>
+                    <td>214 Transaksi</td>
+                    <td><strong>Rp 64.200.000</strong></td>
+                    <td>43.2%</td>
+                    <td><span class="status-pill selesai">Online Normal</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>QRIS Real-Time</strong></td>
+                    <td>142 Transaksi</td>
+                    <td><strong>Rp 42.600.000</strong></td>
+                    <td>28.6%</td>
+                    <td><span class="status-pill selesai">Online Normal</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Mandiri Virtual Account</strong></td>
+                    <td>88 Transaksi</td>
+                    <td><strong>Rp 26.400.000</strong></td>
+                    <td>17.7%</td>
+                    <td><span class="status-pill selesai">Online Normal</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Cash on Delivery (COD)</strong></td>
+                    <td>52 Transaksi</td>
+                    <td><strong>Rp 15.320.000</strong></td>
+                    <td>10.5%</td>
+                    <td><span class="status-pill selesai">Aktif</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 6: PENGATURAN TOKO
+             ================================================================== -->
+        <section class="tab-content-panel" id="tab-settings">
+          <div class="dashboard-card" style="max-width: 800px;">
+            <div class="card-header-row">
+              <div class="card-title-group">
+                <h3>Pengaturan Informasi Toko SoleStock</h3>
+                <p>Konfigurasi identitas toko, lokasi gudang, dan kontak operasional</p>
+              </div>
+            </div>
+
+            <form onsubmit="event.preventDefault(); showToast('Pengaturan Disimpan', 'Konfigurasi toko berhasil diperbarui.');">
+              <div class="form-group-modal">
+                <label class="form-label-modal">Nama Toko Resmi</label>
+                <input type="text" class="form-input-modal" value="SoleStock Athletic Gear Indonesia">
+              </div>
+
+              <div class="form-group-modal">
+                <label class="form-label-modal">Alamat Gudang Utama</label>
+                <input type="text" class="form-input-modal" value="Kawasan Pergudangan Prima Centre Blok B-12, Jakarta Barat, DKI Jakarta 11840">
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div class="form-group-modal">
+                  <label class="form-label-modal">Email Owner / HQ</label>
+                  <input type="email" class="form-input-modal" value="oliversykes@gmail.com" readonly style="background-color: var(--gray-100);">
+                </div>
+                <div class="form-group-modal">
+                  <label class="form-label-modal">WhatsApp CS Operasional</label>
+                  <input type="text" class="form-input-modal" value="+62 812-9876-5432">
+                </div>
+              </div>
+
+              <div class="form-group-modal">
+                <label class="form-label-modal">Jam Operasional Pengiriman Gudang</label>
+                <input type="text" class="form-input-modal" value="Senin - Sabtu: 08.00 - 18.00 WIB (Kecuali Hari Libur Nasional)">
+              </div>
+
+              <button type="submit" class="btn-primary-orange" style="margin-top: 10px;">
+                Simpan Perubahan Pengaturan
+              </button>
+            </form>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ======================================================================
+       MODAL 1: DETAIL PESANAN MASUK
+       ====================================================================== -->
+  <div class="modal-backdrop" id="orderDetailModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalOrderTitle">Detail Pesanan</h3>
+        <button type="button" class="btn-modal-close" onclick="closeOrderDetailModal()" aria-label="Tutup">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalOrderDetailBody">
+        <!-- Rendered via JS -->
+      </div>
+      <div class="modal-footer" id="modalOrderFooter">
+        <button type="button" class="btn-secondary-action" onclick="closeOrderDetailModal()">Tutup</button>
+        <button type="button" class="btn-primary-orange" id="modalBtnMarkComplete">Tandai Selesai Dikirim</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: TAMBAH PRODUK BARU
+       ====================================================================== -->
+  <div class="modal-backdrop" id="addProductModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Tambah Sepatu Baru ke Katalog</h3>
+        <button type="button" class="btn-modal-close" onclick="closeAddProductModal()" aria-label="Tutup">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="addProductForm" onsubmit="handleAddNewProduct(event)">
+        <div class="modal-body">
+          <div class="form-group-modal">
+            <label class="form-label-modal">Nama Sepatu</label>
+            <input type="text" id="newShoeName" class="form-input-modal" placeholder="Contoh: Nitro Superblast Carbon" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="form-group-modal">
+              <label class="form-label-modal">Kategori Seri</label>
+              <select id="newShoeCategory" class="form-input-modal" required>
+                <option value="CARBON RACE SERIES">Carbon Race Series</option>
+                <option value="MARATHON & ROAD RUN">Marathon &amp; Road Run</option>
+                <option value="SPEED TEMPO TRAINER">Speed Tempo Trainer</option>
+                <option value="CUSHION COMFORT ROAD">Cushion Comfort Road</option>
+                <option value="PERFORMANCE LIFESTYLE">Performance Lifestyle</option>
+                <option value="ALL-TERRAIN PERFORMANCE">All-Terrain Trail</option>
+              </select>
+            </div>
+            <div class="form-group-modal">
+              <label class="form-label-modal">Harga Retail (Rp)</label>
+              <input type="number" id="newShoePrice" class="form-input-modal" placeholder="1899000" required>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="form-group-modal">
+              <label class="form-label-modal">Stok Awal Gudang</label>
+              <input type="number" id="newShoeStock" class="form-input-modal" placeholder="50" min="1" value="50" required>
+            </div>
+            <div class="form-group-modal">
+              <label class="form-label-modal">Preset Foto Sepatu</label>
+              <select id="newShoeImagePreset" class="form-input-modal" onchange="if(this.value) document.getElementById('newShoeImage').value = this.value;">
+                <option value="Images Shoes/Obsidian.jpg">Obsidian Kinetic Pulse (Default)</option>
+                <option value="Images Shoes/Velocita Carbon Elite.jpg">Velocita Carbon Elite</option>
+                <option value="Images Shoes/Wave Rebellion.jpg">Wave Rebellion Aero</option>
+                <option value="Images Shoes/Fuelcell.jpg">FuelCell Rebel Blaze</option>
+                <option value="Images Shoes/Kinexcell.jpg">Kinexcell Emerald Shift</option>
+                <option value="Images Shoes/Fly Carbon.jpg">Fly Carbon Speedster</option>
+                <option value="Images Shoes/Sonic Surge.jpg">Sonic Surge Velocity</option>
+                <option value="Images Shoes/Terra Carbon.jpg">Terra Carbon Trail X</option>
+                <option value="Images Shoes/Cloudflyer.png">Cloudflyer Runner</option>
+                <option value="Images Shoes/Carbon Stabilizer.jpg">Carbon Stabilizer Pro</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group-modal">
+            <label class="form-label-modal">URL / Path Foto Sepatu (Default: Images Shoes/Obsidian.jpg)</label>
+            <input type="text" id="newShoeImage" class="form-input-modal" placeholder="Images Shoes/Obsidian.jpg" value="Images Shoes/Obsidian.jpg">
+            <small style="font-size:0.75rem; color:var(--gray-500); margin-top:4px; display:block;">Jika dikosongkan, sistem akan otomatis menggunakan gambar default resmi SoleStock agar foto tidak rusak.</small>
+          </div>
+
+          <div class="form-group-modal">
+            <label class="form-label-modal">Spesifikasi Teknologi Singkat</label>
+            <input type="text" id="newShoeTech" class="form-input-modal" placeholder="Contoh: Dual Carbon Plate • Pebax Foam 38mm Drop 6mm" value="Dual Carbon Plate • Pebax Foam 38mm Drop 6mm" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary-action" onclick="closeAddProductModal()">Batal</button>
+          <button type="submit" class="btn-primary-orange">+ Simpan ke Katalog</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       TOAST CONTAINER
+       ====================================================================== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ======================================================================
+       EMBEDDED JAVASCRIPT CONTROLLER
+       ====================================================================== -->
+  <script>
+    // ------------------------------------------------------------------------
+    // 1. DATA KATALOG 12 SEPATU RESMI SOLESTOCK
+    // ------------------------------------------------------------------------
+    let INVENTORY_PRODUCTS = [
+      {
+        id: "SLS-SH-01",
+        name: "Obsidian Kinetic Pulse",
+        category: "PERFORMANCE LIFESTYLE",
+        price: 2399000,
+        stock: 42,
+        image: "Images Shoes/Obsidian.jpg"
+      },
+      {
+        id: "SLS-SH-02",
+        name: "Velocita Carbon Elite",
+        category: "ELITE CARBON RACING",
+        price: 2499000,
+        stock: 14,
+        image: "Images Shoes/Velocita Carbon Elite.jpg"
+      },
+      {
+        id: "SLS-SH-03",
+        name: "Ortuseight Hypersonic 2.0",
+        category: "CARBON RACE EDITION",
+        price: 1599000,
+        stock: 58,
+        image: "Images Shoes/Sepatu Ortuseight Running Hypersonic 2_0 White Ortrange Premium Quality Limited Editon Exclusice New.jpg"
+      },
+      {
+        id: "SLS-SH-04",
+        name: "Mizuno Wave Rebellion Aero",
+        category: "MARATHON & ROAD RUN",
+        price: 1899000,
+        stock: 35,
+        image: "Images Shoes/Wave Rebellion.jpg"
+      },
+      {
+        id: "SLS-SH-05",
+        name: "FuelCell Rebel Blaze",
+        category: "DAILY SPEED TRAINER",
+        price: 2199000,
+        stock: 28,
+        image: "Images Shoes/Fuelcell.jpg"
+      },
+      {
+        id: "SLS-SH-06",
+        name: "Kinexcell Emerald Shift",
+        category: "CUSHION COMFORT ROAD",
+        price: 1649000,
+        stock: 64,
+        image: "Images Shoes/Kinexcell.jpg"
+      },
+      {
+        id: "SLS-SH-07",
+        name: "Carbon Stabilizer Pro",
+        category: "MARATHON & CARBON PLATE",
+        price: 1949000,
+        stock: 22,
+        image: "Images Shoes/Carbon Stabilizer.jpg"
+      },
+      {
+        id: "SLS-SH-08",
+        name: "Fly Carbon Speedster",
+        category: "SPEED TEMPO TRAINER",
+        price: 1799000,
+        stock: 39,
+        image: "Images Shoes/Fly Carbon.jpg"
+      },
+      {
+        id: "SLS-SH-09",
+        name: "Sonic Surge Velocity",
+        category: "DYNAMIC ENERGY RETURN",
+        price: 1699000,
+        stock: 45,
+        image: "Images Shoes/Sonic Surge.jpg"
+      },
+      {
+        id: "SLS-SH-10",
+        name: "Terra Carbon Trail X",
+        category: "ALL-TERRAIN PERFORMANCE",
+        price: 2099000,
+        stock: 19,
+        image: "Images Shoes/Terra Carbon.jpg"
+      },
+      {
+        id: "SLS-SH-11",
+        name: "Cloudflyer Runner",
+        category: "LIGHTWEIGHT RACING SERIES",
+        price: 1799000,
+        stock: 31,
+        image: "Images Shoes/Cloudflyer.png"
+      },
+      {
+        id: "SLS-SH-12",
+        name: "Mills Enercharge M1",
+        category: "CUSHION CARBON PLATE",
+        price: 1469000,
+        stock: 50,
+        image: "Images Shoes/MILLS ENERCHARGE M1 - SEPATU LARI RUNNING CUSHION CARBON PLATE ORIGINAL RESMI BNIB.jpg"
+      }
+    ];
+
+    // ------------------------------------------------------------------------
+    // 2. SEED INITIAL ORDERS JIKA LOCALSTORAGE MASIH KOSONG
+    // ------------------------------------------------------------------------
+    function initializeOrdersData() {
+      try {
+        var raw = localStorage.getItem('solestock_orders');
+        var orders = raw ? JSON.parse(raw) : [];
+
+        if (!Array.isArray(orders) || orders.length === 0) {
+          var initialOrders = [
+            {
+              id: "#SLS-2026-784912",
+              date: "24 Nov 2026, 08:42 WIB",
+              rawDate: new Date(Date.now() - 35 * 60000).toISOString(),
+              customer: {
+                name: "Budi Santoso",
+                phone: "0812-3456-7890",
+                address: "Jl. Senayan Bawah No. 45, Kebayoran Baru",
+                city: "Jakarta Selatan",
+                zip: "12190"
+              },
+              items: [
+                {
+                  name: "Obsidian Kinetic Pulse",
+                  variant: "Ukuran 42 • Obsidian Jet Black",
+                  price: 2399000,
+                  qty: 1,
+                  image: "Images Shoes/Obsidian.jpg"
+                }
+              ],
+              courier: "J&T Express Super Fast",
+              payment: "BCA Virtual Account",
+              total: 2419000,
+              subtotal: 2399000,
+              shippingCost: 20000,
+              discount: 0,
+              status: "Diproses"
+            },
+            {
+              id: "#SLS-2026-619284",
+              date: "24 Nov 2026, 07:15 WIB",
+              rawDate: new Date(Date.now() - 120 * 60000).toISOString(),
+              customer: {
+                name: "Siti Rahmawati",
+                phone: "0857-1122-3344",
+                address: "Jl. Basuki Rahmat No. 12",
+                city: "Surabaya",
+                zip: "60271"
+              },
+              items: [
+                {
+                  name: "Velocita Carbon Elite",
+                  variant: "Ukuran 39 • Racing White / Flame",
+                  price: 2499000,
+                  qty: 1,
+                  image: "Images Shoes/Velocita Carbon Elite.jpg"
+                }
+              ],
+              courier: "SiCepat Best",
+              payment: "QRIS Real-Time",
+              total: 2529000,
+              subtotal: 2499000,
+              shippingCost: 30000,
+              discount: 0,
+              status: "Diproses"
+            },
+            {
+              id: "#SLS-2026-458190",
+              date: "23 Nov 2026, 19:30 WIB",
+              rawDate: new Date(Date.now() - 800 * 60000).toISOString(),
+              customer: {
+                name: "Dimas Pratama",
+                phone: "0813-9988-7766",
+                address: "Jl. Dago Atas No. 88",
+                city: "Bandung",
+                zip: "40135"
+              },
+              items: [
+                {
+                  name: "Ortuseight Hypersonic 2.0",
+                  variant: "Ukuran 41 • White Ortrange Edition",
+                  price: 1599000,
+                  qty: 1,
+                  image: "Images Shoes/Sepatu Ortuseight Running Hypersonic 2_0 White Ortrange Premium Quality Limited Editon Exclusice New.jpg"
+                }
+              ],
+              courier: "JNE Cargo Express",
+              payment: "Mandiri Virtual Account",
+              total: 1619000,
+              subtotal: 1599000,
+              shippingCost: 20000,
+              discount: 0,
+              status: "Selesai"
+            }
+          ];
+
+          localStorage.setItem('solestock_orders', JSON.stringify(initialOrders));
+          orders = initialOrders;
+        }
+
+        return orders;
+      } catch (e) {
+        console.error("Gagal inisialisasi pesanan:", e);
+        return [];
+      }
+    }
+
+    function getOrdersList() {
+      try {
+        var raw = localStorage.getItem('solestock_orders');
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveOrdersList(orders) {
+      try {
+        localStorage.setItem('solestock_orders', JSON.stringify(orders));
+      } catch (e) {
+        console.error("Gagal menyimpan pesanan:", e);
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // 3. TOAST NOTIFICATION UTILITY
+    // ------------------------------------------------------------------------
+    function showToast(title, message) {
+      var container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      var toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#f26a0f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <div>
+          <strong style="display:block; font-size:0.86rem; color:#fff;">${title}</strong>
+          <span style="font-size:0.78rem; color:#cbd5e1;">${message}</span>
+        </div>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(function() {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(function() {
+          if (toast.parentNode) toast.parentNode.removeChild(toast);
+        }, 300);
+      }, 3500);
+    }
+
+    // ------------------------------------------------------------------------
+    // 4. FORMAT TANGGAL DAN RUPIAH
+    // ------------------------------------------------------------------------
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function updateDynamicDate() {
+      var dateElem = document.getElementById('execDateText');
+      if (!dateElem) return;
+
+      var now = new Date();
+      var options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      var dateStr = now.toLocaleDateString('id-ID', options);
+      var timeStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ' WIB';
+
+      dateElem.textContent = dateStr + ' • ' + timeStr + ' (Status Sinkron Aktif)';
+    }
+
+    // ------------------------------------------------------------------------
+    // 5. RENDER TABEL PESANAN (OVERVIEW & ORDERS TAB)
+    // ------------------------------------------------------------------------
+    function renderOrdersTables() {
+      var orders = getOrdersList();
+
+      // Hitung order pending untuk badge sidebar
+      var pendingOrders = orders.filter(function(o) { return o.status !== 'Selesai'; });
+      var pendingBadge = document.getElementById('pendingOrdersBadge');
+      if (pendingBadge) {
+        pendingBadge.textContent = pendingOrders.length;
+      }
+
+      var kpiTotalOrders = document.getElementById('kpiTotalOrders');
+      if (kpiTotalOrders) {
+        kpiTotalOrders.textContent = orders.length + ' Pesanan';
+      }
+
+      if (orders.length > 0) {
+        var notifyLastOrderId = document.getElementById('notifyLastOrderId');
+        if (notifyLastOrderId) notifyLastOrderId.textContent = orders[0].id;
+      }
+
+      // Render 5 teratas untuk Overview Tab
+      var overviewTbody = document.getElementById('overviewOrdersTableBody');
+      if (overviewTbody) {
+        overviewTbody.innerHTML = '';
+        var latestOrders = orders.slice(0, 5);
+
+        if (latestOrders.length === 0) {
+          overviewTbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:30px; color:var(--gray-400);">Belum ada pesanan masuk.</td></tr>';
+        } else {
+          latestOrders.forEach(function(order) {
+            var tr = createOrderRowHTML(order, false);
+            overviewTbody.appendChild(tr);
+          });
+        }
+      }
+
+      // Render semua untuk Orders Tab
+      renderOrdersFullTab(orders);
+    }
+
+    function createOrderRowHTML(order, isFullTab, rowNumber) {
+      var tr = document.createElement('tr');
+
+      var firstItem = (order.items && order.items.length > 0) ? order.items[0] : {
+        name: 'Sepatu Running SoleStock',
+        variant: 'Ukuran 42',
+        image: 'Images Shoes/Obsidian.jpg'
+      };
+
+      var moreItemsText = (order.items && order.items.length > 1) ? ` <small style="color:var(--orange); font-weight:700;">+${order.items.length - 1} item lain</small>` : '';
+
+      var isSelesai = (order.status === 'Selesai');
+      var statusPillClass = isSelesai ? 'status-pill selesai' : 'status-pill diproses';
+      var statusLabel = isSelesai ? 'Selesai Dikirim' : 'Sedang Diproses';
+
+      var dateDisplay = order.date ? order.date.split(',')[0] : 'Hari Ini';
+      var customerCity = (order.customer && order.customer.city) ? order.customer.city : 'Jakarta';
+      var customerName = (order.customer && order.customer.name) ? order.customer.name : 'Pelanggan';
+
+      if (!isFullTab) {
+        // Tampilan Ringkasan
+        tr.innerHTML = `
+          <td><span class="order-id-code">${order.id}</span></td>
+          <td>
+            <div class="order-customer-info">
+              <span class="order-customer-name">${customerName}</span>
+              <span class="order-customer-sub">${customerCity} &bull; ${dateDisplay}</span>
+            </div>
+          </td>
+          <td>
+            <div class="item-thumb-row">
+              <img src="${firstItem.image || 'Images Shoes/Obsidian.jpg'}" alt="${firstItem.name}" onerror="this.src='Images Shoes/Obsidian.jpg'">
+              <div class="item-thumb-meta">
+                <span class="item-thumb-name">${firstItem.name}${moreItemsText}</span>
+                <span class="item-thumb-variant">${firstItem.variant || 'Ukuran Standar'}</span>
+              </div>
+            </div>
+          </td>
+          <td><span class="order-amount">${formatRupiah(order.total)}</span></td>
+          <td><span class="${statusPillClass}">${statusLabel}</span></td>
+          <td>
+            <button type="button" class="btn-table-action" onclick="openOrderDetailModal('${order.id}')">
+              Detail
+            </button>
+          </td>
+        `;
+      } else {
+        // Tampilan Full Orders Tab dengan Numbering
+        var customerPhone = (order.customer && order.customer.phone) ? order.customer.phone : '-';
+        var courierName = order.courier || 'J&T Express';
+        var paymentName = order.payment || 'BCA VA';
+
+        tr.innerHTML = `
+          <td class="row-number">${rowNumber || 1}</td>
+          <td><span class="order-id-code">${order.id}</span><br><small style="color:var(--gray-400);">${order.date || ''}</small></td>
+          <td>
+            <div class="order-customer-info">
+              <span class="order-customer-name">${customerName}</span>
+              <span class="order-customer-sub">${customerPhone} &bull; ${customerCity}</span>
+            </div>
+          </td>
+          <td>
+            <div class="item-thumb-row">
+              <img src="${firstItem.image || 'Images Shoes/Obsidian.jpg'}" alt="${firstItem.name}" onerror="this.src='Images Shoes/Obsidian.jpg'">
+              <div class="item-thumb-meta">
+                <span class="item-thumb-name">${firstItem.name}${moreItemsText}</span>
+                <span class="item-thumb-variant">${firstItem.variant || ''} (Qty: ${firstItem.qty || 1})</span>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div style="font-size:0.8rem;">
+              <strong>${courierName}</strong><br>
+              <span style="color:var(--gray-500);">${paymentName}</span>
+            </div>
+          </td>
+          <td><span class="order-amount">${formatRupiah(order.total)}</span></td>
+          <td><span class="${statusPillClass}">${statusLabel}</span></td>
+          <td>
+            <button type="button" class="btn-table-action" onclick="openOrderDetailModal('${order.id}')">
+              Kelola
+            </button>
+          </td>
+        `;
+      }
+
+      return tr;
+    }
+
+    // ------------------------------------------------------------------------
+    // SHARED TABLE CONTROLS STATE & HELPERS (NUMBERING, A-Z, SORT, PAGINATION)
+    // ------------------------------------------------------------------------
+    var inventoryState = { alpha: 'all', sort: 'default', page: 1, perPage: 5 };
+    var orderState = { alpha: 'all', sort: 'date-desc', page: 1, perPage: 5 };
+    var ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+    function renderAlphabetBar(containerId, labelText, activeLetter, availableSet, onSelect) {
+      var container = document.getElementById(containerId);
+      if (!container) return;
+
+      container.innerHTML = '';
+      var label = document.createElement('span');
+      label.className = 'alpha-filter-label';
+      label.textContent = labelText;
+      container.appendChild(label);
+
+      var allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'alpha-btn alpha-all' + (activeLetter === 'all' ? ' active' : '');
+      allBtn.textContent = 'Semua';
+      allBtn.onclick = function() { onSelect('all'); };
+      container.appendChild(allBtn);
+
+      ALPHABET.forEach(function(letter) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        var hasData = availableSet.has(letter);
+        btn.className = 'alpha-btn' + (activeLetter === letter ? ' active' : '') + (!hasData ? ' is-empty' : '');
+        btn.textContent = letter;
+        btn.title = hasData ? 'Filter awalan huruf ' + letter : 'Tidak ada data berawalan ' + letter;
+        btn.onclick = function() { onSelect(letter); };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderPaginationControls(infoId, controlsId, totalItems, state, itemLabel, onPageChange) {
+      var totalPages = Math.max(1, Math.ceil(totalItems / state.perPage));
+      if (state.page > totalPages) state.page = totalPages;
+      if (state.page < 1) state.page = 1;
+
+      var startIdx = (state.page - 1) * state.perPage;
+      var endIdx = Math.min(startIdx + state.perPage, totalItems);
+
+      var infoEl = document.getElementById(infoId);
+      if (infoEl) {
+        if (totalItems === 0) {
+          infoEl.innerHTML = 'Menampilkan <strong>0</strong> dari <strong>0</strong> ' + itemLabel;
+        } else {
+          infoEl.innerHTML = 'Menampilkan <strong>' + (startIdx + 1) + '–' + endIdx + '</strong> dari <strong>' + totalItems + '</strong> ' + itemLabel;
+        }
+      }
+
+      var controlsEl = document.getElementById(controlsId);
+      if (!controlsEl) return;
+      controlsEl.innerHTML = '';
+
+      if (totalItems === 0) return;
+
+      var prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'page-btn';
+      prevBtn.textContent = '‹ Prev';
+      prevBtn.disabled = (state.page <= 1);
+      prevBtn.onclick = function() { onPageChange(state.page - 1); };
+      controlsEl.appendChild(prevBtn);
+
+      for (var p = 1; p <= totalPages; p++) {
+        (function(pageNum) {
+          var pageBtn = document.createElement('button');
+          pageBtn.type = 'button';
+          pageBtn.className = 'page-btn' + (pageNum === state.page ? ' active' : '');
+          pageBtn.textContent = pageNum;
+          pageBtn.onclick = function() { onPageChange(pageNum); };
+          controlsEl.appendChild(pageBtn);
+        })(p);
+      }
+
+      var nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'page-btn';
+      nextBtn.textContent = 'Next ›';
+      nextBtn.disabled = (state.page >= totalPages);
+      nextBtn.onclick = function() { onPageChange(state.page + 1); };
+      controlsEl.appendChild(nextBtn);
+
+      return { startIdx: startIdx, endIdx: endIdx };
+    }
+
+    function updateSortHeaders(tableId, attrName, activeSort) {
+      var headers = document.querySelectorAll('#' + tableId + ' .sortable-th[' + attrName + ']');
+      var parts = (activeSort || '').split('-');
+      var activeField = parts[0];
+      var activeDir = parts[1];
+
+      headers.forEach(function(th) {
+        var field = th.getAttribute(attrName);
+        var indicator = th.querySelector('.sort-indicator');
+        if (field === activeField && (activeDir === 'asc' || activeDir === 'desc')) {
+          th.classList.add('sort-active');
+          if (indicator) indicator.textContent = activeDir === 'asc' ? '↑' : '↓';
+        } else {
+          th.classList.remove('sort-active');
+          if (indicator) indicator.textContent = '↕';
+        }
+      });
+    }
+
+    function renderOrdersFullTab(orders) {
+      var ordersFullTbody = document.getElementById('ordersFullTableBody');
+      if (!ordersFullTbody) return;
+
+      var q = (document.getElementById('orderSearchInput')?.value || '').toLowerCase().trim();
+      var filterStatus = document.getElementById('orderStatusFilter')?.value || 'all';
+
+      // 1. Filter pencarian & status terlebih dahulu untuk mengetahui huruf yang tersedia
+      var baseFiltered = orders.filter(function(o) {
+        var matchQ = true;
+        if (q) {
+          var idMatch = o.id && o.id.toLowerCase().includes(q);
+          var nameMatch = o.customer && o.customer.name && o.customer.name.toLowerCase().includes(q);
+          var cityMatch = o.customer && o.customer.city && o.customer.city.toLowerCase().includes(q);
+          matchQ = idMatch || nameMatch || cityMatch;
+        }
+        var matchStatus = (filterStatus === 'all') || (o.status === filterStatus);
+        return matchQ && matchStatus;
+      });
+
+      var availableLetters = new Set();
+      baseFiltered.forEach(function(o) {
+        var cName = (o.customer && o.customer.name ? o.customer.name : '').trim().toUpperCase();
+        if (cName && /^[A-Z]/.test(cName[0])) availableLetters.add(cName[0]);
+      });
+
+      renderAlphabetBar('orderAlphaBar', 'Filter Pelanggan A–Z:', orderState.alpha, availableLetters, function(letter) {
+        orderState.alpha = letter;
+        orderState.page = 1;
+        renderOrdersFullTab(getOrdersList());
+      });
+
+      // 2. Filter abjad A-Z
+      var filtered = baseFiltered.filter(function(o) {
+        if (orderState.alpha === 'all') return true;
+        var cName = (o.customer && o.customer.name ? o.customer.name : '').trim().toUpperCase();
+        return cName.startsWith(orderState.alpha);
+      });
+
+      // 3. Sorting
+      var sorted = filtered.slice().sort(function(a, b) {
+        var nameA = (a.customer && a.customer.name ? a.customer.name : '').toLowerCase();
+        var nameB = (b.customer && b.customer.name ? b.customer.name : '').toLowerCase();
+        var dateA = a.rawDate ? new Date(a.rawDate).getTime() : 0;
+        var dateB = b.rawDate ? new Date(b.rawDate).getTime() : 0;
+        var totalA = Number(a.total) || 0;
+        var totalB = Number(b.total) || 0;
+
+        switch (orderState.sort) {
+          case 'date-asc': return dateA - dateB;
+          case 'date-desc': return dateB - dateA;
+          case 'name-asc': return nameA.localeCompare(nameB, 'id');
+          case 'name-desc': return nameB.localeCompare(nameA, 'id');
+          case 'total-asc': return totalA - totalB;
+          case 'total-desc': return totalB - totalA;
+          default: return dateB - dateA;
+        }
+      });
+
+      updateSortHeaders('ordersFullTable', 'data-ord-sort', orderState.sort);
+
+      // 4. Pagination & Numbering
+      var range = renderPaginationControls('orderPaginationInfo', 'orderPaginationControls', sorted.length, orderState, 'pesanan', function(newPage) {
+        orderState.page = newPage;
+        renderOrdersFullTab(getOrdersList());
+      });
+
+      ordersFullTbody.innerHTML = '';
+      if (sorted.length === 0) {
+        ordersFullTbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:30px; color:var(--gray-400);">Tidak ada pesanan yang sesuai filter.</td></tr>';
+        return;
+      }
+
+      var pageItems = sorted.slice(range.startIdx, range.endIdx);
+      pageItems.forEach(function(order, idx) {
+        var rowNum = range.startIdx + idx + 1;
+        ordersFullTbody.appendChild(createOrderRowHTML(order, true, rowNum));
+      });
+    }
+
+    // ------------------------------------------------------------------------
+    // 6. RENDER KATALOG & STOK (INVENTORY TAB)
+    // ------------------------------------------------------------------------
+    function renderInventoryTable() {
+      var tbody = document.getElementById('inventoryTableBody');
+      if (!tbody) return;
+
+      var q = (document.getElementById('inventorySearchInput')?.value || '').toLowerCase().trim();
+      var filterCat = document.getElementById('inventoryCategoryFilter')?.value || 'all';
+
+      // 1. Filter pencarian & kategori terlebih dahulu untuk mendeteksi huruf yang tersedia
+      var baseFiltered = INVENTORY_PRODUCTS.filter(function(p) {
+        var matchQ = true;
+        if (q) {
+          matchQ = p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
+        }
+        var matchCat = (filterCat === 'all') || p.category.toUpperCase().includes(filterCat);
+        return matchQ && matchCat;
+      });
+
+      var availableLetters = new Set();
+      baseFiltered.forEach(function(p) {
+        var pName = (p.name || '').trim().toUpperCase();
+        if (pName && /^[A-Z]/.test(pName[0])) availableLetters.add(pName[0]);
+      });
+
+      renderAlphabetBar('inventoryAlphaBar', 'Filter A–Z:', inventoryState.alpha, availableLetters, function(letter) {
+        inventoryState.alpha = letter;
+        inventoryState.page = 1;
+        renderInventoryTable();
+      });
+
+      // 2. Filter abjad A-Z
+      var filtered = baseFiltered.filter(function(p) {
+        if (inventoryState.alpha === 'all') return true;
+        var pName = (p.name || '').trim().toUpperCase();
+        return pName.startsWith(inventoryState.alpha);
+      });
+
+      // 3. Sorting
+      var sorted = filtered.slice();
+      if (inventoryState.sort !== 'default') {
+        sorted.sort(function(a, b) {
+          switch (inventoryState.sort) {
+            case 'name-asc': return a.name.toLowerCase().localeCompare(b.name.toLowerCase(), 'id');
+            case 'name-desc': return b.name.toLowerCase().localeCompare(a.name.toLowerCase(), 'id');
+            case 'price-asc': return (Number(a.price) || 0) - (Number(b.price) || 0);
+            case 'price-desc': return (Number(b.price) || 0) - (Number(a.price) || 0);
+            case 'stock-asc': return (Number(a.stock) || 0) - (Number(b.stock) || 0);
+            case 'stock-desc': return (Number(b.stock) || 0) - (Number(a.stock) || 0);
+            default: return 0;
+          }
+        });
+      }
+
+      updateSortHeaders('inventoryTable', 'data-inv-sort', inventoryState.sort);
+
+      // 4. Pagination & Numbering
+      var range = renderPaginationControls('inventoryPaginationInfo', 'inventoryPaginationControls', sorted.length, inventoryState, 'produk', function(newPage) {
+        inventoryState.page = newPage;
+        renderInventoryTable();
+      });
+
+      tbody.innerHTML = '';
+      if (sorted.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:30px; color:var(--gray-400);">Tidak ada sepatu yang cocok dengan filter atau pencarian.</td></tr>';
+      } else {
+        var pageItems = sorted.slice(range.startIdx, range.endIdx);
+        pageItems.forEach(function(shoe, idx) {
+          var rowNum = range.startIdx + idx + 1;
+          var tr = document.createElement('tr');
+          var isLow = shoe.stock <= 20;
+          var statusBadge = isLow
+            ? '<span class="status-pill diproses">Menipis (' + shoe.stock + ')</span>'
+            : '<span class="status-pill selesai">Tersedia (' + shoe.stock + ')</span>';
+
+          tr.innerHTML = `
+            <td class="row-number">${rowNum}</td>
+            <td>
+              <div class="item-thumb-row">
+                <img src="${shoe.image}" alt="${shoe.name}" onerror="this.src='Images Shoes/Obsidian.jpg'">
+                <div class="item-thumb-meta">
+                  <span class="item-thumb-name">${shoe.name}</span>
+                  <span class="item-thumb-variant">SKU: ${shoe.id}</span>
+                </div>
+              </div>
+            </td>
+            <td><span style="font-size:0.78rem; font-weight:700; color:var(--gray-600);">${shoe.category}</span></td>
+            <td><span class="order-amount">${formatRupiah(shoe.price)}</span></td>
+            <td><strong>${shoe.stock} Pasang</strong></td>
+            <td>${statusBadge}</td>
+            <td>
+              <button type="button" class="btn-table-action" onclick="restockProduct('${shoe.id}')">
+                + Restock
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      var invBadge = document.getElementById('inventoryCountBadge');
+      if (invBadge) invBadge.textContent = INVENTORY_PRODUCTS.length;
+    }
+
+    function restockProduct(id) {
+      var item = INVENTORY_PRODUCTS.find(function(p) { return p.id === id; });
+      if (item) {
+        item.stock += 20;
+        if (item.isCustom) {
+          var customList = getCustomProducts();
+          var custItem = customList.find(function(c) { return c.id === id; });
+          if (custItem) {
+            custItem.stock = item.stock;
+            saveCustomProducts(customList);
+          }
+        }
+        renderInventoryTable();
+        showToast('Restock Sukses', 'Stok ' + item.name + ' berhasil ditambah +20 pasang.');
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // 7. MODAL DETAIL PESANAN & TANDAI SELESAI
+    // ------------------------------------------------------------------------
+    var activeModalOrderId = null;
+
+    function openOrderDetailModal(orderId) {
+      var orders = getOrdersList();
+      var order = orders.find(function(o) { return o.id === orderId; });
+      if (!order) {
+        showToast('Error', 'Data pesanan tidak ditemukan.');
+        return;
+      }
+
+      activeModalOrderId = orderId;
+      var modalTitle = document.getElementById('modalOrderTitle');
+      if (modalTitle) modalTitle.textContent = 'Detail Pesanan ' + order.id;
+
+      var body = document.getElementById('modalOrderDetailBody');
+      if (!body) return;
+
+      var customer = order.customer || {};
+      var items = order.items || [];
+      var isSelesai = (order.status === 'Selesai');
+
+      var itemsListHTML = items.map(function(it) {
+        return `
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--gray-100);">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <img src="${it.image || 'Images Shoes/Obsidian.jpg'}" alt="${it.name}" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--gray-200);">
+              <div>
+                <strong style="font-size:0.86rem; color:var(--black); display:block;">${it.name}</strong>
+                <small style="color:var(--gray-500);">${it.variant || ''} &bull; Qty: ${it.qty || 1}</small>
+              </div>
+            </div>
+            <strong style="font-family:var(--font-display); font-size:0.9rem;">${formatRupiah(it.price * (it.qty || 1))}</strong>
+          </div>
+        `;
+      }).join('');
+
+      body.innerHTML = `
+        <div style="margin-bottom: 20px; padding: 14px; background-color: var(--gray-100); border-radius: 8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:0.8rem; font-weight:700; color:var(--gray-500);">WAKTU PEMESANAN</span>
+            <span style="font-size:0.82rem; font-weight:600; color:var(--black);">${order.date || 'Waktu Transaksi Real Time'}</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.8rem; font-weight:700; color:var(--gray-500);">STATUS PESANAN</span>
+            <span class="${isSelesai ? 'status-pill selesai' : 'status-pill diproses'}">${isSelesai ? 'Selesai Dikirim' : 'Sedang Diproses Gudang'}</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+          <h4 style="font-size:0.85rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--gray-500); margin-bottom:8px;">Data Penerima &amp; Alamat</h4>
+          <div style="background-color:#fff; border:1px solid var(--gray-200); border-radius:8px; padding:12px 14px; font-size:0.86rem; line-height:1.5;">
+            <strong>${customer.name || 'Pelanggan SoleStock'}</strong> (${customer.phone || '-' })<br>
+            <span style="color:var(--gray-600);">${customer.address || '-'}, ${customer.city || '-'}, ${customer.zip || '-'}</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+          <h4 style="font-size:0.85rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--gray-500); margin-bottom:8px;">Rincian Produk Footwear</h4>
+          <div>${itemsListHTML}</div>
+        </div>
+
+        <div style="background-color:#fff; border:1px solid var(--gray-200); border-radius:8px; padding:14px; font-size:0.85rem;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <span style="color:var(--gray-600);">Ekspedisi Pengiriman</span>
+            <strong>${order.courier || 'J&T Express'}</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <span style="color:var(--gray-600);">Metode Pembayaran</span>
+            <strong>${order.payment || 'BCA Virtual Account'}</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <span style="color:var(--gray-600);">Subtotal Produk</span>
+            <span>${formatRupiah(order.subtotal || order.total)}</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <span style="color:var(--gray-600);">Ongkos Kirim</span>
+            <span>${formatRupiah(order.shippingCost || 0)}</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding-top:10px; margin-top:6px; border-top:1px solid var(--gray-200);">
+            <strong style="font-size:1rem; color:var(--black);">Total Pembayaran</strong>
+            <strong style="font-size:1.15rem; color:var(--orange); font-family:var(--font-display);">${formatRupiah(order.total)}</strong>
+          </div>
+        </div>
+      `;
+
+      var btnMark = document.getElementById('modalBtnMarkComplete');
+      if (btnMark) {
+        if (isSelesai) {
+          btnMark.textContent = 'Sudah Selesai Dikirim';
+          btnMark.disabled = true;
+          btnMark.style.opacity = '0.6';
+          btnMark.style.cursor = 'not-allowed';
+        } else {
+          btnMark.textContent = 'Tandai Selesai Dikirim';
+          btnMark.disabled = false;
+          btnMark.style.opacity = '1';
+          btnMark.style.cursor = 'pointer';
+          btnMark.onclick = function() { markOrderAsCompleted(order.id); };
+        }
+      }
+
+      var modal = document.getElementById('orderDetailModal');
+      if (modal) modal.classList.add('active');
+    }
+
+    function closeOrderDetailModal() {
+      var modal = document.getElementById('orderDetailModal');
+      if (modal) modal.classList.remove('active');
+      activeModalOrderId = null;
+    }
+
+    function markOrderAsCompleted(orderId) {
+      var orders = getOrdersList();
+      var order = orders.find(function(o) { return o.id === orderId; });
+      if (order) {
+        order.status = 'Selesai';
+        saveOrdersList(orders);
+        renderOrdersTables();
+        closeOrderDetailModal();
+        showToast('Status Pesanan Diperbarui', 'Pesanan ' + orderId + ' telah ditandai Selesai Dikirim.');
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // HELPER PENYIMPANAN PRODUK KUSTOM OWNER (soleStockCustomProducts)
+    // ------------------------------------------------------------------------
+    function getCustomProducts() {
+      try {
+        var raw = localStorage.getItem('soleStockCustomProducts');
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomProducts(list) {
+      try {
+        localStorage.setItem('soleStockCustomProducts', JSON.stringify(list));
+      } catch (e) {
+        console.error("Gagal menyimpan produk kustom ke localStorage:", e);
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // 8. MODAL TAMBAH PRODUK BARU
+    // ------------------------------------------------------------------------
+    function openAddProductModal() {
+      var modal = document.getElementById('addProductModal');
+      if (modal) modal.classList.add('active');
+    }
+
+    function closeAddProductModal() {
+      var modal = document.getElementById('addProductModal');
+      if (modal) modal.classList.remove('active');
+      var form = document.getElementById('addProductForm');
+      if (form) form.reset();
+      var imgInput = document.getElementById('newShoeImage');
+      if (imgInput) imgInput.value = 'Images Shoes/Obsidian.jpg';
+    }
+
+    function handleAddNewProduct(event) {
+      event.preventDefault();
+      var name = document.getElementById('newShoeName').value.trim();
+      var category = document.getElementById('newShoeCategory').value;
+      var price = Number(document.getElementById('newShoePrice').value);
+      var stock = Number(document.getElementById('newShoeStock').value) || 50;
+      var imageInput = document.getElementById('newShoeImage').value.trim();
+      var image = imageInput || "Images Shoes/Obsidian.jpg";
+      var tech = document.getElementById('newShoeTech').value.trim() || "Dual Carbon Plate • Pebax Foam 38mm Drop 6mm";
+
+      if (!name || !price) {
+        alert('Mohon lengkapi nama dan harga sepatu.');
+        return;
+      }
+
+      var slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || ('shoe-' + Date.now());
+
+      var newShoe = {
+        id: "SLS-CUST-" + Date.now(),
+        slug: slug,
+        name: name,
+        category: category,
+        price: price,
+        stock: stock,
+        image: image,
+        tech: tech,
+        isCustom: true,
+        createdAt: new Date().toISOString()
+      };
+
+      // Simpan ke localStorage agar otomatis tayang di index.html & Shop.html
+      var customList = getCustomProducts();
+      customList.unshift(newShoe);
+      saveCustomProducts(customList);
+
+      // Tambahkan ke katalog dashboard owner & reset ke halaman 1 agar langsung terlihat
+      INVENTORY_PRODUCTS.unshift(newShoe);
+      inventoryState.alpha = 'all';
+      inventoryState.sort = 'default';
+      inventoryState.page = 1;
+      var invSortSel = document.getElementById('inventorySortSelect');
+      if (invSortSel) invSortSel.value = 'default';
+      renderInventoryTable();
+      closeAddProductModal();
+      showToast('Katalog & Toko Diperbarui', 'Sepatu "' + name + '" berhasil disimpan dan otomatis tayang di Beranda (New Arrivals) & Shop!');
+    }
+
+    // ------------------------------------------------------------------------
+    // 9. SIMULASI UNDUH LAPORAN PENJUALAN (CSV)
+    // ------------------------------------------------------------------------
+    function exportOrdersToCSV() {
+      var orders = getOrdersList();
+      if (!orders || orders.length === 0) {
+        showToast('Info', 'Tidak ada data pesanan untuk diekspor.');
+        return;
+      }
+
+      var csvContent = "data:text/csv;charset=utf-8,No Pesanan,Tanggal,Pelanggan,Kota,Item,Nominal,Status\n";
+      orders.forEach(function(o) {
+        var cName = (o.customer && o.customer.name) ? o.customer.name.replace(/,/g, '') : '-';
+        var cCity = (o.customer && o.customer.city) ? o.customer.city.replace(/,/g, '') : '-';
+        var itName = (o.items && o.items[0]) ? o.items[0].name.replace(/,/g, '') : '-';
+        csvContent += `${o.id},"${o.date}",${cName},${cCity},${itName},${o.total},${o.status}\n`;
+      });
+
+      var encodedUri = encodeURI(csvContent);
+      var link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", "Laporan_Penjualan_SoleStock_" + new Date().toISOString().slice(0, 10) + ".csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      showToast('Ekspor Berhasil', 'Laporan transaksi pesanan berhasil diunduh dalam format CSV/Excel.');
+    }
+
+    // ------------------------------------------------------------------------
+    // 10. TAB NAVIGATION HANDLER
+    // ------------------------------------------------------------------------
+    function switchTab(tabId) {
+      // Sembunyikan semua tab panel
+      var panels = document.querySelectorAll('.tab-content-panel');
+      panels.forEach(function(p) { p.classList.remove('active'); });
+
+      // Nonaktifkan semua link sidebar
+      var links = document.querySelectorAll('.sidebar-link');
+      links.forEach(function(l) { l.classList.remove('active'); });
+
+      // Aktifkan target tab
+      var targetPanel = document.getElementById(tabId);
+      if (targetPanel) targetPanel.classList.add('active');
+
+      var targetLink = document.querySelector('.sidebar-link[data-tab="' + tabId + '"]');
+      if (targetLink) {
+        targetLink.classList.add('active');
+        var pageTitle = targetLink.getAttribute('data-title') || 'Dashboard';
+        var breadcrumb = document.getElementById('breadcrumbActive');
+        if (breadcrumb) breadcrumb.textContent = pageTitle;
+      }
+
+      // Re-render saat membuka tab tertentu
+      if (tabId === 'tab-inventory') {
+        renderInventoryTable();
+      } else if (tabId === 'tab-orders') {
+        renderOrdersTables();
+      }
+
+      // Di mobile, tutup sidebar saat tab diklik
+      if (window.innerWidth <= 992) {
+        var sidebar = document.getElementById('ownerSidebar');
+        if (sidebar) sidebar.classList.remove('active');
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // 11. EVENT LISTENERS & INISIALISASI HALAMAN
+    // ------------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', function() {
+      // 1. Sinkronisasi Sesi Owner ke Storage Umum (agar tidak dianggap guest di toko)
+      try {
+        localStorage.setItem('soleStockRole', 'owner');
+        localStorage.setItem('solestock_logged_in', 'true');
+        var ownerSession = {
+          loggedIn: true,
+          email: 'oliversykes@gmail.com',
+          name: 'Aditya Lionil N.',
+          role: 'owner',
+          title: 'Store Owner'
+        };
+        if (!localStorage.getItem('soleStockUser')) {
+          localStorage.setItem('soleStockUser', JSON.stringify(ownerSession));
+        }
+        if (!localStorage.getItem('solestock_user')) {
+          localStorage.setItem('solestock_user', JSON.stringify(ownerSession));
+        }
+      } catch (e) {}
+
+      // 2. Muat produk kustom yang tersimpan di localStorage ke INVENTORY_PRODUCTS
+      var storedCustom = getCustomProducts();
+      storedCustom.forEach(function(cp) {
+        if (!INVENTORY_PRODUCTS.some(function(p) { return p.id === cp.id; })) {
+          INVENTORY_PRODUCTS.unshift(cp);
+        }
+      });
+
+      // 3. Inisialisasi data & render tampilan
+      initializeOrdersData();
+      updateDynamicDate();
+      renderOrdersTables();
+      renderInventoryTable();
+
+      // 2. Sidebar tab switching
+      var tabButtons = document.querySelectorAll('.sidebar-link[data-tab]');
+      tabButtons.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var tabId = this.getAttribute('data-tab');
+          switchTab(tabId);
+        });
+      });
+
+      // 3. Mobile menu toggle
+      var mobileBtn = document.getElementById('mobileMenuToggle');
+      var sidebar = document.getElementById('ownerSidebar');
+      if (mobileBtn && sidebar) {
+        mobileBtn.addEventListener('click', function() {
+          sidebar.classList.toggle('active');
+        });
+      }
+
+      // 4. Notification toggle
+      var notifyBtn = document.getElementById('notifyBtn');
+      var notifyDropdown = document.getElementById('notifyDropdown');
+      if (notifyBtn && notifyDropdown) {
+        notifyBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          notifyDropdown.classList.toggle('active');
+        });
+
+        document.addEventListener('click', function(e) {
+          if (!notifyDropdown.contains(e.target) && !notifyBtn.contains(e.target)) {
+            notifyDropdown.classList.remove('active');
+          }
+        });
+      }
+
+      // 5. Actions header
+      var btnExport = document.getElementById('btnExportReport');
+      if (btnExport) {
+        btnExport.addEventListener('click', exportOrdersToCSV);
+      }
+
+      var btnOpenAdd = document.getElementById('btnOpenAddProduct');
+      if (btnOpenAdd) {
+        btnOpenAdd.addEventListener('click', openAddProductModal);
+      }
+
+      // 6. Search, Filter, Sort & Pagination Controls
+      var invSearch = document.getElementById('inventorySearchInput');
+      if (invSearch) invSearch.addEventListener('input', function() {
+        inventoryState.page = 1;
+        renderInventoryTable();
+      });
+
+      var invCat = document.getElementById('inventoryCategoryFilter');
+      if (invCat) invCat.addEventListener('change', function() {
+        inventoryState.page = 1;
+        renderInventoryTable();
+      });
+
+      var invSort = document.getElementById('inventorySortSelect');
+      if (invSort) invSort.addEventListener('change', function() {
+        inventoryState.sort = this.value;
+        inventoryState.page = 1;
+        renderInventoryTable();
+      });
+
+      var invPerPage = document.getElementById('inventoryPerPage');
+      if (invPerPage) invPerPage.addEventListener('change', function() {
+        inventoryState.perPage = parseInt(this.value, 10) || 5;
+        inventoryState.page = 1;
+        renderInventoryTable();
+      });
+
+      document.querySelectorAll('#inventoryTable .sortable-th[data-inv-sort]').forEach(function(th) {
+        th.addEventListener('click', function() {
+          var field = this.getAttribute('data-inv-sort');
+          var nextSort = (inventoryState.sort === field + '-asc') ? (field + '-desc') : (field + '-asc');
+          inventoryState.sort = nextSort;
+          inventoryState.page = 1;
+          if (invSort) invSort.value = nextSort;
+          renderInventoryTable();
+        });
+      });
+
+      var ordSearch = document.getElementById('orderSearchInput');
+      if (ordSearch) ordSearch.addEventListener('input', function() {
+        orderState.page = 1;
+        renderOrdersFullTab(getOrdersList());
+      });
+
+      var ordStat = document.getElementById('orderStatusFilter');
+      if (ordStat) ordStat.addEventListener('change', function() {
+        orderState.page = 1;
+        renderOrdersFullTab(getOrdersList());
+      });
+
+      var ordSort = document.getElementById('orderSortSelect');
+      if (ordSort) ordSort.addEventListener('change', function() {
+        orderState.sort = this.value;
+        orderState.page = 1;
+        renderOrdersFullTab(getOrdersList());
+      });
+
+      var ordPerPage = document.getElementById('orderPerPage');
+      if (ordPerPage) ordPerPage.addEventListener('change', function() {
+        orderState.perPage = parseInt(this.value, 10) || 5;
+        orderState.page = 1;
+        renderOrdersFullTab(getOrdersList());
+      });
+
+      document.querySelectorAll('#ordersFullTable .sortable-th[data-ord-sort]').forEach(function(th) {
+        th.addEventListener('click', function() {
+          var field = this.getAttribute('data-ord-sort');
+          var defaultDir = (field === 'date') ? 'desc' : 'asc';
+          var nextSort;
+          if (orderState.sort === field + '-asc') nextSort = field + '-desc';
+          else if (orderState.sort === field + '-desc') nextSort = field + '-asc';
+          else nextSort = field + '-' + defaultDir;
+
+          orderState.sort = nextSort;
+          orderState.page = 1;
+          if (ordSort) ordSort.value = nextSort;
+          renderOrdersFullTab(getOrdersList());
+        });
+      });
+
+      // 7. Logout Owner Button
+      var logoutBtn = document.getElementById('ownerLogoutBtn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function() {
+          if (confirm('Apakah Anda yakin ingin keluar dari Sesi Owner SoleStock?')) {
+            try {
+              localStorage.removeItem('soleStockRole');
+              // Jika user owner yang login, reset juga info login
+              var rawUser = localStorage.getItem('soleStockUser');
+              if (rawUser) {
+                try {
+                  var u = JSON.parse(rawUser);
+                  if (u.role === 'owner') {
+                    localStorage.removeItem('soleStockUser');
+                  }
+                } catch (e) {}
+              }
+            } catch (e) {}
+            
+            showToast('Sesi Berakhir', 'Mengalihkan kembali ke halaman masuk...');
+            setTimeout(function() {
+              window.location.replace('Login.html');
+            }, 800);
+          }
+        });
+      }
+
+      // Tutup modal jika klik backdrop
+      window.addEventListener('click', function(e) {
+        var orderModal = document.getElementById('orderDetailModal');
+        var addModal = document.getElementById('addProductModal');
+        if (e.target === orderModal) closeOrderDetailModal();
+        if (e.target === addModal) closeAddProductModal();
+      });
+    });
+  </script>
+
+</body>
+</html>

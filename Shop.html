@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Belanja (Shop) - SoleStock Athletic Gear</title>
+  
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Shop Stylesheet -->
+  <link rel="stylesheet" href="Shop.css">
+  <!-- Auth Modal Stylesheet -->
+  <link rel="stylesheet" href="auth-modal.css">
+</head>
+<body>
+
+  <!-- ================= SITE HEADER ================= -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        
+        <!-- Brand Logo with .png file -->
+        <a href="index.html" class="logo" aria-label="SoleStock Beranda">
+          <img src="images/Logo SoleStock.png" alt="SoleStock Logo" class="logo-img">
+          <span class="logo-text">
+            <strong>SoleStock</strong>
+            <small>ATHLETIC GEAR</small>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Bar (Shop is Active) -->
+        <nav class="main-nav" aria-label="Navigasi Utama">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="Shop.html" class="nav-link active">Shop</a>
+          <a href="#bestsellers" class="nav-link">Best Sellers</a>
+          <a href="#all-products" class="nav-link">New Arrivals</a>
+        </nav>
+
+        <!-- Live Search Bar -->
+        <form class="search" role="search" onsubmit="event.preventDefault(); const q = document.getElementById('shopSearchInput').value.trim(); if(typeof SearchHistory !== 'undefined') SearchHistory.save(q); if(q) { window.location.href='Search.html?q=' + encodeURIComponent(q); } else { window.location.href='Search.html'; }">
+          <span class="search-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+          </span>
+          <input type="search" id="shopSearchInput" placeholder="Cari nama sepatu, seri, atau kategori..." aria-label="Cari produk di katalog">
+          <button type="button" class="search-clear" id="searchClearBtn" aria-label="Hapus pencarian">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </form>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <a href="Login.html" class="action-btn" id="navProfileBtn" aria-label="Akun Profil">
+            <div class="action-icon-box">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 20c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5"/>
+              </svg>
+            </div>
+            <span class="action-text" id="navProfileText">Profile</span>
+          </a>
+
+          <a href="Checkout.html" class="action-btn" aria-label="Keranjang Belanja">
+            <div class="action-icon-box">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 6h15l-1.5 9h-12z"/>
+                <circle cx="9" cy="19" r="1.5"/>
+                <circle cx="18" cy="19" r="1.5"/>
+                <path d="M3 3h3l1 3"/>
+              </svg>
+              <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+            </div>
+            <span class="action-text">Cart</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Mobile Navigation Sub-bar -->
+      <nav class="mobile-nav-bar" aria-label="Navigasi Cepat Mobile">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="Shop.html" class="nav-link active">Shop</a>
+        <a href="#bestsellers" class="nav-link">Best Sellers</a>
+        <a href="#all-products" class="nav-link">New Arrivals</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main>
+    
+    <!-- ===== PROMO BANNER SLIDER ===== -->
+    <section class="promo-slider-section">
+      <div class="container">
+        <div class="slider-wrapper" id="promoSlider">
+          
+          <!-- Slider Track -->
+          <div class="slider-track-container">
+            <div class="slider-track" id="sliderTrack">
+              
+              <!-- Slide 1: Mills Enercharge -->
+              <div class="slide">
+                <img src="Images Shoes/Banner MILLS ENERCHARGE M1 - SEPATU RUNNING CUSHION CARBON PLATE.jpg" alt="Mills Enercharge M1 Cushion Carbon Plate">
+                <div class="slide-caption">
+                  <span class="slide-tag">SPECIAL PROMO</span>
+                  <h3>MILLS ENERCHARGE M1</h3>
+                  <p>Inovasi Carbon Plate berkecepatan tinggi dengan bantalan responsif maksimal.</p>
+                </div>
+              </div>
+
+              <!-- Slide 2: Obsidian Potential -->
+              <div class="slide">
+                <img src="Images Shoes/Banner Obsidian Potential.jpg" alt="Obsidian Potential - Unleash Your Potential">
+                <div class="slide-caption">
+                  <span class="slide-tag">NEW COLLECTION</span>
+                  <h3>OBSIDIAN KINETIC PULSE</h3>
+                  <p>Dirancang untuk pelari urban & gaya hidup aktif setiap hari.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Slider Navigation Arrows -->
+          <button type="button" class="slider-btn prev" id="prevSlideBtn" aria-label="Slide sebelumnya">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
+          <button type="button" class="slider-btn next" id="nextSlideBtn" aria-label="Slide berikutnya">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+
+          <!-- Dot Indicators (2 Slides) -->
+          <div class="slider-dots" id="sliderDots">
+            <button type="button" class="dot-btn active" data-index="0" aria-label="Buka slide 1"></button>
+            <button type="button" class="dot-btn" data-index="1" aria-label="Buka slide 2"></button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION 1: ALL PRODUCTS ===== -->
+    <section class="catalog-section" id="all-products">
+      <div class="container">
+        
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">KATALOG TERBARU</span>
+            <h2 class="section-title">ALL PRODUCTS</h2>
+          </div>
+          <div class="catalog-nav-wrap">
+            <span class="section-count" id="allProductsCount">Menampilkan 12 produk</span>
+          </div>
+        </div>
+
+        <!-- Filter Category Pills -->
+        <div class="filter-pills" role="tablist">
+          <button class="filter-pill active" data-filter="all">Semua Koleksi</button>
+          <button class="filter-pill" data-filter="road">Road Running</button>
+          <button class="filter-pill" data-filter="marathon">Marathon Race</button>
+          <button class="filter-pill" data-filter="trail">Trail Running</button>
+          <button class="filter-pill" data-filter="speed">Daily Speed</button>
+          <button class="filter-pill" data-filter="cushion">Cushion Comfort</button>
+          <button class="filter-pill" data-filter="carbon">Carbon Plate</button>
+        </div>
+
+        <!-- Vertical Grid (All Products - 12 Items) -->
+        <div class="product-grid" id="allProductsGrid">
+
+          <!-- Product 1: Mizuno Wave Rebellion Aero -->
+          <article class="product-card" data-title="Mizuno Wave Rebellion Aero" data-category="road marathon" data-price="1899000">
+            <a href="Detail Produk.html?produk=wave-rebellion" class="product-img">
+              <span class="product-badge badge-new">BARU</span>
+              <img src="Images Shoes/Wave Rebellion.jpg" alt="Mizuno Wave Rebellion Aero">
+            </a>
+            <div class="product-meta">
+              <span class="product-category">Marathon & Road Run</span>
+              <span class="rating">
+                <span class="rating-star">&#9733;</span> 4.9
+              </span>
+            </div>
+            <h3><a href="Detail Produk.html?produk=wave-rebellion">Mizuno Wave Rebellion Aero</a></h3>
+            <div class="product-bottom">
+              <div class="product-price">
+                <small>Harga Resmi</small>
+                <strong>Rp 1.899.000</strong>
+              </div>
+              <button class="cart-btn" aria-label="Tambah Mizuno Wave Rebellion Aero ke keranjang" title="Tambah ke keranjang">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                  <circle cx="9" cy="19" r="1.5"/>
+                  <circle cx="17" cy="19" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 2: FuelCell Rebel Blaze -->
+          <article class="product-card" data-title="FuelCell Rebel Blaze" data-category="speed road" data-price="2199000">
+            <a href="Detail Produk.html?produk=fuelcell-rebel" class="product-img">
+              <span class="product-badge badge-promo">POPULER</span>
+              <img src="Images Shoes/Fuelcell.jpg" alt="FuelCell Rebel Blaze">
+            </a>
+            <div class="product-meta">
+              <span class="product-category">Daily Speed Trainer</span>
+              <span class="rating">
+                <span class="rating-star">&#9733;</span> 4.8
+              </span>
+            </div>
+            <h3><a href="Detail Produk.html?produk=fuelcell-rebel">FuelCell Rebel Blaze</a></h3>
+            <div class="product-bottom">
+              <div class="product-price">
+                <small>Harga Resmi</small>
+                <strong>Rp 2.199.000</strong>
+              </div>
+              <button class="cart-btn" aria-label="Tambah FuelCell Rebel Blaze ke keranjang" title="Tambah ke keranjang">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                  <circle cx="9" cy="19" r="1.5"/>
+                  <circle cx="17" cy="19" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 3: Kinexcell Emerald Shift -->
+          <article class="product-card" data-title="Kinexcell Emerald Shift" data-category="cushion road" data-price="1649000">
+            <a href="Detail Produk.html?produk=kinexcell-emerald" class="product-img">
+              <span class="product-badge badge-teal">PILIHAN</span>
+              <img src="Images Shoes/Kinexcell.jpg" alt="Kinexcell Emerald Shift">
+            </a>
+            <div class="product-meta">
+              <span class="product-category">Cushion Comfort</span>
+              <span class="rating">
+                <span class="rating-star">&#9733;</span> 4.7
+              </span>
+            </div>
+            <h3><a href="Detail Produk.html?produk=kinexcell-emerald">Kinexcell Emerald Shift</a></h3>
+            <div class="product-bottom">
+              <div class="product-price">
+                <small>Harga Resmi</small>
+                <strong>Rp 1.649.000</strong>
+              </div>
+              <button class="cart-btn" aria-label="Tambah Kinexcell Emerald Shift ke keranjang" title="Tambah ke keranjang">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                  <circle cx="9" cy="19" r="1.5"/>
+                  <circle cx="17" cy="19" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 4: Ortuseight Hypersonic 2.0 -->
+          <article class="product-card" data-title="Ortuseight Hypersonic 2.0" data-category="carbon speed" data-price="1599000">
+            <a href="Detail Produk.html?produk=ortuseight-hypersonic" class="product-img">
+              <span class="product-badge badge-hot">DISKON 10%</span>
+              <img src="Images Shoes/Sepatu Ortuseight Running Hypersonic 2_0 White Ortrange Premium Quality Limited Editon Exclusice New.jpg" alt="Ortuseight Hypersonic 2.0">
+            </a>
+            <div class="product-meta">
+              <span class="product-category">Carbon Race Edition</span>
+              <span class="rating">
+                <span class="rating-star">&#9733;</span> 5.0
+              </span>
+            </div>
+            <h3><a href="Detail Produk.html?produk=ortuseight-hypersonic">Ortuseight Hypersonic 2.0</a></h3>
+            <div class="product-bottom">
+              <div class="product-price">
+                <small>Harga Resmi</small>
+                <strong>Rp 1.599.000</strong>
+              </div>
+              <button class="cart-btn" aria-label="Tambah Ortuseight Hypersonic 2.0 ke keranjang" title="Tambah ke keranjang">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                  <circle cx="9" cy="19" r="1.5"/>
+                  <circle cx="17" cy="19" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 5: Carbon Stabilizer Pro -->
+          <article class="product-card" data-title="Carbon Stabilizer Pro" data-category="carbon road" data-price="1949000">
+            <a href="Detail Produk.html?produk=carbon-stabilizer" class="product-img">
+              <span class="product-badge badge-new">BARU</span>
+              <img src="Images Shoes/Carbon Stabilizer.jpg" alt="Carbon Stabilizer Pro">
+            </a>
+            <div class="product-meta">
+              <span class="product-category">Marathon & Carbon Plate</span>
+              <span class="rating">
+                <span class="rating-star">&#9733;</span> 4.9
+              </span>
+            </div>
+            <h3><a href="Detail Produk.html?produk=carbon-stabilizer">Carbon Stabilizer Pro</a></h3>
+            <div class="product-bottom">
+              <div class="product-price">
+                <small>Harga Resmi</small>
+                <strong>Rp 1.949.000</strong>
+              </div>
+              <button class="cart-btn" aria-label="Tambah Carbon Stabilizer Pro ke keranjang" title="Tambah ke keranjang">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                  <circle cx="9" cy="19" r="1.5"/>
+                  <circle cx="17" cy="19" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 6: Fly Carbon Speedster -->
+          <article class="product-card" data-title="Fly Carbon Speedster" data-category="speed carbon" data-price="1799000">
+            <a href="Detail Produk.html?produk=fly-carbon-speedster" class="product-img">
+              <span class="product-badge badge-promo">POPULER</span>
+              <img src="Images Shoes/Fly Carbon.jpg" alt="Fly Carbon Speedster">
+            </a>
+            <div class="product-meta">
+              <span class="product-category">Speed Tempo Trainer</span>
+              <span class="rating">
+                <span class="rating-star">&#9733;</span> 4.8
+              </span>
+            </div>
+            <h3><a href="Detail Produk.html?produk=fly-carbon-speedster">Fly Carbon Speedster</a></h3>
+            <div class="product-bottom">
+              <div class="product-price">
+                <small>Harga Resmi</small>
+                <strong>Rp 1.799.000</strong>
+              </div>
+              <button class="cart-btn" aria-label="Tambah Fly Carbon Speedster ke keranjang" title="Tambah ke keranjang">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                  <circle cx="9" cy="19" r="1.5"/>
+                  <circle cx="17" cy="19" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 7: Sonic Surge Velocity -->
+          <article class="product-card" data-title="Sonic Surge Velocity" data-category="speed road" data-price="1699000">
+            <a href="Detail Produk.html?produk=sonic-surge-velocity" class="product-img">
+              <span class="product-badge badge-teal">PILIHAN</span>
+              <img src="Images Shoes/Sonic Surge.jpg" alt="Sonic Surge Velocity">
+            </a>
+            <div class="product-meta">
+              <span class="product-category">Dynamic Energy Return</span>
+              <span class="rating">
+                <span class="rating-star">&#9733;</span> 4.7
+              </span>
+            </div>
+            <h3><a href="Detail Produk.html?produk=sonic-surge-velocity">Sonic Surge Velocity</a></h3>
+            <div class="product-bottom">
+              <div class="product-price">
+                <small>Harga Resmi</small>
+                <strong>Rp 1.699.000</strong>
+              </div>
+              <button class="cart-btn" aria-label="Tambah Sonic Surge Velocity ke keranjang" title="Tambah ke keranjang">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                  <circle cx="9" cy="19" r="1.5"/>
+                  <circle cx="17" cy="19" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 8: Terra Carbon Trail X -->
+          <article class="product-card" data-title="Terra Carbon Trail X" data-category="carbon cushion" data-price="2099000">
+            <a href="Detail Produk.html?produk=terra-carbon-trail" class="product-img">
+              <span class="product-badge badge-hot">EDISI SPESIAL</span>
+              <img src="Images Shoes/Terra Carbon.jpg" alt="Terra Carbon Trail X">
+            </a>
+            <div class="product-meta">
+              <span class="product-category">All-Terrain Performance</span>
+              <span class="rating">
+                <span class="rating-star">&#9733;</span> 5.0
+              </span>
+            </div>
+            <h3><a href="Detail Produk.html?produk=terra-carbon-trail">Terra Carbon Trail X</a></h3>
+            <div class="product-bottom">
+              <div class="product-price">
+                <small>Harga Resmi</small>
+                <strong>Rp 2.099.000</strong>
+              </div>
+              <button class="cart-btn" aria-label="Tambah Terra Carbon Trail X ke keranjang" title="Tambah ke keranjang">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                  <circle cx="9" cy="19" r="1.5"/>
+                  <circle cx="17" cy="19" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 9: Obsidian Kinetic Pulse -->
+          <article class="product-card" data-title="Obsidian Kinetic Pulse" data-category="lifestyle road speed" data-price="2399000">
+            <a href="Detail Produk.html?produk=obsidian-kinetic-pulse" class="product-img">
+              <span class="product-badge badge-hot">TERLARIS</span>
+              <img src="Images Shoes/Obsidian.jpg" alt="Obsidian Kinetic Pulse">
+            </a>
+            <div class="product-meta">
+              <span class="product-category">Performance Lifestyle</span>
+              <span class="rating">
+                <span class="rating-star">&#9733;</span> 5.0
+              </span>
+            </div>
+            <h3><a href="Detail Produk.html?produk=obsidian-kinetic-pulse">Obsidian Kinetic Pulse</a></h3>
+            <div class="product-bottom">
+              <div class="product-price">
+                <small>Harga Resmi</small>
+                <strong>Rp 2.399.000</strong>
+              </div>
+              <button class="cart-btn" aria-label="Tambah Obsidian Kinetic Pulse ke keranjang" title="Tambah ke keranjang">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                  <circle cx="9" cy="19" r="1.5"/>
+                  <circle cx="17" cy="19" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 10: Cloudflyer Runner -->
+          <article class="product-card" data-title="Cloudflyer Runner" data-category="speed road marathon" data-price="1799000">
+            <a href="Detail Produk.html?produk=cloudflyer-runner" class="product-img">
+              <span class="product-badge badge-new">BARU</span>
+              <img src="Images Shoes/Cloudflyer.png" alt="Cloudflyer Runner">
+            </a>
+            <div class="product-meta">
+              <span class="product-category">Lightweight Series</span>
+              <span class="rating">
+                <span class="rating-star">&#9733;</span> 4.8
+              </span>
+            </div>
+            <h3><a href="Detail Produk.html?produk=cloudflyer-runner">Cloudflyer Runner</a></h3>
+            <div class="product-bottom">
+              <div class="product-price">
+                <small>Harga Resmi</small>
+                <strong>Rp 1.799.000</strong>
+              </div>
+              <button class="cart-btn" aria-label="Tambah Cloudflyer Runner ke keranjang" title="Tambah ke keranjang">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                  <circle cx="9" cy="19" r="1.5"/>
+                  <circle cx="17" cy="19" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 11: Mills Enercharge M1 -->
+          <article class="product-card" data-title="Mills Enercharge M1" data-category="carbon road marathon cushion speed" data-price="1469000">
+            <a href="Detail Produk.html?produk=mills-enercharge-m1" class="product-img">
+              <span class="product-badge badge-hot">EDISI KHUSUS</span>
+              <img src="Images Shoes/MILLS ENERCHARGE M1 - SEPATU LARI RUNNING CUSHION CARBON PLATE ORIGINAL RESMI BNIB.jpg" alt="Mills Enercharge M1">
+            </a>
+            <div class="product-meta">
+              <span class="product-category">Long Distance</span>
+              <span class="rating">
+                <span class="rating-star">&#9733;</span> 4.8
+              </span>
+            </div>
+            <h3><a href="Detail Produk.html?produk=mills-enercharge-m1">Mills Enercharge M1</a></h3>
+            <div class="product-bottom">
+              <div class="product-price">
+                <small>Harga Resmi</small>
+                <strong>Rp 1.469.000</strong>
+              </div>
+              <button class="cart-btn" aria-label="Tambah Mills Enercharge M1 ke keranjang" title="Tambah ke keranjang">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                  <circle cx="9" cy="19" r="1.5"/>
+                  <circle cx="17" cy="19" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 12: Velocita Carbon Elite -->
+          <article class="product-card" data-title="Velocita Carbon Elite" data-category="marathon speed road carbon" data-price="2499000">
+            <a href="Detail Produk.html?produk=velocita-carbon-elite" class="product-img">
+              <span class="product-badge badge-new">RILIS TERBARU</span>
+              <img src="Images Shoes/Velocita Carbon Elite.jpg" alt="Velocita Carbon Elite">
+            </a>
+            <div class="product-meta">
+              <span class="product-category">Elite Carbon Racing</span>
+              <span class="rating">
+                <span class="rating-star">&#9733;</span> 4.9
+              </span>
+            </div>
+            <h3><a href="Detail Produk.html?produk=velocita-carbon-elite">Velocita Carbon Elite</a></h3>
+            <div class="product-bottom">
+              <div class="product-price">
+                <small>Harga Resmi</small>
+                <strong>Rp 2.499.000</strong>
+              </div>
+              <button class="cart-btn" aria-label="Tambah Velocita Carbon Elite ke keranjang" title="Tambah ke keranjang">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                  <circle cx="9" cy="19" r="1.5"/>
+                  <circle cx="17" cy="19" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+          <!-- ================= AKHIR TEMPLATE PRODUK TAMBAHAN ================= -->
+
+        </div>
+
+        <!-- Empty Search State -->
+        <div class="empty-search-state" id="emptyAllProducts">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+            <path d="M8 11h6"/>
+          </svg>
+          <h4>Sepatu Tidak Ditemukan</h4>
+          <p>Coba gunakan kata kunci pencarian yang lain atau reset filter kategori.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== SECTION 2: BEST SELLERS ===== -->
+    <section class="catalog-section alt-bg" id="bestsellers">
+      <div class="container">
+        
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">REKOMENDASI ATLET</span>
+            <h2 class="section-title">BEST SELLERS</h2>
+          </div>
+          <span class="section-count" id="bestSellersCount">Menampilkan 4 produk</span>
+        </div>
+
+        <!-- Product Grid (Best Sellers) -->
+        <div class="product-grid" id="bestSellersGrid">
+
+          <!-- Best Seller 1: Obsidian Kinetic Pulse -->
+          <article class="product-card" data-title="Obsidian Kinetic Pulse" data-category="lifestyle road" data-price="2399000">
+            <a href="Detail Produk.html?produk=obsidian-kinetic-pulse" class="product-img">
+              <span class="product-badge badge-hot">TERLARIS</span>
+              <img src="Images Shoes/Obsidian.jpg" alt="Obsidian Kinetic Pulse">
+            </a>
+            <div class="product-meta">
+              <span class="product-category">Performance Lifestyle</span>
+              <span class="rating">
+                <span class="rating-star">&#9733;</span> 5.0
+              </span>
+            </div>
+            <h3><a href="Detail Produk.html?produk=obsidian-kinetic-pulse">Obsidian Kinetic Pulse</a></h3>
+            <div class="product-bottom">
+              <div class="product-price">
+                <small>Harga Resmi</small>
+                <strong>Rp 2.399.000</strong>
+              </div>
+              <button class="cart-btn" aria-label="Tambah Obsidian Kinetic Pulse ke keranjang" title="Tambah ke keranjang">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                  <circle cx="9" cy="19" r="1.5"/>
+                  <circle cx="17" cy="19" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Best Seller 2: Cloudflyer Runner -->
+          <article class="product-card" data-title="Cloudflyer Runner" data-category="speed road" data-price="1799000">
+            <a href="Detail Produk.html?produk=cloudflyer-runner" class="product-img">
+              <span class="product-badge badge-new">BARU</span>
+              <img src="Images Shoes/Cloudflyer.png" alt="Cloudflyer Runner">
+            </a>
+            <div class="product-meta">
+              <span class="product-category">Lightweight Series</span>
+              <span class="rating">
+                <span class="rating-star">&#9733;</span> 4.8
+              </span>
+            </div>
+            <h3><a href="Detail Produk.html?produk=cloudflyer-runner">Cloudflyer Runner</a></h3>
+            <div class="product-bottom">
+              <div class="product-price">
+                <small>Harga Resmi</small>
+                <strong>Rp 1.799.000</strong>
+              </div>
+              <button class="cart-btn" aria-label="Tambah Cloudflyer Runner ke keranjang" title="Tambah ke keranjang">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                  <circle cx="9" cy="19" r="1.5"/>
+                  <circle cx="17" cy="19" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Best Seller 3: Ortuseight Hypersonic 2.0 -->
+          <article class="product-card" data-title="Ortuseight Hypersonic 2.0" data-category="speed carbon" data-price="1599000">
+            <a href="Detail Produk.html?produk=ortuseight-hypersonic" class="product-img">
+              <span class="product-badge badge-promo">BEST CHOICE</span>
+              <img src="Images Shoes/Sepatu Ortuseight Running Hypersonic 2_0 White Ortrange Premium Quality Limited Editon Exclusice New.jpg" alt="Ortuseight Hypersonic 2.0">
+            </a>
+            <div class="product-meta">
+              <span class="product-category">Speed Racing</span>
+              <span class="rating">
+                <span class="rating-star">&#9733;</span> 4.9
+              </span>
+            </div>
+            <h3><a href="Detail Produk.html?produk=ortuseight-hypersonic">Ortuseight Hypersonic 2.0</a></h3>
+            <div class="product-bottom">
+              <div class="product-price">
+                <small>Harga Resmi</small>
+                <strong>Rp 1.599.000</strong>
+              </div>
+              <button class="cart-btn" aria-label="Tambah Ortuseight Hypersonic 2.0 ke keranjang" title="Tambah ke keranjang">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                  <circle cx="9" cy="19" r="1.5"/>
+                  <circle cx="17" cy="19" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Best Seller 4: Mills Enercharge M1 -->
+          <article class="product-card" data-title="Mills Enercharge M1" data-category="carbon road" data-price="1469000">
+            <a href="Detail Produk.html?produk=mills-enercharge-m1" class="product-img">
+              <span class="product-badge badge-hot">EDISI KHUSUS</span>
+              <img src="Images Shoes/MILLS ENERCHARGE M1 - SEPATU LARI RUNNING CUSHION CARBON PLATE ORIGINAL RESMI BNIB.jpg" alt="Mills Enercharge M1">
+            </a>
+            <div class="product-meta">
+              <span class="product-category">Long Distance</span>
+              <span class="rating">
+                <span class="rating-star">&#9733;</span> 4.8
+              </span>
+            </div>
+            <h3><a href="Detail Produk.html?produk=mills-enercharge-m1">Mills Enercharge M1</a></h3>
+            <div class="product-bottom">
+              <div class="product-price">
+                <small>Harga Resmi</small>
+                <strong>Rp 1.469.000</strong>
+              </div>
+              <button class="cart-btn" aria-label="Tambah Mills Enercharge M1 ke keranjang" title="Tambah ke keranjang">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                  <circle cx="9" cy="19" r="1.5"/>
+                  <circle cx="17" cy="19" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Empty Search State -->
+        <div class="empty-search-state" id="emptyBestSellers">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+            <path d="M8 11h6"/>
+          </svg>
+          <h4>Sepatu Tidak Ditemukan</h4>
+          <p>Coba gunakan kata kunci pencarian yang lain.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER SECTION ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Brand Information -->
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="images/Logo SoleStock.png" alt="SoleStock Logo" class="logo-img">
+            <span class="logo-text">
+              <strong>SoleStock</strong>
+              <small>ATHLETIC GEAR</small>
+            </span>
+          </a>
+          <p>
+            Toko perlengkapan atletik & sepatu lari nomor satu di Indonesia. Dedikasi performa tinggi untuk setiap langkah perjalanan Anda.
+          </p>
+        </div>
+
+        <!-- Column 1 -->
+        <div class="footer-col">
+          <h4>Tentang Kami</h4>
+          <a href="index.html">Profil SoleStock</a>
+          <a href="#">Karir & Tim</a>
+          <a href="#">Blog & Artikel</a>
+          <a href="#">Program Komunitas</a>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-col">
+          <h4>Bantuan</h4>
+          <a href="#">FAQ & Panduan</a>
+          <a href="#">Informasi Pengiriman</a>
+          <a href="#">Garansi & Pengembalian</a>
+          <a href="#">Panduan Ukuran Sepatu</a>
+        </div>
+
+        <!-- Social Media Column -->
+        <div class="footer-col">
+          <h4>Hubungi Kami</h4>
+          <a href="#" class="social">
+            <span class="social-icon instagram">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="#fff"/>
+              </svg>
+            </span>
+            @solestock.id
+          </a>
+          <a href="mailto:support@solestock.com" class="social">
+            <span class="social-icon gmail">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </span>
+            support@solestock.com
+          </a>
+          <a href="#" class="social">
+            <span class="social-icon facebook">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+              </svg>
+            </span>
+            SoleStock Indonesia
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Copyright Bar -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 SoleStock Athletic Gear. Seluruh hak cipta dilindungi undang-undang.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Syarat & Ketentuan</a>
+          <a href="#">Keamanan Berbelanja</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ================= MODAL GUEST LOGIN SEBELUM MEMESAN ================= -->
+  <div class="auth-modal-backdrop" id="guestAuthModal" aria-hidden="true">
+    <div class="auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="guestModalTitle">
+      <button type="button" class="auth-modal-close" id="closeGuestModalBtn" aria-label="Tutup jendela">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="auth-modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="8.5" cy="7" r="4"></circle>
+          <line x1="20" y1="8" x2="20" y2="14"></line>
+          <line x1="23" y1="11" x2="17" y2="11"></line>
+        </svg>
+      </div>
+
+      <h2 class="auth-modal-title" id="guestModalTitle">Masuk Terlebih Dahulu untuk Memesan</h2>
+      <p class="auth-modal-subtitle">Yuk, masuk ke akun SoleStock Anda agar sepatu pilihanmu tersimpan di keranjang dan proses pemesanan berjalan lancar.</p>
+
+      <div class="auth-modal-actions">
+        <a href="Login.html" class="btn-modal-login" id="modalLoginBtn">
+          <span>Sudah memiliki akun? Login Sekarang</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+
+        <a href="Register.html" class="btn-modal-register" id="modalRegisterBtn">
+          <span>Belum memiliki akun? Daftar Sekarang</span>
+        </a>
+
+        <button type="button" class="auth-modal-continue" id="modalContinueBtn">
+          Lanjut melihat-lihat produk &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= INTERACTIVE JAVASCRIPT ================= -->
+  <script>
+    // ===== 1. BANNER PROMO SLIDER LOGIC =====
+    const sliderTrack = document.getElementById('sliderTrack');
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot-btn');
+    const prevBtn = document.getElementById('prevSlideBtn');
+    const nextBtn = document.getElementById('nextSlideBtn');
+    const promoSlider = document.getElementById('promoSlider');
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+    let autoSlideInterval = null;
+
+    function goToSlide(index) {
+      if (totalSlides <= 0) return;
+      if (index < 0) {
+        currentSlide = totalSlides - 1;
+      } else if (index >= totalSlides) {
+        currentSlide = 0;
+      } else {
+        currentSlide = index;
+      }
+
+      if (sliderTrack) {
+        // Track selebar 200% (2 slide): Slide 0 = 0%, Slide 1 = -50%
+        sliderTrack.style.transform = `translateX(-${currentSlide * 50}%)`;
+      }
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    function startAutoSlide() {
+      stopAutoSlide();
+      if (totalSlides > 1) {
+        autoSlideInterval = setInterval(() => {
+          goToSlide(currentSlide + 1);
+        }, 2000);
+      }
+    }
+
+    function stopAutoSlide() {
+      if (autoSlideInterval) {
+        clearInterval(autoSlideInterval);
+        autoSlideInterval = null;
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        goToSlide(currentSlide - 1);
+        startAutoSlide();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        goToSlide(currentSlide + 1);
+        startAutoSlide();
+      });
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const idx = parseInt(this.getAttribute('data-index'), 10);
+        goToSlide(idx);
+        startAutoSlide();
+      });
+    });
+
+    if (promoSlider) {
+      promoSlider.addEventListener('mouseenter', stopAutoSlide);
+      promoSlider.addEventListener('mouseleave', startAutoSlide);
+
+      // Touch swipe support untuk Banner Slider
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      promoSlider.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        stopAutoSlide();
+      }, { passive: true });
+
+      promoSlider.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        if (touchStartX - touchEndX > 40) {
+          goToSlide(currentSlide + 1);
+        } else if (touchEndX - touchStartX > 40) {
+          goToSlide(currentSlide - 1);
+        }
+        startAutoSlide();
+      }, { passive: true });
+    }
+
+    // Jalankan auto slider (2 detik)
+    startAutoSlide();
+
+    // Hentikan saat tab tidak aktif agar timer tidak bertumpuk
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopAutoSlide();
+      } else {
+        startAutoSlide();
+      }
+    });
+
+    // ===== CAROUSEL GESER (ALL PRODUCTS) =====
+    const allProductsGrid = document.getElementById('allProductsGrid');
+    const allProductsPrev = document.getElementById('allProductsPrev');
+    const allProductsNext = document.getElementById('allProductsNext');
+
+    function scrollProducts(direction) {
+      if (!allProductsGrid) return;
+      const card = allProductsGrid.querySelector('.product-card');
+      const scrollStep = card ? (card.offsetWidth + 20) : 300;
+      allProductsGrid.scrollBy({ left: direction * scrollStep, behavior: 'smooth' });
+    }
+
+    if (allProductsPrev) {
+      allProductsPrev.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        scrollProducts(-1);
+      });
+    }
+
+    if (allProductsNext) {
+      allProductsNext.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        scrollProducts(1);
+      });
+    }
+
+    // Dukungan Mouse Drag-to-Scroll pada ALL PRODUCTS
+    if (allProductsGrid) {
+      let isDown = false;
+      let startX = 0;
+      let scrollLeftPos = 0;
+
+      allProductsGrid.addEventListener('mousedown', (e) => {
+        if (e.target.closest('.cart-btn') || e.target.closest('button') || e.target.closest('a')) return;
+        isDown = true;
+        allProductsGrid.classList.add('active-drag');
+        startX = e.pageX - allProductsGrid.offsetLeft;
+        scrollLeftPos = allProductsGrid.scrollLeft;
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDown) {
+          isDown = false;
+          allProductsGrid.classList.remove('active-drag');
+        }
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - allProductsGrid.offsetLeft;
+        const walk = (x - startX) * 1.5;
+        allProductsGrid.scrollLeft = scrollLeftPos - walk;
+      });
+    }
+
+    // ===== AUTH & GUEST MODE CONTROLLER =====
+    function isUserLoggedIn() {
+      try {
+        if (localStorage.getItem('soleStockRole') === 'owner') return true;
+        const raw = localStorage.getItem('soleStockUser') || localStorage.getItem('solestock_user');
+        if (!raw) return false;
+        if (raw === 'true' || raw === '1') return true;
+        if (raw === 'false' || raw === '0') return false;
+        const user = JSON.parse(raw);
+        if (typeof user === 'boolean') return user;
+        return !!(user && (user.loggedIn === true || user.loggedIn === 'true' || user.email));
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function openGuestModal(redirectUrl = 'Shop.html') {
+      const modal = document.getElementById('guestAuthModal');
+      const loginLink = document.getElementById('modalLoginBtn');
+      const regLink = document.getElementById('modalRegisterBtn');
+      if (loginLink) loginLink.href = `Login.html?redirect=${encodeURIComponent(redirectUrl)}`;
+      if (regLink) regLink.href = `Register.html?redirect=${encodeURIComponent(redirectUrl)}`;
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeGuestModal() {
+      const modal = document.getElementById('guestAuthModal');
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    const closeGuestModalBtn = document.getElementById('closeGuestModalBtn');
+    const modalContinueBtn = document.getElementById('modalContinueBtn');
+    const guestAuthModal = document.getElementById('guestAuthModal');
+    if (closeGuestModalBtn) closeGuestModalBtn.addEventListener('click', closeGuestModal);
+    if (modalContinueBtn) modalContinueBtn.addEventListener('click', closeGuestModal);
+    if (guestAuthModal) {
+      guestAuthModal.addEventListener('click', (e) => {
+        if (e.target === guestAuthModal) closeGuestModal();
+      });
+    }
+    window.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('guestAuthModal');
+      if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
+        closeGuestModal();
+      }
+    });
+
+    // Helper Logout untuk pengujian
+    window.logoutSoleStockUser = function() {
+      localStorage.removeItem('soleStockUser');
+      localStorage.removeItem('solestock_user');
+      showToast('Logout Berhasil', 'Anda telah kembali ke status Tamu (Guest).');
+      setTimeout(() => location.reload(), 600);
+    };
+
+    // Sinkronisasi Profile Navbar
+    function setupShopProfileNav() {
+      const navProfileBtn = document.getElementById('navProfileBtn');
+      const navProfileText = document.getElementById('navProfileText');
+      if (!navProfileBtn) return;
+
+      const isOwner = localStorage.getItem('soleStockRole') === 'owner';
+      if (isOwner) {
+        if (navProfileText) navProfileText.textContent = 'Owner';
+        navProfileBtn.href = 'Owner.html';
+        navProfileBtn.setAttribute('title', 'Dashboard Owner SoleStock HQ');
+        navProfileBtn.onclick = null;
+        return;
+      }
+
+      if (isUserLoggedIn()) {
+        try {
+          const raw = localStorage.getItem('soleStockUser') || localStorage.getItem('solestock_user');
+          let userData = { name: 'Member' };
+          if (raw && raw !== 'true' && raw !== '1') {
+            try { userData = JSON.parse(raw); } catch (e) {}
+          }
+          const userName = userData.name || (userData.email ? userData.email.split('@')[0] : 'Member');
+          if (navProfileText) navProfileText.textContent = userName.split(' ')[0];
+          navProfileBtn.href = 'profile.html';
+          navProfileBtn.setAttribute('title', `Akun: ${userName} (Buka Profil)`);
+          navProfileBtn.onclick = null;
+        } catch (e) {}
+      } else {
+        if (navProfileText) navProfileText.textContent = 'Profile';
+        navProfileBtn.href = 'Login.html';
+        navProfileBtn.setAttribute('title', 'Masuk ke Akun Anda');
+        navProfileBtn.onclick = null;
+      }
+    }
+    setupShopProfileNav();
+
+    // Render Produk Baru dari Dashboard Owner (soleStockCustomProducts) ke Katalog All Products
+    function renderCustomProductsInShop() {
+      try {
+        const raw = localStorage.getItem('soleStockCustomProducts');
+        const customProducts = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(customProducts) || customProducts.length === 0) return;
+
+        const grid = document.getElementById('allProductsGrid');
+        if (!grid) return;
+
+        customProducts.slice().reverse().forEach(prod => {
+          if (grid.querySelector(`[data-custom-id="${prod.id}"]`)) return;
+
+          const card = document.createElement('article');
+          card.className = 'product-card custom-product-card';
+          card.setAttribute('data-title', prod.name);
+          card.setAttribute('data-category', 'all road marathon speed carbon cushion trail ' + (prod.category || '').toLowerCase());
+          card.setAttribute('data-price', prod.price);
+          card.setAttribute('data-custom-id', prod.id);
+
+          const slug = prod.slug || prod.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          const formattedPrice = 'Rp ' + Number(prod.price).toLocaleString('id-ID');
+          const imgSrc = prod.image || 'Images Shoes/Obsidian.jpg';
+
+          card.innerHTML = `
+            <a href="Detail Produk.html?produk=${encodeURIComponent(slug)}" class="product-img">
+              <span class="product-badge badge-new">BARU</span>
+              <img src="${imgSrc}" alt="${prod.name}" onerror="this.src='Images Shoes/Obsidian.jpg'">
+            </a>
+            <div class="product-meta">
+              <span class="product-category">${prod.category || 'Athletic Series'}</span>
+              <span class="rating">
+                <span class="rating-star">&#9733;</span> 5.0
+              </span>
+            </div>
+            <h3><a href="Detail Produk.html?produk=${encodeURIComponent(slug)}">${prod.name}</a></h3>
+            <div class="product-bottom">
+              <div class="product-price">
+                <small>Harga Resmi</small>
+                <strong>${formattedPrice}</strong>
+              </div>
+              <button class="cart-btn" aria-label="Tambah ${prod.name} ke keranjang" title="Tambah ke keranjang">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                  <circle cx="9" cy="19" r="1.5"/>
+                  <circle cx="17" cy="19" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          `;
+
+          grid.prepend(card);
+        });
+
+        const countEl = document.getElementById('allProductsCount');
+        if (countEl) {
+          const totalCount = grid.querySelectorAll('.product-card').length;
+          countEl.textContent = `Menampilkan ${totalCount} produk`;
+        }
+      } catch (e) {
+        console.error("Gagal merender produk baru di Shop:", e);
+      }
+    }
+    document.addEventListener('DOMContentLoaded', renderCustomProductsInShop);
+    renderCustomProductsInShop();
+
+    // Intercept Link Cart di Header jika belum login
+    const shopHeaderCartBtn = document.querySelector('a[href="Checkout.html"].action-btn');
+    if (shopHeaderCartBtn) {
+      shopHeaderCartBtn.addEventListener('click', function(e) {
+        if (!isUserLoggedIn()) {
+          e.preventDefault();
+          openGuestModal('Checkout.html');
+        }
+      });
+    }
+
+    // ===== 2. CART SYNC & TOAST NOTIFICATION =====
+    const cartBadge = document.getElementById('cartBadge');
+    const toastContainer = document.getElementById('toastContainer');
+
+    function getCartItems() {
+      try {
+        const data = localStorage.getItem('solestock_cart');
+        return data ? JSON.parse(data) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCartItems(items) {
+      try {
+        localStorage.setItem('solestock_cart', JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    function updateCartBadge() {
+      if (!cartBadge) return;
+      const items = getCartItems();
+      const total = items.reduce((sum, it) => sum + (it.qty || 1), 0);
+      cartBadge.textContent = total;
+      cartBadge.setAttribute('data-count', total);
+      cartBadge.style.display = total > 0 ? 'flex' : 'none';
+    }
+
+    // Inisialisasi badge saat halaman dimuat
+    updateCartBadge();
+
+    function showToast(title, message) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `
+        <div class="toast-icon">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+        </div>
+        <div class="toast-content">
+          <div class="toast-title">${title}</div>
+          <div class="toast-message">${message}</div>
+        </div>
+      `;
+
+      toastContainer.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.add('show');
+      });
+
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => {
+          if (toast.parentNode) {
+            toast.parentNode.removeChild(toast);
+          }
+        }, 300);
+      }, 3200);
+    }
+
+    // Event listener tambah keranjang dengan delegasi event untuk mendukung produk custom
+    document.addEventListener('click', function(e) {
+      const btn = e.target.closest('.cart-btn');
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      // Validasi Status Tamu: Jika belum login, tahan aksi dan munculkan Pop-Up
+      if (!isUserLoggedIn()) {
+        openGuestModal('Shop.html');
+        return;
+      }
+
+      const card = btn.closest('.product-card');
+      const title = card ? card.getAttribute('data-title') : 'Produk Sepatu';
+      const imgEl = card ? card.querySelector('.product-img img') : null;
+      const imgSrc = imgEl ? imgEl.getAttribute('src') : 'Images Shoes/Cloudflyer.png';
+      const priceEl = card ? card.querySelector('.product-price strong') : null;
+      const rawPrice = priceEl ? parseInt(priceEl.textContent.replace(/[^0-9]/g, ''), 10) : 1799000;
+      const slug = title.toLowerCase().replace(/[^a-z0-9]/g, '-');
+
+      const cart = getCartItems();
+      const existingIdx = cart.findIndex(it => it.name === title);
+      if (existingIdx > -1) {
+        cart[existingIdx].qty = (cart[existingIdx].qty || 1) + 1;
+      } else {
+        cart.push({
+          id: slug,
+          name: title,
+          variant: 'Ukuran 42 • Standard',
+          price: rawPrice || 1799000,
+          qty: 1,
+          image: imgSrc
+        });
+      }
+      saveCartItems(cart);
+
+      updateCartBadge();
+      if (cartBadge) {
+        cartBadge.classList.add('bump');
+        setTimeout(() => {
+          cartBadge.classList.remove('bump');
+        }, 220);
+      }
+
+      showToast('Berhasil Ditambahkan!', `${title} telah masuk ke keranjang belanja.`);
+    });
+
+    // ===== 3. LIVE SEARCH FILTERING =====
+    const searchInput = document.getElementById('shopSearchInput');
+    const searchClearBtn = document.getElementById('searchClearBtn');
+    const bestSellersGrid = document.getElementById('bestSellersGrid');
+    const emptyAll = document.getElementById('emptyAllProducts');
+    const emptyBest = document.getElementById('emptyBestSellers');
+    const allCountElem = document.getElementById('allProductsCount');
+    const bestCountElem = document.getElementById('bestSellersCount');
+
+    function filterProducts() {
+      const query = searchInput.value.toLowerCase().trim();
+
+      // Show/hide clear button
+      if (query.length > 0) {
+        searchClearBtn.classList.add('visible');
+      } else {
+        searchClearBtn.classList.remove('visible');
+      }
+
+      // Filter All Products
+      let allVisibleCount = 0;
+      allProductsGrid.querySelectorAll('.product-card').forEach(card => {
+        const title = (card.getAttribute('data-title') || '').toLowerCase();
+        const category = (card.getAttribute('data-category') || '').toLowerCase();
+        const matches = title.includes(query) || category.includes(query);
+
+        if (matches) {
+          card.classList.remove('search-hidden');
+          allVisibleCount++;
+        } else {
+          card.classList.add('search-hidden');
+        }
+      });
+
+      // Filter Best Sellers
+      let bestVisibleCount = 0;
+      bestSellersGrid.querySelectorAll('.product-card').forEach(card => {
+        const title = (card.getAttribute('data-title') || '').toLowerCase();
+        const category = (card.getAttribute('data-category') || '').toLowerCase();
+        const matches = title.includes(query) || category.includes(query);
+
+        if (matches) {
+          card.classList.remove('search-hidden');
+          bestVisibleCount++;
+        } else {
+          card.classList.add('search-hidden');
+        }
+      });
+
+      // Update empty states
+      emptyAll.classList.toggle('visible', allVisibleCount === 0);
+      emptyBest.classList.toggle('visible', bestVisibleCount === 0);
+
+      // Update counts
+      if (allCountElem) {
+        allCountElem.textContent = `Menampilkan ${allVisibleCount} produk`;
+      }
+      if (bestCountElem) {
+        bestCountElem.textContent = `Menampilkan ${bestVisibleCount} produk`;
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', filterProducts);
+    }
+
+    if (searchClearBtn) {
+      searchClearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        filterProducts();
+        searchInput.focus();
+      });
+    }
+
+    // ===== 4. CATEGORY FILTER PILLS =====
+    const filterPills = document.querySelectorAll('.filter-pill');
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', function() {
+        filterPills.forEach(p => p.classList.remove('active'));
+        this.classList.add('active');
+
+        const filterVal = this.getAttribute('data-filter');
+        let visibleCount = 0;
+
+        allProductsGrid.querySelectorAll('.product-card').forEach(card => {
+          const category = (card.getAttribute('data-category') || '').toLowerCase();
+
+          if (filterVal === 'all' || category.includes(filterVal)) {
+            card.classList.remove('search-hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('search-hidden');
+          }
+        });
+
+        emptyAll.classList.toggle('visible', visibleCount === 0);
+        if (allCountElem) {
+          allCountElem.textContent = `Menampilkan ${visibleCount} produk`;
+        }
+      });
+    });
+    // ==========================================
+    // SOLESTOCK SEARCH HISTORY MANAGER
+    // ==========================================
+    const SearchHistory = {
+      STORAGE_KEY: 'solestock_search_history',
+      MAX_ITEMS: 6,
+
+      getItems() {
+        try {
+          const data = localStorage.getItem(this.STORAGE_KEY);
+          return data ? JSON.parse(data) : [];
+        } catch (e) {
+          return [];
+        }
+      },
+
+      save(keyword) {
+        const q = (keyword || '').trim();
+        if (!q || q.length < 2) return;
+        let items = this.getItems();
+        items = items.filter(item => item.toLowerCase() !== q.toLowerCase());
+        items.unshift(q);
+        if (items.length > this.MAX_ITEMS) items = items.slice(0, this.MAX_ITEMS);
+        try {
+          localStorage.setItem(this.STORAGE_KEY, JSON.stringify(items));
+        } catch (e) {}
+      },
+
+      remove(keyword) {
+        let items = this.getItems();
+        items = items.filter(item => item.toLowerCase() !== (keyword || '').toLowerCase());
+        try {
+          localStorage.setItem(this.STORAGE_KEY, JSON.stringify(items));
+        } catch (e) {}
+      },
+
+      clear() {
+        try {
+          localStorage.removeItem(this.STORAGE_KEY);
+        } catch (e) {}
+      },
+
+      init(formSelector = '.search', inputSelector = 'input[type="search"]') {
+        const forms = document.querySelectorAll(formSelector);
+        forms.forEach(form => {
+          const input = form.querySelector(inputSelector);
+          if (!input) return;
+
+          let dropdown = form.querySelector('.search-history-dropdown');
+          if (!dropdown) {
+            dropdown = document.createElement('div');
+            dropdown.className = 'search-history-dropdown';
+            form.appendChild(dropdown);
+          }
+
+          const renderDropdown = () => {
+            const history = this.getItems();
+            if (history.length === 0) {
+              dropdown.innerHTML = `
+                <div class="search-history-header">
+                  <span class="search-history-title">Riwayat Pencarian</span>
+                </div>
+                <div class="search-history-empty">Belum ada riwayat pencarian</div>
+              `;
+              return false;
+            }
+
+            let listHtml = '';
+            history.forEach(item => {
+              const safeItem = item.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+              listHtml += `
+                <li class="search-history-item" data-query="${safeItem}">
+                  <div class="search-history-item-left">
+                    <span class="search-history-icon">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                      </svg>
+                    </span>
+                    <span class="search-history-text">${safeItem}</span>
+                  </div>
+                  <button type="button" class="search-history-remove-btn" title="Hapus riwayat" data-remove="${safeItem}">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                  </button>
+                </li>
+              `;
+            });
+
+            dropdown.innerHTML = `
+              <div class="search-history-header">
+                <span class="search-history-title">Riwayat Pencarian</span>
+                <button type="button" class="search-history-clear-all" id="clearAllSearchHistoryBtn">Hapus Riwayat</button>
+              </div>
+              <ul class="search-history-list">
+                ${listHtml}
+              </ul>
+            `;
+
+            dropdown.querySelectorAll('.search-history-item').forEach(li => {
+              li.addEventListener('click', (e) => {
+                if (e.target.closest('.search-history-remove-btn')) return;
+                const q = li.getAttribute('data-query');
+                input.value = q;
+                SearchHistory.save(q);
+                dropdown.classList.remove('active');
+                window.location.href = 'Search.html?q=' + encodeURIComponent(q);
+              });
+            });
+
+            dropdown.querySelectorAll('.search-history-remove-btn').forEach(btn => {
+              btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const q = btn.getAttribute('data-remove');
+                SearchHistory.remove(q);
+                const stillHas = renderDropdown();
+                if (!stillHas) dropdown.classList.remove('active');
+              });
+            });
+
+            const clearBtn = dropdown.querySelector('#clearAllSearchHistoryBtn');
+            if (clearBtn) {
+              clearBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                SearchHistory.clear();
+                renderDropdown();
+                dropdown.classList.remove('active');
+              });
+            }
+
+            return true;
+          };
+
+          const showDropdown = () => {
+            const hasItems = renderDropdown();
+            if (hasItems) dropdown.classList.add('active');
+            else dropdown.classList.remove('active');
+          };
+
+          input.addEventListener('focus', showDropdown);
+          input.addEventListener('click', showDropdown);
+
+          document.addEventListener('click', (e) => {
+            if (!form.contains(e.target)) dropdown.classList.remove('active');
+          });
+
+          input.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') dropdown.classList.remove('active');
+          });
+        });
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      SearchHistory.init();
+    });
+  </script>
+
+</body>
+</html>

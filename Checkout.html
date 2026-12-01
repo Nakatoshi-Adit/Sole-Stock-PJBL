@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout & Pembayaran | SoleStock Athletic Gear</title>
+  
+  <!-- Google Fonts: Space Grotesk & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Checkout Stylesheet -->
+  <link rel="stylesheet" href="Checkout.css">
+  <!-- Auth Modal Stylesheet -->
+  <link rel="stylesheet" href="auth-modal.css">
+</head>
+<body>
+
+  <!-- ================= CHECKOUT HEADER ================= -->
+  <header class="checkout-header">
+    <div class="checkout-header-inner">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="header-logo" aria-label="SoleStock Beranda">
+        <img src="images/Logo SoleStock.png" alt="SoleStock Logo">
+        <span class="header-logo-text">
+          <strong>SoleStock</strong>
+          <small>ATHLETIC GEAR</small>
+        </span>
+      </a>
+
+      <!-- Stepper Progress Indicator -->
+      <div class="checkout-stepper" aria-label="Status Langkah Pembelian">
+        <div class="step-item completed">
+          <span class="step-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </span>
+          <span class="step-label">Keranjang</span>
+        </div>
+
+        <div class="step-line active"></div>
+
+        <div class="step-item active">
+          <span class="step-circle" aria-hidden="true">2</span>
+          <span class="step-label">Pengiriman & Pembayaran</span>
+        </div>
+
+        <div class="step-line"></div>
+
+        <div class="step-item">
+          <span class="step-circle" aria-hidden="true">3</span>
+          <span class="step-label">Selesai</span>
+        </div>
+      </div>
+
+      <!-- Actions in Header -->
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <a href="profile.html" class="back-shop-btn" id="checkoutProfileBtn" aria-label="Profil Akun Saya">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Profil</span>
+        </a>
+        <a href="Shop.html" class="back-shop-btn" aria-label="Kembali ke Katalog Belanja">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Kembali Belanja</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= MAIN CHECKOUT CONTAINER ================= -->
+  <main class="checkout-container">
+    <form id="checkoutForm" class="checkout-grid" onsubmit="event.preventDefault(); handlePlaceOrder();">
+      
+      <!-- LEFT COLUMN: FORM DATA, COURIER, & PAYMENT -->
+      <div class="checkout-main">
+        
+        <!-- CARD 1: DATA PENERIMA & ALAMAT PENGIRIMAN -->
+        <section class="checkout-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon-badge">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">1. Data Penerima & Pengiriman</h2>
+                <p class="card-subtext">Pastikan nomor telepon aktif untuk konfirmasi kurir</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="customerName" class="form-label">Nama Lengkap <span class="req-star">*</span></label>
+              <input type="text" id="customerName" class="form-input" placeholder="Contoh: Pratama Arhan" required>
+            </div>
+            <div class="form-group">
+              <label for="customerPhone" class="form-label">Nomor WhatsApp / HP <span class="req-star">*</span></label>
+              <input type="tel" id="customerPhone" class="form-input" placeholder="Contoh: 081234567890" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="customerEmail" class="form-label">Email Konfirmasi <span class="req-star">*</span></label>
+              <input type="email" id="customerEmail" class="form-input" placeholder="Contoh: nama@domain.com" required>
+            </div>
+            <div class="form-group searchable-select-wrap" id="citySearchableWrap">
+              <label for="customerCityInput" class="form-label">Kota / Kabupaten <span class="req-star">*</span></label>
+              <div class="searchable-input-box">
+                <input 
+                  type="text" 
+                  id="customerCityInput" 
+                  class="form-input searchable-input" 
+                  placeholder="Ketik nama kota/kabupaten..." 
+                  autocomplete="off" 
+                  required
+                >
+                <button type="button" class="searchable-toggle-btn" id="cityDropdownToggle" aria-label="Buka daftar kota" tabindex="-1">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </div>
+              <input type="hidden" id="customerCity" name="customerCity" required>
+              <div class="searchable-dropdown-panel" id="cityDropdownPanel" role="listbox"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="customerZip" class="form-label">Kode Pos <span class="req-star">*</span></label>
+              <input type="text" id="customerZip" class="form-input" placeholder="Contoh: 12430" maxlength="6" required>
+            </div>
+            <div class="form-group">
+              <label for="customerNotes" class="form-label">Catatan Pengiriman (Opsional)</label>
+              <input type="text" id="customerNotes" class="form-input" placeholder="Contoh: Titip di pos satpam / pagar hitam">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="customerAddress" class="form-label">Alamat Lengkap <span class="req-star">*</span></label>
+            <textarea id="customerAddress" class="form-textarea" placeholder="Tuliskan nama jalan, nomor rumah, RT/RW, kelurahan, dan patokan alamat" required></textarea>
+          </div>
+        </section>
+
+        <!-- CARD 2: PILIHAN KURIR PENGIRIMAN -->
+        <section class="checkout-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon-badge">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="1" y="3" width="15" height="13"></rect>
+                  <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                  <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                  <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">2. Metode Pengiriman</h2>
+                <p class="card-subtext">Pilih opsi pengiriman terbaik sesuai kebutuhan Anda</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="courier-list">
+            
+            <!-- Opsi 1: Gratis Ongkir -->
+            <label class="option-card selected" data-cost="0" data-name="Gratis Ongkir (Reguler Promo)">
+              <input type="radio" name="courierOption" value="0" checked>
+              <div class="option-left">
+                <div class="custom-radio">
+                  <span class="custom-radio-dot"></span>
+                </div>
+                <div class="option-info">
+                  <span class="option-name">
+                    Gratis Ongkir (Reguler Promo)
+                    <span class="option-badge badge-green">HEMAT RP 20RB</span>
+                  </span>
+                  <span class="option-desc">Estimasi tiba dalam 3 - 5 hari kerja</span>
+                </div>
+              </div>
+              <div class="option-right">
+                <span class="option-price free">GRATIS</span>
+              </div>
+            </label>
+
+            <!-- Opsi 2: Reguler JNE/J&T -->
+            <label class="option-card" data-cost="20000" data-name="Reguler Express (JNE / J&T)">
+              <input type="radio" name="courierOption" value="20000">
+              <div class="option-left">
+                <div class="custom-radio">
+                  <span class="custom-radio-dot"></span>
+                </div>
+                <div class="option-info">
+                  <span class="option-name">
+                    Reguler Express (JNE / J&T)
+                    <span class="option-badge badge-gray">STANDAR</span>
+                  </span>
+                  <span class="option-desc">Estimasi tiba dalam 2 - 3 hari kerja</span>
+                </div>
+              </div>
+              <div class="option-right">
+                <span class="option-price">Rp 20.000</span>
+              </div>
+            </label>
+
+            <!-- Opsi 3: Express Next Day -->
+            <label class="option-card" data-cost="35000" data-name="Next Day Express (SiCepat BEST)">
+              <input type="radio" name="courierOption" value="35000">
+              <div class="option-left">
+                <div class="custom-radio">
+                  <span class="custom-radio-dot"></span>
+                </div>
+                <div class="option-info">
+                  <span class="option-name">
+                    Next Day Express (SiCepat BEST)
+                    <span class="option-badge badge-orange">SUPER CEPAT</span>
+                  </span>
+                  <span class="option-desc">Estimasi tiba besok (1 hari kerja)</span>
+                </div>
+              </div>
+              <div class="option-right">
+                <span class="option-price">Rp 35.000</span>
+              </div>
+            </label>
+
+          </div>
+        </section>
+
+        <!-- CARD 3: PILIHAN METODE PEMBAYARAN -->
+        <section class="checkout-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div class="card-icon-badge">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                  <line x1="1" y1="10" x2="23" y2="10"></line>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">3. Metode Pembayaran</h2>
+                <p class="card-subtext">Transaksi terjamin aman dengan verifikasi otomatis</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="payment-list">
+            
+            <!-- Opsi 1: Virtual Account -->
+            <label class="option-card selected" data-method="bank_va" data-name="Transfer Virtual Account">
+              <input type="radio" name="paymentMethod" value="bank_va" checked>
+              <div class="option-left">
+                <div class="custom-radio">
+                  <span class="custom-radio-dot"></span>
+                </div>
+                <div class="option-info">
+                  <span class="option-name">Transfer Virtual Account (VA)</span>
+                  <span class="option-desc">Verifikasi otomatis tanpa perlu upload bukti transfer</span>
+                </div>
+              </div>
+              <div class="payment-logos">
+                <span class="pay-tag">BCA</span>
+                <span class="pay-tag">Mandiri</span>
+                <span class="pay-tag">BNI</span>
+                <span class="pay-tag">BRI</span>
+              </div>
+            </label>
+
+            <!-- Opsi 2: E-Wallet & QRIS -->
+            <label class="option-card" data-method="ewallet_qris" data-name="QRIS & E-Wallet">
+              <input type="radio" name="paymentMethod" value="ewallet_qris">
+              <div class="option-left">
+                <div class="custom-radio">
+                  <span class="custom-radio-dot"></span>
+                </div>
+                <div class="option-info">
+                  <span class="option-name">E-Wallet & QRIS All Payment</span>
+                  <span class="option-desc">Scan langsung pakai GoPay, OVO, ShopeePay, DANA</span>
+                </div>
+              </div>
+              <div class="payment-logos">
+                <span class="pay-tag">QRIS</span>
+                <span class="pay-tag">GoPay</span>
+                <span class="pay-tag">OVO</span>
+                <span class="pay-tag">DANA</span>
+              </div>
+            </label>
+
+            <!-- Opsi 3: COD -->
+            <label class="option-card" data-method="cod" data-name="Bayar di Tempat (COD)">
+              <input type="radio" name="paymentMethod" value="cod">
+              <div class="option-left">
+                <div class="custom-radio">
+                  <span class="custom-radio-dot"></span>
+                </div>
+                <div class="option-info">
+                  <span class="option-name">Bayar di Tempat (COD)</span>
+                  <span class="option-desc">Bayar tunai ke kurir saat paket tiba di alamat Anda</span>
+                </div>
+              </div>
+              <div class="payment-logos">
+                <span class="pay-tag">Tunai</span>
+              </div>
+            </label>
+
+          </div>
+
+          <!-- DYNAMIC PAYMENT INSTRUCTION BOX -->
+          <div class="payment-instruction-box" id="paymentInstructionBox">
+            <!-- Isi dinamis di-render via JavaScript -->
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN: STICKY ORDER SUMMARY -->
+      <aside class="checkout-sidebar">
+        <div class="summary-card">
+          
+          <div class="summary-header">
+            <h2 class="summary-title">Ringkasan Pesanan</h2>
+            <span class="items-count-badge" id="cartItemCount">2 Produk</span>
+          </div>
+
+          <!-- LIST PRODUK DI KERANJANG -->
+          <div class="order-items-list" id="orderItemsContainer">
+            <!-- Items diisi via JavaScript -->
+          </div>
+
+          <!-- PROMO CODE INPUT -->
+          <div class="promo-box">
+            <div class="promo-form">
+              <input type="text" id="promoInput" class="promo-input" placeholder="Kode Promo (Coba: SOLESTOCK10)">
+              <button type="button" id="btnApplyPromo" class="btn-apply-promo">Pakai</button>
+            </div>
+            <div id="promoAppliedTag" class="promo-applied-tag">
+              <span>🎉 Kupon <strong>SOLESTOCK10</strong> aktif (-10%)</span>
+              <button type="button" id="btnRemovePromo" class="btn-remove-promo" aria-label="Hapus Kupon">&times;</button>
+            </div>
+          </div>
+
+          <!-- PRICE CALCULATION BREAKDOWN -->
+          <div class="price-breakdown">
+            <div class="price-row">
+              <span>Subtotal Produk</span>
+              <span id="subtotalText">Rp 0</span>
+            </div>
+            <div class="price-row">
+              <span>Ongkos Kirim</span>
+              <span id="shippingCostText">GRATIS</span>
+            </div>
+            <div class="price-row discount-row" id="discountRow" style="display: none;">
+              <span>Diskon Promo (10%)</span>
+              <span id="discountText">- Rp 0</span>
+            </div>
+            <div class="price-divider"></div>
+            <div class="price-row total-row">
+              <span>Total Pembayaran</span>
+              <span class="total-amount" id="grandTotalText">Rp 0</span>
+            </div>
+            <div class="tax-included-note">Termasuk PPN 11% & Biaya Layanan Rp 0</div>
+          </div>
+
+          <!-- CTA PLACE ORDER BUTTON -->
+          <button type="submit" id="btnPlaceOrder" class="btn-place-order">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Buat Pesanan Sekarang</span>
+          </button>
+
+          <div class="security-badge-note">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>Jaminan 100% Aman & Terenkripsi 256-bit SSL</span>
+          </div>
+
+          <!-- 3 TRUST POINTS -->
+          <div class="summary-trust-points">
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <span>100% Produk Original BNIB Resmi</span>
+            </div>
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <span>Garansi Tukar Ukuran 7 Hari</span>
+            </div>
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <span>Pengiriman Cepat & Asuransi Penuh</span>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
+    </form>
+  </main>
+
+  <!-- ================= ORDER CONFIRMATION MODAL ================= -->
+  <div id="orderSuccessModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      
+      <!-- Animated Checkmark Badge -->
+      <div class="modal-success-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+
+      <h2 id="modalTitle" class="modal-title">Pesanan Berhasil Dibuat!</h2>
+      <p class="modal-subtitle">Terima kasih atas pesanan Anda di SoleStock. Rincian konfirmasi telah dikirimkan ke email Anda.</p>
+
+      <!-- Invoice Details Box -->
+      <div class="modal-invoice-box">
+        <div class="invoice-header-row">
+          <div class="invoice-number-wrap">
+            <span class="invoice-label">Nomor Pesanan</span>
+            <span class="invoice-number" id="invoiceNumber">#SS-2026881</span>
+          </div>
+          <button type="button" class="btn-copy" id="btnCopyInvoice" title="Salin Nomor Invoice">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Salin</span>
+          </button>
+        </div>
+
+        <div class="invoice-data-row">
+          <span class="data-label">Waktu Transaksi</span>
+          <span class="data-value" id="invoiceDate">21 Nov 2026, 13:30 WIB</span>
+        </div>
+
+        <div class="invoice-data-row">
+          <span class="data-label">Nama Penerima</span>
+          <span class="data-value" id="invoiceCustomer">-</span>
+        </div>
+
+        <div class="invoice-data-row">
+          <span class="data-label">No. WhatsApp / HP</span>
+          <span class="data-value" id="invoicePhone">-</span>
+        </div>
+
+        <div class="invoice-data-row">
+          <span class="data-label">Alamat Kirim</span>
+          <span class="data-value" id="invoiceAddress">-</span>
+        </div>
+
+        <div class="invoice-data-row">
+          <span class="data-label">Kurir Pengiriman</span>
+          <span class="data-value" id="invoiceCourier">-</span>
+        </div>
+
+        <div class="invoice-data-row">
+          <span class="data-label">Metode Pembayaran</span>
+          <span class="data-value" id="invoicePayment">-</span>
+        </div>
+
+        <div class="invoice-data-row" style="margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--gray-200);">
+          <span class="data-label" style="font-weight: 700; color: var(--black);">Total Pembayaran</span>
+          <span class="data-value total-highlight" id="invoiceTotal">Rp 0</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="modal-actions">
+        <a href="profile.html" class="btn-modal-primary">Lihat Pesanan Saya &rarr;</a>
+        <a href="index.html" class="btn-modal-secondary">Kembali ke Beranda</a>
+        <a href="Shop.html" class="btn-modal-secondary">Belanja Lagi</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= FLOATING TOAST CONTAINER ================= -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- ================= MODAL GUEST LOGIN SEBELUM MEMESAN ================= -->
+  <div class="auth-modal-backdrop" id="guestAuthModal" aria-hidden="true">
+    <div class="auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="guestModalTitle">
+      <button type="button" class="auth-modal-close" id="closeGuestModalBtn" aria-label="Tutup jendela">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="auth-modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="8.5" cy="7" r="4"></circle>
+          <line x1="20" y1="8" x2="20" y2="14"></line>
+          <line x1="23" y1="11" x2="17" y2="11"></line>
+        </svg>
+      </div>
+
+      <h2 class="auth-modal-title" id="guestModalTitle">Masuk Terlebih Dahulu untuk Memesan</h2>
+      <p class="auth-modal-subtitle">Yuk, masuk ke akun SoleStock Anda agar sepatu pilihanmu tersimpan di keranjang dan proses pemesanan berjalan lancar.</p>
+
+      <div class="auth-modal-actions">
+        <a href="Login.html" class="btn-modal-login" id="modalLoginBtn">
+          <span>Sudah memiliki akun? Login Sekarang</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+
+        <a href="Register.html" class="btn-modal-register" id="modalRegisterBtn">
+          <span>Belum memiliki akun? Daftar Sekarang</span>
+        </a>
+
+        <button type="button" class="auth-modal-continue" id="modalContinueBtn">
+          Lanjut melihat-lihat produk &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= INTERACTIVE JAVASCRIPT ================= -->
+  <script>
+    /* ==========================================================
+       SOLESTOCK - CHECKOUT & PAYMENT PAGE JAVASCRIPT
+       ========================================================== */
+
+    // ===== AUTH & GUEST MODE CONTROLLER =====
+    function isUserLoggedIn() {
+      try {
+        if (localStorage.getItem('soleStockRole') === 'owner') return true;
+        const raw = localStorage.getItem('soleStockUser') || localStorage.getItem('solestock_user');
+        if (!raw) return false;
+        if (raw === 'true' || raw === '1') return true;
+        if (raw === 'false' || raw === '0') return false;
+        const user = JSON.parse(raw);
+        if (typeof user === 'boolean') return user;
+        return !!(user && (user.loggedIn === true || user.loggedIn === 'true' || user.email));
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function openGuestModal(redirectUrl = 'Checkout.html') {
+      const modal = document.getElementById('guestAuthModal');
+      const loginLink = document.getElementById('modalLoginBtn');
+      const regLink = document.getElementById('modalRegisterBtn');
+      if (loginLink) loginLink.href = `Login.html?redirect=${encodeURIComponent(redirectUrl)}`;
+      if (regLink) regLink.href = `Register.html?redirect=${encodeURIComponent(redirectUrl)}`;
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeGuestModal() {
+      const modal = document.getElementById('guestAuthModal');
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    const closeGuestModalBtn = document.getElementById('closeGuestModalBtn');
+    const modalContinueBtn = document.getElementById('modalContinueBtn');
+    const guestAuthModal = document.getElementById('guestAuthModal');
+    if (closeGuestModalBtn) closeGuestModalBtn.addEventListener('click', closeGuestModal);
+    if (modalContinueBtn) modalContinueBtn.addEventListener('click', closeGuestModal);
+    if (guestAuthModal) {
+      guestAuthModal.addEventListener('click', (e) => {
+        if (e.target === guestAuthModal) closeGuestModal();
+      });
+    }
+    window.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('guestAuthModal');
+      if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
+        closeGuestModal();
+      }
+    });
+
+    // Helper Logout untuk pengujian
+    window.logoutSoleStockUser = function() {
+      localStorage.removeItem('soleStockUser');
+      localStorage.removeItem('solestock_user');
+      showToast('Logout Berhasil', 'Anda telah kembali ke status Tamu (Guest).');
+      setTimeout(() => location.reload(), 600);
+    };
+
+    // 1. LOAD DATA KERANJANG MURNI DARI LOCALSTORAGE
+    let cartItems = [];
+    try {
+      const stored = localStorage.getItem('solestock_cart');
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed)) {
+          cartItems = parsed;
+        }
+      }
+    } catch (e) {
+      cartItems = [];
+    }
+
+    // 2. STATE VARIABEL CHECKOUT
+    let currentShippingCost = 0;
+    let currentCourierName = 'Gratis Ongkir (Reguler Promo)';
+    let currentPaymentMethod = 'bank_va';
+    let currentPaymentName = 'Transfer Virtual Account (VA)';
+    let activeBankVA = 'bca';
+    let appliedPromo = null; // { code: 'SOLESTOCK15', discountRate: 0.15 }
+
+    // DATA VIRTUAL ACCOUNT BANK
+    const VA_DATA = {
+      bca: {
+        bankName: 'BCA Virtual Account',
+        vaNumber: '8271 0812 3456 7890',
+        steps: [
+          'Buka aplikasi BCA Mobile / KlikBCA / ATM BCA.',
+          'Pilih menu Transfer > Ke Rekening Virtual Account.',
+          'Masukkan nomor VA di atas dan pastikan nominal sesuai tagihan.',
+          'Selesaikan pembayaran dengan memasukkan PIN Anda.'
+        ]
+      },
+      mandiri: {
+        bankName: 'Mandiri Virtual Account (Livin\')',
+        vaNumber: '8902 0812 3456 7890',
+        steps: [
+          'Buka aplikasi Livin\' by Mandiri atau ATM Mandiri.',
+          'Pilih menu Bayar > Multipayment / Virtual Account.',
+          'Masukkan kode perusahaan SoleStock dan nomor VA di atas.',
+          'Konfirmasi transaksi dan masukkan MPIN Anda.'
+        ]
+      },
+      bni: {
+        bankName: 'BNI Virtual Account (Mobile Banking)',
+        vaNumber: '9881 0812 3456 7890',
+        steps: [
+          'Buka aplikasi BNI Mobile Banking atau ATM BNI.',
+          'Pilih menu Transfer > Virtual Account Billing.',
+          'Input nomor VA di atas, nominal akan muncul secara otomatis.',
+          'Konfirmasi pembayaran dan masukkan Password Transaksi.'
+        ]
+      },
+      bri: {
+        bankName: 'BRI Virtual Account (BRIMO)',
+        vaNumber: '1281 0812 3456 7890',
+        steps: [
+          'Buka aplikasi BRImo atau mesin ATM BRI.',
+          'Pilih menu Pembayaran > BRIVA (BRI Virtual Account).',
+          'Masukkan nomor BRIVA di atas dan periksa data pesanan.',
+          'Lanjutkan dan masukkan PIN BRImo Anda.'
+        ]
+      }
+    };
+
+    // FORMAT RUPIAH HELPER
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num).toLocaleString('id-ID');
+    }
+
+    // TOAST NOTIFICATION
+    function showToast(title, message, isError = false) {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className = `toast ${isError ? 'toast-error' : 'toast-success'}`;
+      toast.innerHTML = `
+        <div class="toast-icon">
+          ${isError ? `
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          ` : `
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          `}
+        </div>
+        <div class="toast-content">
+          <span class="toast-title">${title}</span>
+          <span class="toast-msg">${message}</span>
+        </div>
+      `;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.add('show'));
+
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 250);
+      }, 3500);
+    }
+
+    // 3. RENDER ORDER ITEMS IN SUMMARY
+    function renderOrderItems() {
+      const container = document.getElementById('orderItemsContainer');
+      const countBadge = document.getElementById('cartItemCount');
+      if (!container) return;
+
+      if (cartItems.length === 0) {
+        container.innerHTML = `
+          <div class="empty-cart-state">
+            <div class="empty-cart-icon">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              </svg>
+            </div>
+            <p class="empty-cart-title">Keranjang belanja Anda masih kosong</p>
+            <p class="empty-cart-sub">Belum ada sepatu yang ditambahkan ke pesanan.</p>
+            <a href="Shop.html" class="btn-empty-shop">Mulai Belanja Sepatu &rarr;</a>
+          </div>
+        `;
+        if (countBadge) countBadge.textContent = '0 Produk';
+        calculateTotals();
+        return;
+      }
+
+      const totalItemsCount = cartItems.reduce((acc, item) => acc + (item.qty || 1), 0);
+      if (countBadge) countBadge.textContent = `${totalItemsCount} Produk`;
+
+      container.innerHTML = cartItems.map((item, index) => {
+        const itemTotal = item.price * (item.qty || 1);
+        return `
+          <div class="order-item" data-index="${index}">
+            <div class="order-item-img-box">
+              <img src="${item.image}" alt="${item.name}" onerror="this.src='images/Logo SoleStock.png'">
+            </div>
+            <div class="order-item-details">
+              <div class="order-item-name" title="${item.name}">${item.name}</div>
+              <div class="order-item-meta">
+                <span class="order-item-variant">${item.variant || 'Ukuran 42'}</span>
+              </div>
+              <div class="qty-mini-control">
+                <button type="button" class="qty-mini-btn" onclick="updateItemQty(${index}, -1)" title="Kurangi">−</button>
+                <span class="qty-mini-num">${item.qty || 1}</span>
+                <button type="button" class="qty-mini-btn" onclick="updateItemQty(${index}, 1)" title="Tambah">+</button>
+                <button type="button" class="qty-mini-btn" onclick="removeItem(${index})" title="Hapus produk" style="margin-left: 6px; color: var(--red);">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="order-item-price-col">
+              <span class="order-item-price">${formatRupiah(itemTotal)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      calculateTotals();
+    }
+
+    // UPDATE ITEM QUANTITY
+    window.updateItemQty = function(index, delta) {
+      if (!cartItems[index]) return;
+      const currentQty = cartItems[index].qty || 1;
+      const nextQty = currentQty + delta;
+      if (nextQty <= 0) {
+        removeItem(index);
+        return;
+      }
+      cartItems[index].qty = nextQty;
+      saveCart();
+      renderOrderItems();
+    };
+
+    // REMOVE ITEM
+    window.removeItem = function(index) {
+      if (!cartItems[index]) return;
+      const removed = cartItems.splice(index, 1);
+      saveCart();
+      renderOrderItems();
+      if (removed[0]) {
+        showToast('Produk Dihapus', `${removed[0].name} dikeluarkan dari daftar pesanan.`);
+      }
+    };
+
+    function saveCart() {
+      try {
+        localStorage.setItem('solestock_cart', JSON.stringify(cartItems));
+      } catch (e) {}
+    }
+
+    // 4. CALCULATE TOTALS
+    function calculateTotals() {
+      const subtotal = cartItems.reduce((acc, item) => acc + (item.price * (item.qty || 1)), 0);
+      
+      let discountAmount = 0;
+      if (appliedPromo && appliedPromo.discountRate && subtotal > 0) {
+        discountAmount = Math.round(subtotal * appliedPromo.discountRate);
+      }
+
+      const grandTotal = subtotal > 0 ? Math.max(0, subtotal + currentShippingCost - discountAmount) : 0;
+
+      const subtotalEl = document.getElementById('subtotalText');
+      const shippingEl = document.getElementById('shippingCostText');
+      const discountRowEl = document.getElementById('discountRow');
+      const discountEl = document.getElementById('discountText');
+      const grandTotalEl = document.getElementById('grandTotalText');
+
+      if (subtotalEl) subtotalEl.textContent = formatRupiah(subtotal);
+      
+      if (shippingEl) {
+        if (subtotal === 0) {
+          shippingEl.textContent = 'Rp 0';
+          shippingEl.style.color = 'var(--gray-500)';
+          shippingEl.style.fontWeight = '500';
+        } else {
+          shippingEl.textContent = currentShippingCost === 0 ? 'GRATIS' : formatRupiah(currentShippingCost);
+          shippingEl.style.color = currentShippingCost === 0 ? 'var(--green)' : 'var(--black)';
+          shippingEl.style.fontWeight = currentShippingCost === 0 ? '700' : '600';
+        }
+      }
+
+      if (discountRowEl && discountEl) {
+        if (discountAmount > 0) {
+          discountRowEl.style.display = 'flex';
+          discountEl.textContent = `- ${formatRupiah(discountAmount)}`;
+        } else {
+          discountRowEl.style.display = 'none';
+        }
+      }
+
+      if (grandTotalEl) grandTotalEl.textContent = formatRupiah(grandTotal);
+      return { subtotal, currentShippingCost, discountAmount, grandTotal };
+    }
+
+    // 5. COURIER SELECTION HANDLER
+    function initCourierSelection() {
+      const courierCards = document.querySelectorAll('.courier-list .option-card');
+      courierCards.forEach(card => {
+        card.addEventListener('click', function() {
+          courierCards.forEach(c => c.classList.remove('selected'));
+          this.classList.add('selected');
+          
+          const radio = this.querySelector('input[type="radio"]');
+          if (radio) radio.checked = true;
+
+          currentShippingCost = parseInt(this.getAttribute('data-cost'), 10) || 0;
+          currentCourierName = this.getAttribute('data-name') || 'Kurir Reguler';
+          
+          calculateTotals();
+        });
+      });
+    }
+
+    // 6. PAYMENT METHOD SELECTION & INSTRUCTION BOX
+    function initPaymentSelection() {
+      const paymentCards = document.querySelectorAll('.payment-list .option-card');
+      paymentCards.forEach(card => {
+        card.addEventListener('click', function() {
+          paymentCards.forEach(c => c.classList.remove('selected'));
+          this.classList.add('selected');
+          
+          const radio = this.querySelector('input[type="radio"]');
+          if (radio) radio.checked = true;
+
+          currentPaymentMethod = this.getAttribute('data-method') || 'bank_va';
+          currentPaymentName = this.getAttribute('data-name') || 'Transfer Virtual Account (VA)';
+          renderPaymentInstruction();
+        });
+      });
+
+      renderPaymentInstruction();
+    }
+
+    function renderPaymentInstruction() {
+      const box = document.getElementById('paymentInstructionBox');
+      if (!box) return;
+
+      if (currentPaymentMethod === 'bank_va') {
+        const activeData = VA_DATA[activeBankVA] || VA_DATA.bca;
+        box.innerHTML = `
+          <div class="instruction-header">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+              <line x1="1" y1="10" x2="23" y2="10"></line>
+            </svg>
+            <span>Pilih Bank & Salin Nomor Virtual Account</span>
+          </div>
+
+          <div class="va-bank-selector">
+            <button type="button" class="va-bank-btn ${activeBankVA === 'bca' ? 'active' : ''}" onclick="selectBankVA('bca')">BCA</button>
+            <button type="button" class="va-bank-btn ${activeBankVA === 'mandiri' ? 'active' : ''}" onclick="selectBankVA('mandiri')">Mandiri</button>
+            <button type="button" class="va-bank-btn ${activeBankVA === 'bni' ? 'active' : ''}" onclick="selectBankVA('bni')">BNI</button>
+            <button type="button" class="va-bank-btn ${activeBankVA === 'bri' ? 'active' : ''}" onclick="selectBankVA('bri')">BRI</button>
+          </div>
+
+          <div class="va-number-box">
+            <div>
+              <div style="font-size: 0.75rem; color: var(--gray-500); font-weight: 600;">${activeData.bankName}</div>
+              <div class="va-code" id="currentVaCode">${activeData.vaNumber}</div>
+            </div>
+            <button type="button" class="btn-copy" onclick="copyToClipboard('${activeData.vaNumber.replace(/\\s+/g, '')}', 'Nomor VA')">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Salin Nomor</span>
+            </button>
+          </div>
+
+          <div style="font-size: 0.75rem; color: var(--gray-500); margin-bottom: 8px;">
+            ⏱️ Batas waktu pembayaran: <strong>24 jam</strong> setelah pesanan dibuat.
+          </div>
+
+          <ol class="instruction-steps">
+            ${activeData.steps.map(step => `<li>${step}</li>`).join('')}
+          </ol>
+        `;
+      } else if (currentPaymentMethod === 'ewallet_qris') {
+        box.innerHTML = `
+          <div class="instruction-header">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Scan QRIS Resmi SoleStock</span>
+          </div>
+
+          <div class="qris-card">
+            <div class="qris-qr-box">
+              <span class="qris-badge-top">QRIS RESMI</span>
+              <svg class="qris-graphic" viewBox="0 0 100 100" fill="currentColor">
+                <!-- Outer Corners -->
+                <rect x="5" y="5" width="26" height="26" fill="#000" rx="3"/>
+                <rect x="9" y="9" width="18" height="18" fill="#fff" rx="2"/>
+                <rect x="13" y="13" width="10" height="10" fill="#f26a0f"/>
+                
+                <rect x="69" y="5" width="26" height="26" fill="#000" rx="3"/>
+                <rect x="73" y="9" width="18" height="18" fill="#fff" rx="2"/>
+                <rect x="77" y="13" width="10" height="10" fill="#f26a0f"/>
+
+                <rect x="5" y="69" width="26" height="26" fill="#000" rx="3"/>
+                <rect x="9" y="73" width="18" height="18" fill="#fff" rx="2"/>
+                <rect x="13" y="77" width="10" height="10" fill="#f26a0f"/>
+
+                <!-- QR Data Matrix Dots -->
+                <rect x="38" y="10" width="6" height="6" fill="#000"/>
+                <rect x="48" y="10" width="6" height="6" fill="#000"/>
+                <rect x="58" y="10" width="6" height="6" fill="#000"/>
+                <rect x="38" y="22" width="6" height="6" fill="#000"/>
+                <rect x="48" y="22" width="6" height="6" fill="#f26a0f"/>
+                <rect x="10" y="38" width="6" height="6" fill="#000"/>
+                <rect x="22" y="38" width="6" height="6" fill="#000"/>
+                <rect x="34" y="38" width="8" height="8" fill="#000"/>
+                <rect x="48" y="36" width="8" height="8" fill="#000"/>
+                <rect x="60" y="38" width="8" height="8" fill="#f26a0f"/>
+                <rect x="74" y="38" width="6" height="6" fill="#000"/>
+                <rect x="86" y="38" width="6" height="6" fill="#000"/>
+
+                <rect x="38" y="52" width="8" height="8" fill="#000"/>
+                <rect x="52" y="52" width="8" height="8" fill="#000"/>
+                <rect x="68" y="52" width="6" height="6" fill="#000"/>
+
+                <rect x="38" y="68" width="6" height="6" fill="#000"/>
+                <rect x="50" y="68" width="6" height="6" fill="#f26a0f"/>
+                <rect x="62" y="68" width="6" height="6" fill="#000"/>
+                <rect x="74" y="68" width="8" height="8" fill="#000"/>
+                <rect x="86" y="68" width="6" height="6" fill="#000"/>
+
+                <rect x="38" y="82" width="8" height="8" fill="#000"/>
+                <rect x="52" y="82" width="6" height="6" fill="#000"/>
+                <rect x="64" y="82" width="8" height="8" fill="#000"/>
+                <rect x="78" y="82" width="6" height="6" fill="#000"/>
+              </svg>
+            </div>
+            <div style="flex: 1; text-align: left;">
+              <div style="font-weight: 700; font-size: 0.938rem; margin-bottom: 4px;">NMID: ID1020268819208</div>
+              <div style="font-size: 0.75rem; color: var(--gray-500); margin-bottom: 8px;">Mendukung seluruh aplikasi E-Wallet & Mobile Banking berlogo QRIS Nasional.</div>
+              <ol class="instruction-steps" style="padding-left: 18px;">
+                <li>Buka GoPay, OVO, ShopeePay, BCA Mobile, atau DANA.</li>
+                <li>Pilih menu <strong>Bayar / Scan QR</strong> dan arahkan kamera ke kode di atas.</li>
+                <li>Periksa nama merchant: <strong>SoleStock Indonesia</strong> dan nominal.</li>
+                <li>Selesaikan pembayaran, verifikasi otomatis dalam 10-30 detik.</li>
+              </ol>
+            </div>
+          </div>
+        `;
+      } else if (currentPaymentMethod === 'cod') {
+        box.innerHTML = `
+          <div class="instruction-header">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="M12 8v8"></path>
+              <path d="M8 12h8"></path>
+            </svg>
+            <span>Ketentuan Bayar di Tempat (COD)</span>
+          </div>
+
+          <div class="cod-guidance">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <div style="font-size: 0.813rem; color: var(--gray-700); line-height: 1.5;">
+              <strong>Petunjuk Pembayaran Tunai:</strong><br>
+              1. Siapkan uang tunai pas sesuai total pembayaran saat kurir mengantarkan paket.<br>
+              2. Pastikan nomor WhatsApp/HP Anda selalu aktif untuk konfirmasi jadwal kirim.<br>
+              3. Paket dapat dibuka setelah Anda melakukan pembayaran kepada kurir.
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // SELECT BANK VA HELPER
+    window.selectBankVA = function(bankKey) {
+      activeBankVA = bankKey;
+      renderPaymentInstruction();
+    };
+
+    // COPY TO CLIPBOARD HELPER
+    window.copyToClipboard = function(text, label = 'Teks') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Disalin ke Clipboard', `${label} (${text}) berhasil disalin.`);
+        }).catch(() => {
+          fallbackCopyText(text, label);
+        });
+      } else {
+        fallbackCopyText(text, label);
+      }
+    };
+
+    function fallbackCopyText(text, label) {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Disalin ke Clipboard', `${label} (${text}) berhasil disalin.`);
+    }
+
+    // 7. PROMO CODE APPLICATION
+    function initPromoSystem() {
+      const btnApply = document.getElementById('btnApplyPromo');
+      const promoInput = document.getElementById('promoInput');
+      const promoAppliedTag = document.getElementById('promoAppliedTag');
+      const btnRemove = document.getElementById('btnRemovePromo');
+
+      if (btnApply && promoInput) {
+        btnApply.addEventListener('click', applyPromoCode);
+        promoInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            applyPromoCode();
+          }
+        });
+      }
+
+      function applyPromoCode() {
+        const code = promoInput.value.trim().toUpperCase();
+        if (!code) {
+          showToast('Kode Promo Kosong', 'Masukkan kode promo terlebih dahulu.', true);
+          return;
+        }
+
+        if (code === 'SOLESTOCK10' || code === 'SOLESTOCK15') {
+          appliedPromo = { code: 'SOLESTOCK10', discountRate: 0.10 };
+          promoInput.disabled = true;
+          btnApply.disabled = true;
+          if (promoAppliedTag) {
+            promoAppliedTag.innerHTML = `
+              <span>🎉 Kupon <strong>SOLESTOCK10</strong> aktif (-10%)</span>
+              <button type="button" id="btnRemovePromo" class="btn-remove-promo" aria-label="Hapus Kupon">&times;</button>
+            `;
+            promoAppliedTag.classList.add('active');
+            const newRemove = document.getElementById('btnRemovePromo');
+            if (newRemove) {
+              newRemove.addEventListener('click', () => {
+                appliedPromo = null;
+                promoInput.value = '';
+                promoInput.disabled = false;
+                btnApply.disabled = false;
+                promoAppliedTag.classList.remove('active');
+                calculateTotals();
+                showToast('Kupon Dihapus', 'Potongan diskon kupon telah dibatalkan.');
+              });
+            }
+          }
+          calculateTotals();
+          showToast('Kupon Berhasil Diterapkan!', 'Diskon 10% dari total produk berhasil dipotong.');
+        } else {
+          showToast('Kode Tidak Valid', 'Kode promo "' + code + '" tidak ditemukan atau sudah kedaluwarsa.', true);
+        }
+      }
+
+      if (btnRemove) {
+        btnRemove.addEventListener('click', () => {
+          appliedPromo = null;
+          promoInput.value = '';
+          promoInput.disabled = false;
+          btnApply.disabled = false;
+          if (promoAppliedTag) promoAppliedTag.classList.remove('active');
+          calculateTotals();
+          showToast('Kupon Dihapus', 'Potongan diskon kupon telah dibatalkan.');
+        });
+      }
+    }
+
+    // 8. SEARCHABLE CITY DROPDOWN SYSTEM
+    const INDONESIA_CITIES = [
+      "DKI Jakarta - Jakarta Pusat",
+      "DKI Jakarta - Jakarta Selatan",
+      "DKI Jakarta - Jakarta Barat",
+      "DKI Jakarta - Jakarta Timur",
+      "DKI Jakarta - Jakarta Utara",
+      "Kota Tangerang, Banten",
+      "Kota Tangerang Selatan (Tangsel), Banten",
+      "Kab. Tangerang, Banten",
+      "Kota Serang, Banten",
+      "Kota Cilegon, Banten",
+      "Kota Bekasi, Jawa Barat",
+      "Kab. Bekasi, Jawa Barat",
+      "Kota Bogor, Jawa Barat",
+      "Kab. Bogor, Jawa Barat",
+      "Kota Depok, Jawa Barat",
+      "Kota Bandung, Jawa Barat",
+      "Kab. Bandung, Jawa Barat",
+      "Kota Cimahi, Jawa Barat",
+      "Kota Cirebon, Jawa Barat",
+      "Kota Sukabumi, Jawa Barat",
+      "Kota Tasikmalaya, Jawa Barat",
+      "Kab. Karawang, Jawa Barat",
+      "Kab. Purwakarta, Jawa Barat",
+      "Kab. Garut, Jawa Barat",
+      "Kota Semarang, Jawa Tengah",
+      "Kota Surakarta (Solo), Jawa Tengah",
+      "Kota Magelang, Jawa Tengah",
+      "Kota Salatiga, Jawa Tengah",
+      "Kota Pekalongan, Jawa Tengah",
+      "Kota Tegal, Jawa Tengah",
+      "Kab. Banyumas (Purwokerto), Jawa Tengah",
+      "Kab. Cilacap, Jawa Tengah",
+      "Kab. Kudus, Jawa Tengah",
+      "Kab. Jepara, Jawa Tengah",
+      "Kota Yogyakarta, DI Yogyakarta",
+      "Kab. Sleman, DI Yogyakarta",
+      "Kab. Bantul, DI Yogyakarta",
+      "Kab. Gunungkidul, DI Yogyakarta",
+      "Kab. Kulon Progo, DI Yogyakarta",
+      "Kota Surabaya, Jawa Timur",
+      "Kota Malang, Jawa Timur",
+      "Kab. Malang, Jawa Timur",
+      "Kota Batu, Jawa Timur",
+      "Kab. Sidoarjo, Jawa Timur",
+      "Kab. Gresik, Jawa Timur",
+      "Kota Kediri, Jawa Timur",
+      "Kota Madiun, Jawa Timur",
+      "Kota Blitar, Jawa Timur",
+      "Kota Pasuruan, Jawa Timur",
+      "Kota Mojokerto, Jawa Timur",
+      "Kota Probolinggo, Jawa Timur",
+      "Kab. Jember, Jawa Timur",
+      "Kab. Banyuwangi, Jawa Timur",
+      "Kota Denpasar, Bali",
+      "Kab. Badung (Kuta/Seminyak), Bali",
+      "Kab. Gianyar (Ubud), Bali",
+      "Kab. Buleleng (Singaraja), Bali",
+      "Kota Mataram, Nusa Tenggara Barat",
+      "Kota Kupang, Nusa Tenggara Timur",
+      "Kota Medan, Sumatera Utara",
+      "Kota Pematangsiantar, Sumatera Utara",
+      "Kota Binjai, Sumatera Utara",
+      "Kota Padang, Sumatera Barat",
+      "Kota Bukittinggi, Sumatera Barat",
+      "Kota Pekanbaru, Riau",
+      "Kota Dumai, Riau",
+      "Kota Batam, Kepulauan Riau",
+      "Kota Tanjungpinang, Kepulauan Riau",
+      "Kota Palembang, Sumatera Selatan",
+      "Kota Bandar Lampung, Lampung",
+      "Kota Jambi, Jambi",
+      "Kota Bengkulu, Bengkulu",
+      "Kota Pangkalpinang, Bangka Belitung",
+      "Kota Banda Aceh, Aceh",
+      "Kota Pontianak, Kalimantan Barat",
+      "Kota Banjarmasin, Kalimantan Selatan",
+      "Kota Banjarbaru, Kalimantan Selatan",
+      "Kota Balikpapan, Kalimantan Timur",
+      "Kota Samarinda, Kalimantan Timur",
+      "Kota Palangkaraya, Kalimantan Tengah",
+      "Kota Tarakan, Kalimantan Utara",
+      "Kota Makassar, Sulawesi Selatan",
+      "Kota Manado, Sulawesi Utara",
+      "Kota Palu, Sulawesi Tengah",
+      "Kota Kendari, Sulawesi Tenggara",
+      "Kota Gorontalo, Gorontalo",
+      "Kota Ambon, Maluku",
+      "Kota Jayapura, Papua",
+      "Kota Sorong, Papua Barat Daya"
+    ];
+
+    function initSearchableCityDropdown() {
+      const wrap = document.getElementById('citySearchableWrap');
+      const input = document.getElementById('customerCityInput');
+      const hidden = document.getElementById('customerCity');
+      const panel = document.getElementById('cityDropdownPanel');
+      const toggleBtn = document.getElementById('cityDropdownToggle');
+      if (!wrap || !input || !panel) return;
+
+      let focusedIndex = -1;
+
+      function renderCities(filterText = '') {
+        const query = filterText.trim().toLowerCase();
+        const matches = query
+          ? INDONESIA_CITIES.filter(c => c.toLowerCase().includes(query))
+          : INDONESIA_CITIES;
+
+        if (matches.length === 0) {
+          panel.innerHTML = `<div class="searchable-empty">Kota "${escapeHtml(filterText)}" tidak ditemukan</div>`;
+          return;
+        }
+
+        panel.innerHTML = matches.map((city, idx) => {
+          let label = city;
+          if (query) {
+            const regex = new RegExp(`(${escapeRegex(query)})`, 'gi');
+            label = city.replace(regex, '<span class="searchable-highlight">$1</span>');
+          }
+          const isSelected = hidden.value === city;
+          return `
+            <div class="searchable-option ${isSelected ? 'selected' : ''}" data-value="${city}" data-index="${idx}" role="option" aria-selected="${isSelected}">
+              <span>${label}</span>
+              ${isSelected ? `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        panel.querySelectorAll('.searchable-option').forEach(opt => {
+          opt.addEventListener('click', () => {
+            selectCity(opt.getAttribute('data-value'));
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function escapeRegex(str) {
+        return str.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+      }
+
+      function openPanel() {
+        wrap.classList.add('open');
+        renderCities(input.value);
+        focusedIndex = -1;
+      }
+
+      function closePanel() {
+        wrap.classList.remove('open');
+        focusedIndex = -1;
+      }
+
+      function selectCity(val) {
+        input.value = val;
+        hidden.value = val;
+        input.classList.remove('error');
+        closePanel();
+      }
+
+      input.addEventListener('focus', () => {
+        openPanel();
+      });
+
+      input.addEventListener('input', () => {
+        if (!wrap.classList.contains('open')) {
+          wrap.classList.add('open');
+        }
+        hidden.value = input.value.trim();
+        renderCities(input.value);
+      });
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (wrap.classList.contains('open')) {
+            closePanel();
+          } else {
+            input.focus();
+            openPanel();
+          }
+        });
+      }
+
+      input.addEventListener('keydown', (e) => {
+        const options = panel.querySelectorAll('.searchable-option');
+        if (!wrap.classList.contains('open')) {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            openPanel();
+            return;
+          }
+        }
+
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (options.length > 0) {
+            focusedIndex = (focusedIndex + 1) % options.length;
+            updateFocusedOption(options);
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (options.length > 0) {
+            focusedIndex = (focusedIndex - 1 + options.length) % options.length;
+            updateFocusedOption(options);
+          }
+        } else if (e.key === 'Enter') {
+          if (focusedIndex >= 0 && options[focusedIndex]) {
+            e.preventDefault();
+            selectCity(options[focusedIndex].getAttribute('data-value'));
+          } else if (options.length === 1) {
+            e.preventDefault();
+            selectCity(options[0].getAttribute('data-value'));
+          }
+        } else if (e.key === 'Escape') {
+          closePanel();
+        }
+      });
+
+      function updateFocusedOption(options) {
+        options.forEach((opt, idx) => {
+          if (idx === focusedIndex) {
+            opt.classList.add('focused');
+            opt.scrollIntoView({ block: 'nearest' });
+          } else {
+            opt.classList.remove('focused');
+          }
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!wrap.contains(e.target)) {
+          closePanel();
+        }
+      });
+    }
+
+    // 9. FORM VALIDATION & PLACE ORDER
+    window.handlePlaceOrder = function() {
+      // Validasi Status Tamu: Jika belum login, tahan aksi dan munculkan Pop-Up
+      if (!isUserLoggedIn()) {
+        openGuestModal('Checkout.html');
+        return;
+      }
+
+      if (cartItems.length === 0) {
+        showToast('Keranjang Kosong', 'Keranjang belanja Anda masih kosong. Silakan pilih sepatu terlebih dahulu di halaman Shop.', true);
+        return;
+      }
+
+      const nameInput = document.getElementById('customerName');
+      const phoneInput = document.getElementById('customerPhone');
+      const emailInput = document.getElementById('customerEmail');
+      const cityInput = document.getElementById('customerCityInput');
+      const cityHidden = document.getElementById('customerCity');
+      const zipInput = document.getElementById('customerZip');
+      const addressInput = document.getElementById('customerAddress');
+
+      const requiredFields = [
+        { el: nameInput, label: 'Nama Lengkap' },
+        { el: phoneInput, label: 'Nomor WhatsApp / HP' },
+        { el: emailInput, label: 'Email Konfirmasi' },
+        { el: cityInput, label: 'Kota / Kabupaten' },
+        { el: zipInput, label: 'Kode Pos' },
+        { el: addressInput, label: 'Alamat Lengkap' }
+      ];
+
+      // Reset previous error classes
+      requiredFields.forEach(f => f.el && f.el.classList.remove('error'));
+
+      let firstInvalid = null;
+      for (const field of requiredFields) {
+        if (!field.el || !field.el.value.trim()) {
+          field.el.classList.add('error');
+          if (!firstInvalid) firstInvalid = field;
+        }
+      }
+
+      if (firstInvalid) {
+        firstInvalid.el.focus();
+        showToast('Data Belum Lengkap', `Mohon isi ${firstInvalid.label} dengan benar.`, true);
+        return;
+      }
+
+      const chosenCity = (cityHidden && cityHidden.value.trim()) ? cityHidden.value.trim() : cityInput.value.trim();
+      if (!chosenCity) {
+        cityInput.classList.add('error');
+        cityInput.focus();
+        showToast('Kota Belum Dipilih', 'Mohon pilih kota/kabupaten tujuan Anda.', true);
+        return;
+      }
+
+      // Basic Phone validation
+      const phoneVal = phoneInput.value.replace(/[^0-9]/g, '');
+      if (phoneVal.length < 9) {
+        phoneInput.classList.add('error');
+        phoneInput.focus();
+        showToast('Nomor HP Tidak Valid', 'Masukkan minimal 9-13 digit nomor telepon.', true);
+        return;
+      }
+
+      // Basic Email validation
+      if (!emailInput.value.includes('@') || !emailInput.value.includes('.')) {
+        emailInput.classList.add('error');
+        emailInput.focus();
+        showToast('Email Tidak Valid', 'Masukkan format email yang valid (contoh: nama@domain.com).', true);
+        return;
+      }
+
+      // If valid, show loading on button
+      const placeBtn = document.getElementById('btnPlaceOrder');
+      const originalText = placeBtn.innerHTML;
+      placeBtn.disabled = true;
+      placeBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" class="spin-icon">
+          <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
+          <path d="M12 2a10 10 0 0 1 10 10"></path>
+        </svg>
+        <span>Memproses Pesanan...</span>
+      `;
+
+      setTimeout(() => {
+        placeBtn.disabled = false;
+        placeBtn.innerHTML = originalText;
+        showOrderSuccessModal({
+          name: nameInput.value.trim(),
+          phone: phoneInput.value.trim(),
+          email: emailInput.value.trim(),
+          city: chosenCity,
+          address: addressInput.value.trim(),
+          zip: zipInput.value.trim()
+        });
+      }, 700);
+    };
+
+    // 10. SHOW SUCCESS & REDIRECT TO TAHAP 3 (SELESAI.HTML)
+    function showOrderSuccessModal(customer) {
+      // Generate invoice e.g. #SLS-2026-XXXXXX
+      const randomInvoiceNumber = '#SLS-2026-' + Math.floor(100000 + Math.random() * 900000);
+      
+      const now = new Date();
+      const options = { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+      const formattedDate = now.toLocaleDateString('id-ID', options) + ' WIB';
+
+      const totals = calculateTotals();
+
+      const newOrder = {
+        id: randomInvoiceNumber,
+        date: formattedDate,
+        rawDate: new Date().toISOString(),
+        customer: {
+          name: customer.name,
+          phone: customer.phone,
+          address: customer.address,
+          city: customer.city,
+          zip: customer.zip
+        },
+        items: cartItems.length > 0 ? JSON.parse(JSON.stringify(cartItems)) : [
+          {
+            name: 'Obsidian Kinetic Pulse',
+            variant: 'Ukuran 42 • Obsidian Jet Black',
+            price: totals.grandTotal,
+            qty: 1,
+            image: 'Images Shoes/Obsidian Potential.jpg'
+          }
+        ],
+        courier: currentCourierName,
+        payment: currentPaymentName,
+        total: totals.grandTotal,
+        subtotal: totals.subtotal,
+        shippingCost: currentShippingCost,
+        discount: totals.discountAmount,
+        status: 'Diproses'
+      };
+
+      // Simpan riwayat pesanan ke localStorage untuk halaman profil & struk selesai
+      try {
+        const storedOrders = JSON.parse(localStorage.getItem('solestock_orders') || '[]');
+        storedOrders.unshift(newOrder);
+        localStorage.setItem('solestock_orders', JSON.stringify(storedOrders));
+        localStorage.setItem('solestock_last_order', JSON.stringify(newOrder));
+      } catch (e) {
+        console.error('Error saving order to localStorage:', e);
+      }
+
+      // Reset keranjang belanja
+      try {
+        localStorage.removeItem('solestock_cart');
+        localStorage.setItem('solestock_cart', '[]');
+      } catch (e) {}
+      cartItems = [];
+
+      showToast('Pesanan Berhasil Dibuat!', 'Mengalihkan ke halaman konfirmasi dan struk pesanan...');
+
+      // Redirect otomatis ke Tahap 3: Selesai.html
+      setTimeout(() => {
+        window.location.href = 'Selesai.html';
+      }, 700);
+    }
+
+    // 11. SINKRONISASI PROFIL NAVBAR
+    function setupCheckoutProfile() {
+      const chkProfBtn = document.getElementById('checkoutProfileBtn');
+      const chkProfText = chkProfBtn ? chkProfBtn.querySelector('span') : null;
+      if (!chkProfBtn) return;
+
+      const isOwner = localStorage.getItem('soleStockRole') === 'owner';
+      if (isOwner) {
+        if (chkProfText) chkProfText.textContent = 'Owner';
+        chkProfBtn.href = 'Owner.html';
+        chkProfBtn.setAttribute('title', 'Dashboard Owner SoleStock HQ');
+        chkProfBtn.onclick = null;
+
+        // Auto-fill data Owner di form
+        const nameEl = document.getElementById('customerName');
+        const emailEl = document.getElementById('customerEmail');
+        if (nameEl && !nameEl.value) nameEl.value = 'Aditya Lionil N.';
+        if (emailEl && !emailEl.value) emailEl.value = 'oliversykes@gmail.com';
+        return;
+      }
+
+      if (isUserLoggedIn()) {
+        try {
+          const raw = localStorage.getItem('soleStockUser') || localStorage.getItem('solestock_user');
+          let userData = { name: 'Member' };
+          if (raw && raw !== 'true' && raw !== '1') {
+            try { userData = JSON.parse(raw); } catch (e) {}
+          }
+          const userName = userData.name || (userData.email ? userData.email.split('@')[0] : 'Member');
+          if (chkProfText) chkProfText.textContent = userName.split(' ')[0];
+          chkProfBtn.href = 'profile.html';
+          chkProfBtn.setAttribute('title', `Akun: ${userName} (Buka Profil)`);
+          chkProfBtn.onclick = null;
+
+          // Auto-fill nama, email & nomor HP jika sudah login
+          const nameEl = document.getElementById('customerName');
+          const emailEl = document.getElementById('customerEmail');
+          const phoneEl = document.getElementById('customerPhone');
+          if (nameEl && !nameEl.value && userData.name) nameEl.value = userData.name;
+          if (emailEl && !emailEl.value && userData.email) emailEl.value = userData.email;
+          if (phoneEl && !phoneEl.value && userData.phone) phoneEl.value = userData.phone;
+        } catch (e) {}
+      } else {
+        if (chkProfText) chkProfText.textContent = 'Profil';
+        chkProfBtn.href = 'Login.html?redirect=Checkout.html';
+        chkProfBtn.setAttribute('title', 'Masuk ke Akun Anda');
+        chkProfBtn.onclick = function(e) {
+          e.preventDefault();
+          openGuestModal('Checkout.html');
+        };
+      }
+    }
+
+    // 12. INITIALIZATION
+    document.addEventListener('DOMContentLoaded', () => {
+      renderOrderItems();
+      initCourierSelection();
+      initPaymentSelection();
+      initPromoSystem();
+      initSearchableCityDropdown();
+      setupCheckoutProfile();
+
+      // Cek Status Tamu saat Checkout.html dibuka
+      if (!isUserLoggedIn()) {
+        openGuestModal('Checkout.html');
+      }
+    });
+  </script>
+
+</body>
+</html>

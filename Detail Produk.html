@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ultra Aero Velocity Runner - SoleStock Athletic Gear</title>
+  
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Product Detail Stylesheet -->
+  <link rel="stylesheet" href="Detail Produk.css">
+  <!-- Auth Modal Stylesheet -->
+  <link rel="stylesheet" href="auth-modal.css">
+</head>
+<body>
+
+  <!-- ================= SITE HEADER ================= -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        
+        <!-- Brand Logo with .png file -->
+        <a href="index.html" class="logo" aria-label="SoleStock Beranda">
+          <img src="images/Logo SoleStock.png" alt="SoleStock Logo" class="logo-img">
+          <span class="logo-text">
+            <strong>SoleStock</strong>
+            <small>ATHLETIC GEAR</small>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Bar -->
+        <nav class="main-nav" aria-label="Navigasi Utama">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="Shop.html" class="nav-link active">Shop</a>
+          <a href="Shop.html#bestsellers" class="nav-link">Best Sellers</a>
+          <a href="Shop.html#all-products" class="nav-link">New Arrivals</a>
+        </nav>
+
+        <!-- Live Search Bar -->
+        <form class="search" role="search" onsubmit="event.preventDefault(); const q = this.querySelector('input').value.trim(); if(typeof SearchHistory !== 'undefined') SearchHistory.save(q); if(q) { window.location.href='Search.html?q=' + encodeURIComponent(q); } else { window.location.href='Search.html'; }">
+          <span class="search-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+          </span>
+          <input type="search" placeholder="Cari nama sepatu, seri, atau kategori..." aria-label="Cari produk di katalog">
+        </form>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <a href="Login.html" class="action-btn" id="navProfileBtn" aria-label="Akun Profil">
+            <div class="action-icon-box">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 20c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5"/>
+              </svg>
+            </div>
+            <span class="action-text" id="navProfileText">Profile</span>
+          </a>
+
+          <a href="Checkout.html" class="action-btn" aria-label="Keranjang Belanja">
+            <div class="action-icon-box">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 6h15l-1.5 9h-12z"/>
+                <circle cx="9" cy="19" r="1.5"/>
+                <circle cx="18" cy="19" r="1.5"/>
+                <path d="M3 3h3l1 3"/>
+              </svg>
+              <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+            </div>
+            <span class="action-text">Cart</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Mobile Navigation Sub-bar -->
+      <nav class="mobile-nav-bar" aria-label="Navigasi Cepat Mobile">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="Shop.html" class="nav-link active">Shop</a>
+        <a href="Shop.html#bestsellers" class="nav-link">Best Sellers</a>
+        <a href="Shop.html#all-products" class="nav-link">New Arrivals</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= BREADCRUMB ================= -->
+  <section class="breadcrumb-section">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="Shop.html">Shop</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current" id="breadcrumbCurrent">Detail Produk</span>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ================= MAIN PRODUCT DETAIL SECTION ================= -->
+  <main class="product-detail-section">
+    <div class="container">
+      <div class="product-detail-card">
+        
+        <!-- ===== LEFT COLUMN: INTERACTIVE PRODUCT GALLERY ===== -->
+        <div class="product-gallery">
+          
+          <!-- Main Photo Display -->
+          <div class="main-gallery-view">
+            <span class="gallery-badge" id="galleryBadge">BARU - EDISI 2026</span>
+            
+            <div class="main-image-wrap" id="mainImageWrap" title="Klik untuk memperbesar foto">
+              <img src="" id="mainProductImg" alt="Foto Produk Utama">
+            </div>
+
+            <!-- Gallery Navigation Arrows -->
+            <button type="button" class="gallery-arrow prev" id="galleryPrevBtn" aria-label="Foto Sebelumnya">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+            </button>
+            <button type="button" class="gallery-arrow next" id="galleryNextBtn" aria-label="Foto Selanjutnya">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </button>
+
+            <!-- Zoom Lightbox Button -->
+            <button type="button" class="gallery-zoom-btn" id="galleryZoomBtn" aria-label="Perbesar Foto" title="Perbesar Tampilan">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M21 21l-4.35-4.35"/>
+                <path d="M11 8v6M8 11h6"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Gallery Thumbnails (Direncanakan & digenerate secara dinamis oleh JavaScript) -->
+          <div class="gallery-thumbnails" id="galleryThumbnails">
+            <!-- Thumbnail item dimasukkan otomatis melalui script data produk -->
+          </div>
+
+        </div>
+
+        <!-- ===== RIGHT COLUMN: PRODUCT INFO & CTA PANEL ===== -->
+        <div class="product-info-panel">
+          
+          <span class="product-eyebrow" id="productEyebrow">LIGHTWEIGHT RACING SERIES</span>
+          <h1 class="product-title" id="productTitle">Detail Produk</h1>
+
+          <!-- Rating & Sales Bar -->
+          <div class="product-rating-bar">
+            <div class="rating-stars" aria-label="Rating 4.9 dari 5 bintang">
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+              <span class="rating-score" id="productRatingScore">4.9</span>
+            </div>
+            <span class="rating-divider">|</span>
+            <a href="#productTabs" class="review-link" id="reviewLinkTrigger"><span id="productReviewCount">128</span> Ulasan Pembeli</a>
+            <span class="rating-divider">|</span>
+            <span class="sold-badge" id="productSoldBadge">Terjual 500+ pasang</span>
+          </div>
+
+          <!-- Price Display -->
+          <div class="product-price-box">
+            <span class="price-now" id="productPriceNow">Rp 1.799.000</span>
+            <span class="price-before" id="productPriceBefore">Rp 2.299.000</span>
+            <span class="discount-tag" id="productDiscount">HEMAT 22%</span>
+          </div>
+
+          <!-- Short Description -->
+          <p class="product-summary" id="productSummary">
+            Dirancang khusus untuk pelari yang mendambakan kecepatan dan keringanan tanpa mengorbankan stabilitas. Mengusung engineered mesh berpori mikro, bantalan busa ganda Nitro-Infused berdaya pantul responsif, dan pelat TPU penstabil langkah untuk memecahkan rekor personal Anda.
+          </p>
+
+          <div class="panel-divider"></div>
+
+          <!-- Color Selector -->
+          <div class="selector-group">
+            <div class="selector-header">
+              <span class="selector-label">Pilihan Warna: <strong id="selectedColorName">Pure White / Solar Orange</strong></span>
+            </div>
+            <div class="color-options" id="colorOptions">
+              <!-- Pilihan warna dirender secara dinamis sesuai data produk -->
+            </div>
+          </div>
+
+          <!-- Size Selector -->
+          <div class="selector-group">
+            <div class="selector-header">
+              <span class="selector-label">Pilih Ukuran (EU): <strong id="selectedSizeVal">41</strong></span>
+              <button type="button" class="size-guide-btn" id="sizeGuideBtn">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12h20M2 12l5-5M2 12l5 5"/>
+                </svg>
+                Panduan Ukuran
+              </button>
+            </div>
+            <div class="size-options" id="sizeOptions">
+              <button type="button" class="size-btn" data-size="39">39</button>
+              <button type="button" class="size-btn" data-size="40">40</button>
+              <button type="button" class="size-btn active" data-size="41">41</button>
+              <!-- Size 42 Disabled / Stok Habis -->
+              <button type="button" class="size-btn disabled" data-size="42" disabled title="Ukuran 42 Stok Habis" aria-label="Ukuran 42 Stok Habis">
+                42
+                <span class="size-btn-badge">HABIS</span>
+              </button>
+              <button type="button" class="size-btn" data-size="43">43</button>
+              <button type="button" class="size-btn" data-size="44">44</button>
+            </div>
+          </div>
+
+          <!-- Quantity Stepper & Stock Status -->
+          <div class="qty-and-stock">
+            <div class="qty-stepper">
+              <button type="button" class="qty-btn" id="qtyMinus" aria-label="Kurangi jumlah">−</button>
+              <input type="number" id="qtyInput" class="qty-input" value="1" min="1" max="12" readonly aria-label="Jumlah produk">
+              <button type="button" class="qty-btn" id="qtyPlus" aria-label="Tambah jumlah">+</button>
+            </div>
+            <div class="stock-indicator">
+              <span class="stock-pulse-dot"></span>
+              <span>Tersisa <strong>12 pasang</strong> di gudang</span>
+            </div>
+          </div>
+
+          <!-- Action CTA Buttons -->
+          <div class="cta-buttons">
+            <button type="button" class="btn-add-cart" id="addToCartBtn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 6h15l-1.5 9h-12z"/>
+                <circle cx="9" cy="19" r="1.5"/>
+                <circle cx="18" cy="19" r="1.5"/>
+                <path d="M3 3h3l1 3"/>
+              </svg>
+              Tambah ke Keranjang
+            </button>
+            <button type="button" class="btn-wishlist" id="wishlistBtn" aria-label="Tambah ke Wishlist" title="Tambah ke Wishlist">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- 2 Trust Badges -->
+          <div class="trust-badges-grid">
+
+            <div class="trust-badge-item">
+              <div class="trust-badge-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+              </div>
+              <div class="trust-badge-text">
+                <strong>100% Original</strong>
+                <span>Garansi Resmi BNIB</span>
+              </div>
+            </div>
+
+            <div class="trust-badge-item">
+              <div class="trust-badge-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10"/>
+                  <polyline points="1 20 1 14 7 14"/>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                </svg>
+              </div>
+              <div class="trust-badge-text">
+                <strong>Tukar Ukuran</strong>
+                <span>Garansi 7 Hari Mudah</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= TABS SECTION (DESKRIPSI, SPESIFIKASI, ULASAN) ================= -->
+  <section class="product-tabs-section" id="productTabs">
+    <div class="container">
+      <div class="tabs-container">
+        
+        <!-- Tab Navigation Bar -->
+        <div class="tab-nav-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="tab-desc" role="tab" aria-selected="true">Deskripsi Produk</button>
+          <button type="button" class="tab-btn" data-tab="tab-specs" role="tab" aria-selected="false">Spesifikasi Lengkap</button>
+          <button type="button" class="tab-btn" data-tab="tab-reviews" role="tab" aria-selected="false">Ulasan Pembeli (128)</button>
+        </div>
+
+        <div class="tab-content-wrap">
+          
+          <!-- TAB 1: DESKRIPSI PRODUK -->
+          <div class="tab-pane active" id="tab-desc" role="tabpanel">
+            <div class="description-body">
+              <h3>Performa Aerodinamis untuk Hasil Maksimal di Setiap Kilometer</h3>
+              <p>
+                SoleStock Ultra Aero Velocity Runner diciptakan khusus bagi pelari yang menolak berkompromi antara bobot ringan dan kenyamanan bantalan. Menggabungkan teknologi konstruksi upper terbaru dengan geometri sol dinamis, sepatu ini memastikan transisi tumit-ke-jari yang sangat mulus dan efisien tenaga.
+              </p>
+              <p>
+                Bagian upper terbuat dari rajutan jacquard engineered berkepadatan variabel yang memberikan sirkulasi udara maksimal di zona panas sekaligus mengunci bagian tengah kaki secara presisi. Midsole berteknologi Nitro-Infused Foam memberikan peredaman benturan superior saat mendarat dan melontarkan energi pegas balik seketika saat toe-off.
+              </p>
+
+              <div class="desc-features-grid">
+                <div class="desc-feature-card">
+                  <div class="feat-icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                  </div>
+                  <h4>Dynamic Energy Rebound</h4>
+                  <p>Busa midsole Nitro-Cushion mengembalikan hingga 85% energi tolakan untuk langkah lebih bertenaga.</p>
+                </div>
+
+                <div class="desc-feature-card">
+                  <div class="feat-icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2a10 10 0 1 0 10 10H12V2z"/>
+                      <path d="M12 12L2.1 12.5"/>
+                    </svg>
+                  </div>
+                  <h4>Ultra-Breathable Mesh</h4>
+                  <p>Porositas jacquard rajut adaptif menjaga suhu kaki tetap sejuk bahkan pada lari jarak jauh di cuaca terik.</p>
+                </div>
+
+                <div class="desc-feature-card">
+                  <div class="feat-icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"/>
+                      <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                      <line x1="9" y1="9" x2="9.01" y2="9"/>
+                      <line x1="15" y1="9" x2="15.01" y2="9"/>
+                    </svg>
+                  </div>
+                  <h4>TPU Stability Shank</h4>
+                  <p>Pelat penstabil torsi di bagian lengkung tengah mencegah perputaran telapak kaki berlebih saat kecepatan tinggi.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: SPESIFIKASI LENGKAP -->
+          <div class="tab-pane" id="tab-specs" role="tabpanel">
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <tbody>
+                  <tr>
+                    <th>Kategori Produk</th>
+                    <td id="specCategory">Lightweight Road Running & Marathon Competition</td>
+                  </tr>
+                  <tr>
+                    <th>Bobot Sepatu</th>
+                    <td id="specWeight">198 gram (Ukuran EU 42 / per sepatu)</td>
+                  </tr>
+                  <tr>
+                    <th>Material Upper</th>
+                    <td id="specUpper">Engineered Breathable Jacquard Mesh + Seamless TPU Hotmelt Overlay</td>
+                  </tr>
+                  <tr>
+                    <th>Teknologi Midsole</th>
+                    <td id="specMidsole">Dual-Density Nitro-Infused High Rebound Foam + Adaptive Torsion Plate</td>
+                  </tr>
+                  <tr>
+                    <th>Material Outsole</th>
+                    <td id="specOutsole">High-Abrasion Anti-Slip Rubber Pods (Daya cengkeram aspal basah & kering)</td>
+                  </tr>
+                  <tr>
+                    <th>Heel-to-Toe Drop</th>
+                    <td id="specDrop">8 mm (Tinggi Tumit: 34 mm / Tinggi Depan: 26 mm)</td>
+                  </tr>
+                  <tr>
+                    <th>Tipe Pelari & Arch</th>
+                    <td id="specArch">Neutral to Mild Pronation, Normal to High Arch</td>
+                  </tr>
+                  <tr>
+                    <th>Jarak Tempuh Ideal</th>
+                    <td id="specUsage">5K, 10K, Half Marathon (21K), Full Marathon (42K), & Tempo Run</td>
+                  </tr>
+                  <tr>
+                    <th>Kelengkapan Paket</th>
+                    <td id="specPackage">1 Pasang Sepatu BNIB, Extra Laces Oranye, Kartu Garansi Resmi SoleStock</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 3: ULASAN PEMBELI -->
+          <div class="tab-pane" id="tab-reviews" role="tabpanel">
+            <div class="reviews-header-card">
+              <div class="overall-score-box">
+                <div class="overall-score-val">4.9</div>
+                <div class="overall-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <div class="overall-count">Berdasarkan 128 Ulasan Terverifikasi</div>
+              </div>
+              <div class="rating-bars-list">
+                <div class="rating-bar-row">
+                  <div class="bar-star-label">5 &#9733;</div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 92%;"></div></div>
+                  <div class="bar-percent">92%</div>
+                </div>
+                <div class="rating-bar-row">
+                  <div class="bar-star-label">4 &#9733;</div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 6%;"></div></div>
+                  <div class="bar-percent">6%</div>
+                </div>
+                <div class="rating-bar-row">
+                  <div class="bar-star-label">3 &#9733;</div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 2%;"></div></div>
+                  <div class="bar-percent">2%</div>
+                </div>
+                <div class="rating-bar-row">
+                  <div class="bar-star-label">2 &#9733;</div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
+                  <div class="bar-percent">0%</div>
+                </div>
+                <div class="rating-bar-row">
+                  <div class="bar-star-label">1 &#9733;</div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
+                  <div class="bar-percent">0%</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review Items -->
+            <div class="reviews-list">
+              <div class="review-item-card">
+                <div class="review-card-head">
+                  <div class="reviewer-meta">
+                    <div class="reviewer-avatar">RA</div>
+                    <div>
+                      <div class="reviewer-name">Rizky Ananda</div>
+                      <span class="verified-buyer-badge">
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        Pembeli Terverifikasi
+                      </span>
+                    </div>
+                  </div>
+                  <span class="review-date">3 hari lalu</span>
+                </div>
+                <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="review-variant-tag">Ukuran: 41 | Warna: Pure White / Solar Orange</span>
+                <p class="review-text">
+                  Bantalan sangat empuk tapi tidak loyo saat dipakai interval speed run. Beratnya benar-benar seringan itu, serasa tidak memakai sepatu! Selesai lari 15K kaki tetap adem dan tidak ada lecet sama sekali. Sangat puas dengan SoleStock.
+                </p>
+              </div>
+
+              <div class="review-item-card">
+                <div class="review-card-head">
+                  <div class="reviewer-meta">
+                    <div class="reviewer-avatar">DS</div>
+                    <div>
+                      <div class="reviewer-name">Dimas Setiawan</div>
+                      <span class="verified-buyer-badge">
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        Pembeli Terverifikasi
+                      </span>
+                    </div>
+                  </div>
+                  <span class="review-date">1 minggu lalu</span>
+                </div>
+                <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="review-variant-tag">Ukuran: 43 | Warna: Obsidian Black / Volt Green</span>
+                <p class="review-text">
+                  Desainnya ganteng maksimal! Dipakai lari pagi nyaman, buat nongkrong setelah lari juga tetap keren. Pengiriman super kilat cuma 1 hari sampai dan packing double box aman sentosa.
+                </p>
+              </div>
+
+              <div class="review-item-card">
+                <div class="review-card-head">
+                  <div class="reviewer-meta">
+                    <div class="reviewer-avatar">FW</div>
+                    <div>
+                      <div class="reviewer-name">Fajar Wicaksono</div>
+                      <span class="verified-buyer-badge">
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        Pembeli Terverifikasi
+                      </span>
+                    </div>
+                  </div>
+                  <span class="review-date">2 minggu lalu</span>
+                </div>
+                <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="review-variant-tag">Ukuran: 40 | Warna: Pure White / Solar Orange</span>
+                <p class="review-text">
+                  Traction outsole di aspal basah mantap, tidak licin sama sekali. Energy return terasa banget saat toe-off. Nilai 10/10 untuk sepatu harga segini.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRODUK SERUPA (RECOMMENDATIONS) ================= -->
+  <section class="related-products-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">REKOMENDASI KHUSUS</span>
+          <h2 class="section-title">PRODUK SERUPA</h2>
+        </div>
+        <a href="Shop.html" class="view-all-link">
+          Lihat Semua Koleksi
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="related-grid">
+        
+        <!-- Related Product 1 -->
+        <article class="product-card" data-title="Obsidian Kinetic Pulse" data-price="2399000">
+          <a href="Detail Produk.html?produk=obsidian-kinetic-pulse" class="product-img">
+            <span class="product-badge badge-hot">TERLARIS</span>
+            <img src="Images Shoes/Obsidian.jpg" alt="Obsidian Kinetic Pulse">
+          </a>
+          <div class="product-meta">
+            <span class="product-category">Performance Lifestyle</span>
+            <span class="rating"><span class="rating-star">&#9733;</span> 5.0</span>
+          </div>
+          <h3><a href="Detail Produk.html?produk=obsidian-kinetic-pulse">Obsidian Kinetic Pulse</a></h3>
+          <div class="product-bottom">
+            <div class="product-price">
+              <small>Harga Resmi</small>
+              <strong>Rp 2.399.000</strong>
+            </div>
+            <button type="button" class="cart-btn" aria-label="Tambah ke keranjang" title="Tambah ke keranjang">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                <circle cx="9" cy="19" r="1.5"/>
+                <circle cx="17" cy="19" r="1.5"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Related Product 2 -->
+        <article class="product-card" data-title="Ortuseight Hypersonic 2.0" data-price="1599000">
+          <a href="Detail Produk.html?produk=ortuseight-hypersonic" class="product-img">
+            <span class="product-badge badge-promo">PROMO</span>
+            <img src="Images Shoes/Sepatu Ortuseight Running Hypersonic 2_0 White Ortrange Premium Quality Limited Editon Exclusice New.jpg" alt="Ortuseight Hypersonic 2.0">
+          </a>
+          <div class="product-meta">
+            <span class="product-category">Speed Racing</span>
+            <span class="rating"><span class="rating-star">&#9733;</span> 4.9</span>
+          </div>
+          <h3><a href="Detail Produk.html?produk=ortuseight-hypersonic">Ortuseight Hypersonic 2.0</a></h3>
+          <div class="product-bottom">
+            <div class="product-price">
+              <small>Harga Resmi</small>
+              <strong>Rp 1.599.000</strong>
+            </div>
+            <button type="button" class="cart-btn" aria-label="Tambah ke keranjang" title="Tambah ke keranjang">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                <circle cx="9" cy="19" r="1.5"/>
+                <circle cx="17" cy="19" r="1.5"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Related Product 3 -->
+        <article class="product-card" data-title="Mills Enercharge M1" data-price="1469000">
+          <a href="Detail Produk.html?produk=mills-enercharge-m1" class="product-img">
+            <span class="product-badge badge-hot">EDISI KHUSUS</span>
+            <img src="Images Shoes/MILLS ENERCHARGE M1 - SEPATU LARI RUNNING CUSHION CARBON PLATE ORIGINAL RESMI BNIB.jpg" alt="Mills Enercharge M1">
+          </a>
+          <div class="product-meta">
+            <span class="product-category">Long Distance</span>
+            <span class="rating"><span class="rating-star">&#9733;</span> 4.8</span>
+          </div>
+          <h3><a href="Detail Produk.html?produk=mills-enercharge-m1">Mills Enercharge M1</a></h3>
+          <div class="product-bottom">
+            <div class="product-price">
+              <small>Harga Resmi</small>
+              <strong>Rp 1.469.000</strong>
+            </div>
+            <button type="button" class="cart-btn" aria-label="Tambah ke keranjang" title="Tambah ke keranjang">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                <circle cx="9" cy="19" r="1.5"/>
+                <circle cx="17" cy="19" r="1.5"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Related Product 4 -->
+        <article class="product-card" data-title="Velocita Carbon Elite" data-price="2499000">
+          <a href="Detail Produk.html?produk=velocita-carbon-elite" class="product-img">
+            <span class="product-badge badge-new">BARU</span>
+            <img src="Images Shoes/Velocita Carbon Elite.jpg" alt="Velocita Carbon Elite">
+          </a>
+          <div class="product-meta">
+            <span class="product-category">Elite Carbon Race</span>
+            <span class="rating"><span class="rating-star">&#9733;</span> 4.9</span>
+          </div>
+          <h3><a href="Detail Produk.html?produk=velocita-carbon-elite">Velocita Carbon Elite</a></h3>
+          <div class="product-bottom">
+            <div class="product-price">
+              <small>Harga Resmi</small>
+              <strong>Rp 2.499.000</strong>
+            </div>
+            <button type="button" class="cart-btn" aria-label="Tambah ke keranjang" title="Tambah ke keranjang">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 4h2l2.2 10.5a1 1 0 001 .8h9.8a1 1 0 001-.8L21 7H6"/>
+                <circle cx="9" cy="19" r="1.5"/>
+                <circle cx="17" cy="19" r="1.5"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SITE FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Brand Information -->
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="images/Logo SoleStock.png" alt="SoleStock Logo" class="logo-img">
+            <span class="logo-text">
+              <strong>SoleStock</strong>
+              <small>ATHLETIC GEAR</small>
+            </span>
+          </a>
+          <p>
+            Toko perlengkapan atletik & sepatu lari nomor satu di Indonesia. Dedikasi performa tinggi untuk setiap langkah perjalanan Anda.
+          </p>
+        </div>
+
+        <!-- Column 1 -->
+        <div class="footer-col">
+          <h4>Tentang Kami</h4>
+          <a href="index.html">Profil SoleStock</a>
+          <a href="#">Karir & Tim</a>
+          <a href="#">Blog & Artikel</a>
+          <a href="#">Program Komunitas</a>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-col">
+          <h4>Bantuan</h4>
+          <a href="#">FAQ & Panduan</a>
+          <a href="#">Informasi Pengiriman</a>
+          <a href="#">Garansi & Pengembalian</a>
+          <a href="#" id="footerSizeGuideLink">Panduan Ukuran Sepatu</a>
+        </div>
+
+        <!-- Social Media Column -->
+        <div class="footer-col">
+          <h4>Hubungi Kami</h4>
+          <a href="#" class="social">
+            <span class="social-icon instagram">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="#fff"/>
+              </svg>
+            </span>
+            @solestock.id
+          </a>
+          <a href="mailto:support@solestock.com" class="social">
+            <span class="social-icon gmail">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </span>
+            support@solestock.com
+          </a>
+          <a href="#" class="social">
+            <span class="social-icon facebook">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+              </svg>
+            </span>
+            SoleStock Indonesia
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Copyright Bar -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 SoleStock Athletic Gear. Seluruh hak cipta dilindungi undang-undang.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Syarat & Ketentuan</a>
+          <a href="#">Keamanan Berbelanja</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= ZOOM LIGHTBOX MODAL ================= -->
+  <div class="zoom-modal" id="zoomModal" role="dialog" aria-modal="true" aria-label="Perbesar Foto Produk">
+    <div class="zoom-modal-content">
+      <button type="button" class="zoom-close-btn" id="zoomCloseBtn" aria-label="Tutup pembesar foto">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <img src="" alt="Zoom Foto Produk" class="zoom-modal-img" id="zoomModalImg">
+    </div>
+  </div>
+
+  <!-- ================= SIZE GUIDE MODAL ================= -->
+  <div class="guide-modal" id="sizeGuideModal" role="dialog" aria-modal="true" aria-label="Panduan Ukuran Sepatu">
+    <div class="guide-modal-box">
+      <div class="guide-modal-head">
+        <h3>Panduan Ukuran Sepatu (Pria & Wanita)</h3>
+        <button type="button" class="guide-close-btn" id="sizeGuideCloseBtn" aria-label="Tutup panduan ukuran">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th>EU</th>
+            <th>US</th>
+            <th>UK</th>
+            <th>Panjang Kaki (cm)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>39</td><td>6.5</td><td>5.5</td><td>24.5 cm</td></tr>
+          <tr><td>40</td><td>7.0</td><td>6.0</td><td>25.0 cm</td></tr>
+          <tr><td>41</td><td>8.0</td><td>7.0</td><td>26.0 cm</td></tr>
+          <tr><td>42</td><td>8.5</td><td>7.5</td><td>26.5 cm</td></tr>
+          <tr><td>43</td><td>9.5</td><td>8.5</td><td>27.5 cm</td></tr>
+          <tr><td>44</td><td>10.0</td><td>9.0</td><td>28.0 cm</td></tr>
+        </tbody>
+      </table>
+      <p class="guide-note">
+        <strong>Tips Memilih Ukuran:</strong> Ukur panjang telapak kaki dari ujung tumit hingga ujung jempol terpanjang. Jika kaki Anda bertipe lebar (wide foot), kami merekomendasikan memilih 1 ukuran lebih besar (upsize).
+      </p>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ================= MODAL GUEST LOGIN SEBELUM MEMESAN ================= -->
+  <div class="auth-modal-backdrop" id="guestAuthModal" aria-hidden="true">
+    <div class="auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="guestModalTitle">
+      <button type="button" class="auth-modal-close" id="closeGuestModalBtn" aria-label="Tutup jendela">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="auth-modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="8.5" cy="7" r="4"></circle>
+          <line x1="20" y1="8" x2="20" y2="14"></line>
+          <line x1="23" y1="11" x2="17" y2="11"></line>
+        </svg>
+      </div>
+
+      <h2 class="auth-modal-title" id="guestModalTitle">Masuk Terlebih Dahulu untuk Memesan</h2>
+      <p class="auth-modal-subtitle">Yuk, masuk ke akun SoleStock Anda agar sepatu pilihanmu tersimpan di keranjang dan proses pemesanan berjalan lancar.</p>
+
+      <div class="auth-modal-actions">
+        <a href="Login.html" class="btn-modal-login" id="modalLoginBtn">
+          <span>Sudah memiliki akun? Login Sekarang</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+
+        <a href="Register.html" class="btn-modal-register" id="modalRegisterBtn">
+          <span>Belum memiliki akun? Daftar Sekarang</span>
+        </a>
+
+        <button type="button" class="auth-modal-continue" id="modalContinueBtn">
+          Lanjut melihat-lihat produk &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= INTERACTIVE JAVASCRIPT ================= -->
+  <script>
+    // =========================================================================
+    // DATABASE KATALOG PRODUK SOLESTOCK (POV GALLERY & DYNAMIC DETAIL)
+    // =========================================================================
+    const PRODUCTS_DATA = {
+      // 1. OBSIDIAN KINETIC PULSE
+      "obsidian-kinetic-pulse": {
+        name: "Obsidian Kinetic Pulse",
+        eyebrow: "PERFORMANCE LIFESTYLE",
+        badge: "TERLARIS - EDISI 2026",
+        price: 2399000,
+        priceFormatted: "Rp 2.399.000",
+        originalPrice: "Rp 2.899.000",
+        discount: "HEMAT 17%",
+        rating: "5.0",
+        reviewsCount: 164,
+        soldCount: "Terjual 750+ pasang",
+        summary: "Sneakers performa hybrid perpaduan siluet street-style modern dengan bantalan ultra-responsif Obsidian Foam. Dirancang tangguh untuk mobilitas urban dinamis, lari santai harian, hingga aktivitas kasual penuh percaya diri.",
+        images: [
+          { src: "Images Shoes/Obsidian.jpg", alt: "Obsidian Kinetic Pulse - Tampak Samping Profil" },
+          { src: "Images Shoes/Banner Obsidian Potential.jpg", alt: "Obsidian Kinetic Pulse - Sudut Banner Perspektif" }
+          /* 
+             ===================================================================
+             PANDUAN MENAMBAHKAN FOTO POV BARU:
+             Setelah memasukkan file foto ke folder "Images Shoes/", cukup tambahkan
+             baris baru di bawah ini (tampak belakang, atas, outsole, dll.):
+             { src: "Images Shoes/Obsidian POV Belakang.jpg", alt: "Obsidian Kinetic Pulse - Tampak Belakang" },
+             { src: "Images Shoes/Obsidian POV Outsole.jpg", alt: "Obsidian Kinetic Pulse - Tampak Outsole Bawah" },
+             ===================================================================
+          */
+        ],
+        colors: [
+          { name: "Obsidian Jet Black", swatchClass: "color-swatch-2" },
+          { name: "Solar Orange Accent", swatchClass: "color-swatch-1" }
+        ],
+        specs: {
+          category: "Performance Lifestyle & Urban Running",
+          weight: "235 gram (Ukuran EU 42)",
+          upper: "Reinforced Engineered Knit + Leather Accent Overlay",
+          midsole: "Obsidian Dual-Density Cushioning Foam",
+          outsole: "Full-Length High Abrasion Rubber Traction",
+          drop: "10 mm",
+          arch: "Neutral to High Arch",
+          usage: "Daily Commute, Casual Lifestyle, 5K Easy Run",
+          package: "1 Pasang Sepatu BNIB, Exclusive SoleStock Box, Sticker Pack"
+        }
+      },
+
+      // 2. CLOUDFLYER RUNNER
+      "cloudflyer-runner": {
+        name: "Cloudflyer Runner",
+        eyebrow: "LIGHTWEIGHT RACING SERIES",
+        badge: "BARU - EDISI 2026",
+        price: 1799000,
+        priceFormatted: "Rp 1.799.000",
+        originalPrice: "Rp 2.299.000",
+        discount: "HEMAT 22%",
+        rating: "4.8",
+        reviewsCount: 128,
+        soldCount: "Terjual 500+ pasang",
+        summary: "Dirancang khusus untuk pelari yang mendambakan kecepatan dan bobot ekstra ringan tanpa mengorbankan proteksi benturan. Dilengkapi engineered breathable mesh, sol peredam busa ganda Nitro-Infused, dan pelat TPU penstabil langkah untuk memecahkan rekor personal Anda.",
+        images: [
+          { src: "Images Shoes/Cloudflyer.png", alt: "Cloudflyer Runner - Tampak Samping Profil" },
+          { src: "Images Shoes/Solar Flare POV 1.jpg", alt: "Cloudflyer Runner - Tampak Depan & Atas" },
+          { src: "Images Shoes/Solar Flare POV 2.png", alt: "Cloudflyer Runner - Tampak Outsole & Bantalan" },
+          { src: "Images Shoes/Solar Flare POV 3.png", alt: "Cloudflyer Runner - Tampak Heel & Material Mesh" }
+          /*
+             PANDUAN POV BARU CLOUDFLYER:
+             { src: "Images Shoes/Cloudflyer POV Belakang.png", alt: "Cloudflyer Runner - Tampak Belakang" },
+          */
+        ],
+        colors: [
+          { name: "Pure White / Solar Orange", swatchClass: "color-swatch-1" },
+          { name: "Obsidian Black / Volt Green", swatchClass: "color-swatch-2" },
+          { name: "Electric Cyan / Glacier Slate", swatchClass: "color-swatch-3" }
+        ],
+        specs: {
+          category: "Lightweight Road Running & Marathon Competition",
+          weight: "198 gram (Ukuran EU 42)",
+          upper: "Engineered Breathable Jacquard Mesh + Seamless TPU Hotmelt",
+          midsole: "Dual-Density Nitro-Infused High Rebound Foam + Torsion Plate",
+          outsole: "High-Abrasion Anti-Slip Rubber Pods",
+          drop: "8 mm (Tinggi Tumit: 34 mm / Depan: 26 mm)",
+          arch: "Neutral to Mild Pronation, Normal to High Arch",
+          usage: "5K, 10K, Half Marathon, Full Marathon, Tempo Run",
+          package: "1 Pasang Sepatu BNIB, Extra Laces Oranye, Kartu Garansi Resmi SoleStock"
+        }
+      },
+
+      // 3. ORTUSEIGHT HYPERSONIC 2.0
+      "ortuseight-hypersonic": {
+        name: "Ortuseight Hypersonic 2.0",
+        eyebrow: "CARBON RACE EDITION",
+        badge: "DISKON 10% - RACING PRO",
+        price: 1599000,
+        priceFormatted: "Rp 1.599.000",
+        originalPrice: "Rp 1.799.000",
+        discount: "HEMAT 11%",
+        rating: "5.0",
+        reviewsCount: 210,
+        soldCount: "Terjual 820+ pasang",
+        summary: "Sepatu lari pelat karbon edisi kompetisi dengan teknologi Strata-Knit ultra ringan dan busa Cumulus Foam berdaya pantul tinggi untuk mengoptimalkan efisiensi tenaga serta rekor waktu maraton Anda.",
+        images: [
+          { src: "Images Shoes/Sepatu Ortuseight Running Hypersonic 2_0 White Ortrange Premium Quality Limited Editon Exclusice New.jpg", alt: "Ortuseight Hypersonic 2.0 - Tampak Samping Profil" },
+          { src: "Images Shoes/Sonic Surge.jpg", alt: "Ortuseight Hypersonic 2.0 - Sudut Dinamis Kecepatan" }
+          /*
+             PANDUAN POV BARU HYPERSONIC:
+             { src: "Images Shoes/Hypersonic POV Belakang.jpg", alt: "Ortuseight Hypersonic 2.0 - Tampak Belakang" },
+             { src: "Images Shoes/Hypersonic POV Outsole.jpg", alt: "Ortuseight Hypersonic 2.0 - Tampak Bawah Karbon" },
+          */
+        ],
+        colors: [
+          { name: "White / Ortrange Premium", swatchClass: "color-swatch-1" },
+          { name: "Electric Cyan Speed", swatchClass: "color-swatch-3" }
+        ],
+        specs: {
+          category: "Long Distance Carbon Racing",
+          weight: "205 gram (Ukuran EU 42)",
+          upper: "Strata-Knit Breathable Monomesh",
+          midsole: "Ort-Cumulus Foam + Full Curved Carbon Spine Plate",
+          outsole: "GripMaster Anti-Slip High Abrasion Rubber",
+          drop: "6 mm",
+          arch: "Neutral Arch Racing",
+          usage: "Half Marathon, Full Marathon, PB Attempt",
+          package: "1 Pasang Sepatu BNIB Resmi Ortuseight, Kartu Garansi SoleStock"
+        }
+      },
+
+      // 4. MILLS ENERCHARGE M1
+      "mills-enercharge-m1": {
+        name: "Mills Enercharge M1",
+        eyebrow: "CUSHION CARBON PLATE",
+        badge: "EDISI KHUSUS RESMI BNIB",
+        price: 1469000,
+        priceFormatted: "Rp 1.469.000",
+        originalPrice: "Rp 1.699.000",
+        discount: "HEMAT 14%",
+        rating: "4.8",
+        reviewsCount: 95,
+        soldCount: "Terjual 430+ pasang",
+        summary: "Sepatu lari resmi Mills berteknologi pelat karbon yang memadukan bantalan empuk tebal untuk peredaman benturan maksimal dengan daya lontar langkah responsif di lintasan jalan aspal.",
+        images: [
+          { src: "Images Shoes/MILLS ENERCHARGE M1 - SEPATU LARI RUNNING CUSHION CARBON PLATE ORIGINAL RESMI BNIB.jpg", alt: "Mills Enercharge M1 - Tampak Samping Profil" },
+          { src: "Images Shoes/Banner MILLS ENERCHARGE M1 - SEPATU RUNNING CUSHION CARBON PLATE.jpg", alt: "Mills Enercharge M1 - Sudut Banner Promosi" }
+          /*
+             PANDUAN POV BARU MILLS:
+             { src: "Images Shoes/Mills POV Belakang.jpg", alt: "Mills Enercharge M1 - Tampak Belakang" },
+          */
+        ],
+        colors: [
+          { name: "Energy White / Neon Red", swatchClass: "color-swatch-1" },
+          { name: "Midnight Charcoal", swatchClass: "color-swatch-2" }
+        ],
+        specs: {
+          category: "Cushioned Long Run & Marathon",
+          weight: "220 gram (Ukuran EU 42)",
+          upper: "Aerotop Micro-Engineered Mesh",
+          midsole: "Enercharge Dual-Density Foam with Torsion Carbon",
+          outsole: "All-Weather Rubber Compound",
+          drop: "8 mm",
+          arch: "Neutral to Mild Overpronation",
+          usage: "Daily Long Run, Half Marathon, Full Marathon",
+          package: "1 Pasang Sepatu BNIB Mills Original, Extra Laces, SoleStock Guarantee"
+        }
+      },
+
+      // 5. MIZUNO WAVE REBELLION AERO
+      "wave-rebellion": {
+        name: "Mizuno Wave Rebellion Aero",
+        eyebrow: "MARATHON & ROAD RUN",
+        badge: "BARU - SPEED ELITE",
+        price: 1899000,
+        priceFormatted: "Rp 1.899.000",
+        originalPrice: "Rp 2.299.000",
+        discount: "HEMAT 17%",
+        rating: "4.9",
+        reviewsCount: 114,
+        soldCount: "Terjual 390+ pasang",
+        summary: "Dirancang dengan geometri rocker agresif dan teknologi Wave Plate untuk mendorong transisi langkah lebih cepat, hemat energi, serta efisien pada setiap kilometer perlombaan jalan raya.",
+        images: [
+          { src: "Images Shoes/Wave Rebellion.jpg", alt: "Mizuno Wave Rebellion - Tampak Samping Profil" }
+          /*
+             PANDUAN POV BARU WAVE REBELLION:
+             { src: "Images Shoes/Wave Rebellion POV 2.jpg", alt: "Mizuno Wave Rebellion - Tampak Atas" },
+          */
+        ],
+        colors: [
+          { name: "Ocean Wave Cyan / Solar", swatchClass: "color-swatch-3" }
+        ],
+        specs: {
+          category: "Fast Tempo & Marathon Competition",
+          weight: "215 gram (Ukuran EU 42)",
+          upper: "SmoothStretch Woven Breathable Upper",
+          midsole: "Mizuno Enerzy Lite + Glass Fiber Wave Plate",
+          outsole: "G3 High Traction Rubber",
+          drop: "8 mm",
+          arch: "Neutral Arch",
+          usage: "10K, Half Marathon, Full Marathon",
+          package: "1 Pasang Sepatu BNIB, Original Box, Garansi Resmi SoleStock"
+        }
+      },
+
+      // 6. FUELCELL REBEL BLAZE
+      "fuelcell-rebel": {
+        name: "FuelCell Rebel Blaze",
+        eyebrow: "DAILY SPEED TRAINER",
+        badge: "POPULER - HIGH RESPONSIVE",
+        price: 2199000,
+        priceFormatted: "Rp 2.199.000",
+        originalPrice: "Rp 2.599.000",
+        discount: "HEMAT 15%",
+        rating: "4.8",
+        reviewsCount: 88,
+        soldCount: "Terjual 310+ pasang",
+        summary: "Bantalan FuelCell super responsif yang memberikan sensasi lenting bertenaga di setiap injakan tanpa memerlukan pelat kaku. Sangat lincah, fleksibel, dan nyaman untuk latihan speed harian.",
+        images: [
+          { src: "Images Shoes/Fuelcell.jpg", alt: "FuelCell Rebel Blaze - Tampak Samping Profil" }
+          /*
+             PANDUAN POV BARU FUELCELL:
+             { src: "Images Shoes/Fuelcell POV 2.jpg", alt: "FuelCell Rebel - Tampak Depan" },
+          */
+        ],
+        colors: [
+          { name: "Blaze Orange / White", swatchClass: "color-swatch-1" }
+        ],
+        specs: {
+          category: "Daily Speed & Tempo Running",
+          weight: "208 gram (Ukuran EU 42)",
+          upper: "Engineered Air Mesh Lightweight",
+          midsole: "High-Rebound FuelCell Superfoam",
+          outsole: "Strategic Rubber Lug Placement",
+          drop: "6 mm",
+          arch: "Neutral Arch",
+          usage: "Daily Speed, Interval, 5K to 21K",
+          package: "1 Pasang Sepatu BNIB, Box Original, Garansi SoleStock"
+        }
+      },
+
+      // 7. KINEXCELL EMERALD SHIFT
+      "kinexcell-emerald": {
+        name: "Kinexcell Emerald Shift",
+        eyebrow: "CUSHION COMFORT ROAD",
+        badge: "PILIHAN ATLET",
+        price: 1649000,
+        priceFormatted: "Rp 1.649.000",
+        originalPrice: "Rp 1.949.000",
+        discount: "HEMAT 15%",
+        rating: "4.7",
+        reviewsCount: 76,
+        soldCount: "Terjual 280+ pasang",
+        summary: "Kombinasi maksimal bantalan empuk dan stabilitas lembut yang memanjakan telapak kaki pada lari recovery maupun latihan jarak tempuh jauh santai setiap minggu.",
+        images: [
+          { src: "Images Shoes/Kinexcell.jpg", alt: "Kinexcell Emerald Shift - Tampak Samping Profil" }
+          /*
+             PANDUAN POV BARU KINEXCELL:
+             { src: "Images Shoes/Kinexcell POV 2.jpg", alt: "Kinexcell - Tampak Belakang" },
+          */
+        ],
+        colors: [
+          { name: "Emerald Shift / Slate", swatchClass: "color-swatch-3" }
+        ],
+        specs: {
+          category: "Max Cushion Road Running",
+          weight: "245 gram (Ukuran EU 42)",
+          upper: "Plush Engineered Jacquard Mesh",
+          midsole: "Kinexcell Max-Cushion Foam Dual Layer",
+          outsole: "Durable Traction Rubber",
+          drop: "10 mm",
+          arch: "Neutral to High Arch",
+          usage: "Easy Run, Recovery Run, Long Slow Distance (LSD)",
+          package: "1 Pasang Sepatu BNIB, Kartu Garansi SoleStock"
+        }
+      },
+
+      // 8. CARBON STABILIZER PRO
+      "carbon-stabilizer": {
+        name: "Carbon Stabilizer Pro",
+        eyebrow: "MARATHON & CARBON PLATE",
+        badge: "BARU - TORSION TECH",
+        price: 1949000,
+        priceFormatted: "Rp 1.949.000",
+        originalPrice: "Rp 2.399.000",
+        discount: "HEMAT 19%",
+        rating: "4.9",
+        reviewsCount: 132,
+        soldCount: "Terjual 460+ pasang",
+        summary: "Didesain dengan konstruksi rangka karbon sayap samping ganda untuk menjaga stabilitas pergelangan kaki dan mencegah kelelahan pronasi saat melaju kencang di rute maraton.",
+        images: [
+          { src: "Images Shoes/Carbon Stabilizer.jpg", alt: "Carbon Stabilizer Pro - Tampak Samping Profil" }
+          /*
+             PANDUAN POV BARU CARBON STABILIZER:
+             { src: "Images Shoes/Carbon Stabilizer POV 2.jpg", alt: "Carbon Stabilizer - Tampak Bawah" },
+          */
+        ],
+        colors: [
+          { name: "Carbon Grey / Acid Orange", swatchClass: "color-swatch-1" }
+        ],
+        specs: {
+          category: "Carbon Stabilized Racing",
+          weight: "212 gram (Ukuran EU 42)",
+          upper: "Aerodynamic Micro-Mesh Shell",
+          midsole: "Dual-Density Nitro + Side-Wing Carbon Plate",
+          outsole: "High-Grip Anti-Slip Compound",
+          drop: "8 mm",
+          arch: "Neutral to Mild Pronation",
+          usage: "Half Marathon, Full Marathon, Speed Training",
+          package: "1 Pasang Sepatu BNIB, Original Box, Garansi SoleStock"
+        }
+      },
+
+      // 9. FLY CARBON SPEEDSTER
+      "fly-carbon-speedster": {
+        name: "Fly Carbon Speedster",
+        eyebrow: "SPEED TEMPO TRAINER",
+        badge: "POPULER - LIGHT CARBON",
+        price: 1799000,
+        priceFormatted: "Rp 1.799.000",
+        originalPrice: "Rp 2.199.000",
+        discount: "HEMAT 18%",
+        rating: "4.8",
+        reviewsCount: 98,
+        soldCount: "Terjual 370+ pasang",
+        summary: "Sepatu berpelat karbon yang ramah untuk latihan tempo mingguan berkat bantalan yang tidak terlalu kaku namun tetap menyuplai daya lenting kuat dan proteksi telapak kaki prima.",
+        images: [
+          { src: "Images Shoes/Fly Carbon.jpg", alt: "Fly Carbon Speedster - Tampak Samping Profil" }
+          /*
+             PANDUAN POV BARU FLY CARBON:
+             { src: "Images Shoes/Fly Carbon POV 2.jpg", alt: "Fly Carbon Speedster - Tampak Atas" },
+          */
+        ],
+        colors: [
+          { name: "Speedster White / Volt", swatchClass: "color-swatch-1" }
+        ],
+        specs: {
+          category: "Tempo & Carbon Speed",
+          weight: "200 gram (Ukuran EU 42)",
+          upper: "Ultra-thin Monomesh Breathable",
+          midsole: "FlyFoam Pro + 3/4 Length Carbon Plate",
+          outsole: "Targeted Rubber Traction Pods",
+          drop: "7 mm",
+          arch: "Neutral Arch",
+          usage: "Tempo Run, 10K, Half Marathon",
+          package: "1 Pasang Sepatu BNIB, Kartu Garansi SoleStock"
+        }
+      },
+
+      // 10. SONIC SURGE VELOCITY
+      "sonic-surge-velocity": {
+        name: "Sonic Surge Velocity",
+        eyebrow: "DYNAMIC ENERGY RETURN",
+        badge: "PILIHAN - FAST PACE",
+        price: 1699000,
+        priceFormatted: "Rp 1.699.000",
+        originalPrice: "Rp 2.099.000",
+        discount: "HEMAT 19%",
+        rating: "4.7",
+        reviewsCount: 84,
+        soldCount: "Terjual 320+ pasang",
+        summary: "Sensasi akselerasi instan dari kombinasi outsole agresif dan midsole berdaya lenting sonik yang mendorong langkah maju lebih cepat dengan stabilitas putaran telapak kaki teruji.",
+        images: [
+          { src: "Images Shoes/Sonic Surge.jpg", alt: "Sonic Surge Velocity - Tampak Samping Profil" }
+          /*
+             PANDUAN POV BARU SONIC SURGE:
+             { src: "Images Shoes/Sonic Surge POV 2.jpg", alt: "Sonic Surge Velocity - Tampak Depan" },
+          */
+        ],
+        colors: [
+          { name: "Sonic White / Cyan Surge", swatchClass: "color-swatch-3" }
+        ],
+        specs: {
+          category: "Speed Road & Interval Running",
+          weight: "210 gram (Ukuran EU 42)",
+          upper: "Breathable Jacquard Weave",
+          midsole: "Sonic Surge High Rebound Compound",
+          outsole: "Durable All-Weather Road Grip",
+          drop: "8 mm",
+          arch: "Neutral Arch",
+          usage: "5K, 10K, Interval Workouts, Tempo",
+          package: "1 Pasang Sepatu BNIB, Box SoleStock, Garansi Resmi"
+        }
+      },
+
+      // 11. TERRA CARBON TRAIL X
+      "terra-carbon-trail": {
+        name: "Terra Carbon Trail X",
+        eyebrow: "ALL-TERRAIN PERFORMANCE",
+        badge: "EDISI SPESIAL TRAIL",
+        price: 2099000,
+        priceFormatted: "Rp 2.099.000",
+        originalPrice: "Rp 2.499.000",
+        discount: "HEMAT 16%",
+        rating: "5.0",
+        reviewsCount: 142,
+        soldCount: "Terjual 490+ pasang",
+        summary: "Perpaduan ketangguhan trail running dengan pelat karbon pelindung benturan batu tajam dan tapak lug dalam 5mm untuk cengkeraman maksimal di medan bebatuan, tanah, dan lumpur.",
+        images: [
+          { src: "Images Shoes/Terra Carbon.jpg", alt: "Terra Carbon Trail X - Tampak Samping Profil" }
+          /*
+             PANDUAN POV BARU TERRA CARBON:
+             { src: "Images Shoes/Terra Carbon POV 2.jpg", alt: "Terra Carbon Trail - Tampak Outsole Lug" },
+          */
+        ],
+        colors: [
+          { name: "Terra Olive / Slate Carbon", swatchClass: "color-swatch-2" }
+        ],
+        specs: {
+          category: "Trail Running & Mountain Ultra Trail",
+          weight: "265 gram (Ukuran EU 42)",
+          upper: "Ripstop Waterproof-Treated Mesh + Toe Guard",
+          midsole: "TerraFoam + Flexible Rock-Shield Carbon Plate",
+          outsole: "Vibram MegaGrip 5mm Deep Lugs",
+          drop: "6 mm",
+          arch: "Neutral to High Arch Stability",
+          usage: "Trail Run, Hiking, Mountain Marathon",
+          package: "1 Pasang Sepatu BNIB, Original Box, Garansi SoleStock"
+        }
+      },
+
+      // 12. VELOCITA CARBON ELITE
+      "velocita-carbon-elite": {
+        name: "Velocita Carbon Elite",
+        eyebrow: "ELITE CARBON RACING",
+        badge: "EDISI TURNAMEN RESMI",
+        price: 2499000,
+        priceFormatted: "Rp 2.499.000",
+        originalPrice: "Rp 2.999.000",
+        discount: "HEMAT 17%",
+        rating: "4.9",
+        reviewsCount: 167,
+        soldCount: "Terjual 610+ pasang",
+        summary: "Sepatu kompetisi kasta tertinggi yang digunakan atlet maraton profesional untuk efisiensi energi terbaik di lintasan jarak jauh. Sangat ringan dengan bantalan PEBA berdaya dorong eksplosif.",
+        images: [
+          { src: "Images Shoes/Velocita Carbon Elite.jpg", alt: "Velocita Carbon Elite - Tampak Samping Profil" }
+          /*
+             PANDUAN POV BARU VELOCITA:
+             { src: "Images Shoes/Velocita POV 2.jpg", alt: "Velocita Carbon Elite - Tampak Belakang" },
+          */
+        ],
+        colors: [
+          { name: "Elite Gold / Carbon Black", swatchClass: "color-swatch-2" }
+        ],
+        specs: {
+          category: "Elite Marathon Competition",
+          weight: "185 gram (Ukuran EU 42)",
+          upper: "AtomKnit Featherweight Aerodynamic Shell",
+          midsole: "ZoomX-Class PEBA Foam + Full Curved Carbon Spine",
+          outsole: "Laser-Carved Wet Surface Traction",
+          drop: "8 mm",
+          arch: "Neutral Arch Competition",
+          usage: "Official Marathon Race, Time Trials, PB Hunt",
+          package: "1 Pasang Sepatu BNIB, Premium Racing Bag, Garansi SoleStock"
+        }
+      }
+    };
+
+    // ALIAS MAPPING UNTUK KOMPATIBILITAS PARAMETER LAMA
+    PRODUCTS_DATA["ultra-aero-velocity-runner"] = PRODUCTS_DATA["cloudflyer-runner"];
+    PRODUCTS_DATA["turbo-kinetic-pro"] = PRODUCTS_DATA["ortuseight-hypersonic"];
+
+    // SINKRONISASI PRODUK BARU DARI DASHBOARD OWNER (soleStockCustomProducts)
+    try {
+      const storedCustom = JSON.parse(localStorage.getItem('soleStockCustomProducts') || '[]');
+      storedCustom.forEach(cp => {
+        const slug = cp.slug || cp.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        const priceNum = Number(cp.price) || 1899000;
+        const img = cp.image || 'Images Shoes/Obsidian.jpg';
+        PRODUCTS_DATA[slug] = {
+          name: cp.name,
+          eyebrow: (cp.category || "PRODUK BARU SOLESTOCK").toUpperCase(),
+          badge: "NEW ARRIVAL",
+          price: priceNum,
+          priceFormatted: 'Rp ' + priceNum.toLocaleString('id-ID'),
+          originalPrice: 'Rp ' + Math.round(priceNum * 1.15).toLocaleString('id-ID'),
+          discount: "NEW RELEASE",
+          rating: "5.0",
+          reviewsCount: 1,
+          soldCount: "Stok: " + (cp.stock || 50) + " pasang",
+          summary: cp.tech || ("Sepatu performa rilis terbaru dari SoleStock HQ dengan material inovatif dan bantalan responsif siap lomba."),
+          images: [
+            { src: img, alt: cp.name + " - Foto Resmi Katalog" },
+            { src: "Images Shoes/Obsidian.jpg", alt: "SoleStock Footwear Detail" }
+          ],
+          colors: [
+            { name: "Default Edition", swatchClass: "color-swatch-1" }
+          ],
+          specs: {
+            category: cp.category || "Running Athletic Series",
+            weight: "225 gram (Ukuran EU 42)",
+            upper: "Engineered Breathable Mesh High Durability",
+            midsole: "Superfoam Dual Density Propulsion System",
+            outsole: "Durable Rubber Traction All-Weather",
+            drop: "8 mm",
+            arch: "Neutral",
+            usage: "Road Running, Race Day & Speed Workouts",
+            package: "1 Pasang Sepatu BNIB, Exclusive SoleStock Box & Guarantee Card"
+          }
+        };
+      });
+    } catch (e) {
+      console.error("Gagal memuat produk custom di Detail Produk:", e);
+    }
+
+    // =========================================================================
+    // 1. TOAST NOTIFICATION SYSTEM
+    // =========================================================================
+    const toastContainer = document.getElementById('toastContainer');
+    const cartBadge = document.getElementById('cartBadge');
+
+    function getCartItems() {
+      try {
+        const data = localStorage.getItem('solestock_cart');
+        return data ? JSON.parse(data) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCartItems(items) {
+      try {
+        localStorage.setItem('solestock_cart', JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    function updateCartBadge() {
+      if (!cartBadge) return;
+      const items = getCartItems();
+      const total = items.reduce((sum, it) => sum + (it.qty || 1), 0);
+      cartBadge.textContent = total;
+      cartBadge.setAttribute('data-count', total);
+      cartBadge.style.display = total > 0 ? 'flex' : 'none';
+    }
+
+    // Inisialisasi badge saat halaman dimuat
+    updateCartBadge();
+
+    function showToast(title, message) {
+      if (!toastContainer) return;
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `
+        <div class="toast-icon">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+        </div>
+        <div class="toast-content">
+          <div class="toast-title">${title}</div>
+          <div class="toast-message">${message}</div>
+        </div>
+      `;
+
+      toastContainer.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.add('show'));
+
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => {
+          if (toast.parentNode) toast.parentNode.removeChild(toast);
+        }, 300);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 2. DYNAMIC PRODUCT LOADER & POV GALLERY SYSTEM
+    // =========================================================================
+    const mainProductImg = document.getElementById('mainProductImg');
+    const mainImageWrap = document.getElementById('mainImageWrap');
+    const galleryThumbnails = document.getElementById('galleryThumbnails');
+    const galleryPrevBtn = document.getElementById('galleryPrevBtn');
+    const galleryNextBtn = document.getElementById('galleryNextBtn');
+    const galleryZoomBtn = document.getElementById('galleryZoomBtn');
+    const zoomModal = document.getElementById('zoomModal');
+    const zoomModalImg = document.getElementById('zoomModalImg');
+    const zoomCloseBtn = document.getElementById('zoomCloseBtn');
+
+    let currentGalleryIndex = 0;
+    let galleryList = [];
+    let currentProductName = "Sepatu SoleStock";
+    let currentColor = "Standard";
+    let currentSize = "41";
+    let currentProductObj = null;
+
+    function setGalleryImage(index, animate = false) {
+      if (!galleryList || galleryList.length === 0) return;
+      if (index < 0) {
+        currentGalleryIndex = galleryList.length - 1;
+      } else if (index >= galleryList.length) {
+        currentGalleryIndex = 0;
+      } else {
+        currentGalleryIndex = index;
+      }
+
+      const nextSrc = galleryList[currentGalleryIndex];
+
+      if (mainProductImg) {
+        if (animate) {
+          mainProductImg.style.opacity = '0';
+          setTimeout(() => {
+            mainProductImg.src = nextSrc;
+            mainProductImg.style.opacity = '1';
+          }, 80);
+        } else {
+          mainProductImg.src = nextSrc;
+          mainProductImg.style.opacity = '1';
+        }
+      }
+
+      const thumbs = galleryThumbnails.querySelectorAll('.thumb-item');
+      thumbs.forEach((thumb, i) => {
+        thumb.classList.toggle('active', i === currentGalleryIndex);
+      });
+
+      if (zoomModalImg) {
+        zoomModalImg.src = nextSrc;
+      }
+    }
+
+    function initProductPage() {
+      // Ambil parameter produk dari URL (?produk=slug)
+      const urlParams = new URLSearchParams(window.location.search);
+      const productSlug = urlParams.get('produk') || 'cloudflyer-runner';
+      const product = PRODUCTS_DATA[productSlug] || PRODUCTS_DATA['cloudflyer-runner'];
+
+      currentProductObj = product;
+      currentProductName = product.name;
+
+      // Update Judul Halaman & Breadcrumb
+      document.title = `${product.name} - SoleStock Athletic Gear`;
+      const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
+      if (breadcrumbCurrent) breadcrumbCurrent.textContent = product.name;
+
+      // Update Panel Informasi Produk
+      const galleryBadge = document.getElementById('galleryBadge');
+      if (galleryBadge) galleryBadge.textContent = product.badge;
+
+      const productEyebrow = document.getElementById('productEyebrow');
+      if (productEyebrow) productEyebrow.textContent = product.eyebrow;
+
+      const productTitle = document.getElementById('productTitle');
+      if (productTitle) productTitle.textContent = product.name;
+
+      const productRatingScore = document.getElementById('productRatingScore');
+      if (productRatingScore) productRatingScore.textContent = product.rating;
+
+      const productReviewCount = document.getElementById('productReviewCount');
+      if (productReviewCount) productReviewCount.textContent = product.reviewsCount;
+
+      const productSoldBadge = document.getElementById('productSoldBadge');
+      if (productSoldBadge) productSoldBadge.textContent = product.soldCount;
+
+      const productPriceNow = document.getElementById('productPriceNow');
+      if (productPriceNow) productPriceNow.textContent = product.priceFormatted;
+
+      const productPriceBefore = document.getElementById('productPriceBefore');
+      if (productPriceBefore) productPriceBefore.textContent = product.originalPrice;
+
+      const productDiscount = document.getElementById('productDiscount');
+      if (productDiscount) productDiscount.textContent = product.discount;
+
+      const productSummary = document.getElementById('productSummary');
+      if (productSummary) productSummary.textContent = product.summary;
+
+      // Render Galeri POV & Thumbnails Dinamis
+      galleryList = product.images.map(img => img.src);
+      galleryThumbnails.innerHTML = '';
+
+      product.images.forEach((imgObj, idx) => {
+        const thumb = document.createElement('div');
+        thumb.className = `thumb-item ${idx === 0 ? 'active' : ''}`;
+        thumb.setAttribute('data-src', imgObj.src);
+        thumb.setAttribute('data-index', idx);
+        thumb.setAttribute('title', imgObj.alt || `${product.name} POV ${idx + 1}`);
+        thumb.innerHTML = `<img src="${imgObj.src}" alt="${imgObj.alt || product.name}">`;
+
+        thumb.addEventListener('click', () => {
+          setGalleryImage(idx, true);
+        });
+
+        galleryThumbnails.appendChild(thumb);
+      });
+
+      // Tampilkan foto pertama
+      currentGalleryIndex = 0;
+      setGalleryImage(0, false);
+
+      // Render Pilihan Warna Dinamis
+      const colorOptionsWrap = document.getElementById('colorOptions');
+      const selectedColorName = document.getElementById('selectedColorName');
+
+      if (colorOptionsWrap && product.colors && product.colors.length > 0) {
+        colorOptionsWrap.innerHTML = '';
+        currentColor = product.colors[0].name;
+        if (selectedColorName) selectedColorName.textContent = currentColor;
+
+        product.colors.forEach((col, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `color-option ${idx === 0 ? 'active' : ''}`;
+          btn.setAttribute('data-color', col.name);
+          btn.setAttribute('title', col.name);
+          btn.setAttribute('aria-label', `Pilih warna ${col.name}`);
+          btn.innerHTML = `<span class="color-dot-inner ${col.swatchClass}"></span>`;
+
+          btn.addEventListener('click', function() {
+            colorOptionsWrap.querySelectorAll('.color-option').forEach(o => o.classList.remove('active'));
+            this.classList.add('active');
+            currentColor = col.name;
+            if (selectedColorName) selectedColorName.textContent = currentColor;
+          });
+
+          colorOptionsWrap.appendChild(btn);
+        });
+      }
+
+      // Update Tabel Spesifikasi Dinamis
+      if (product.specs) {
+        const specCategory = document.getElementById('specCategory');
+        if (specCategory) specCategory.textContent = product.specs.category;
+
+        const specWeight = document.getElementById('specWeight');
+        if (specWeight) specWeight.textContent = product.specs.weight;
+
+        const specUpper = document.getElementById('specUpper');
+        if (specUpper) specUpper.textContent = product.specs.upper;
+
+        const specMidsole = document.getElementById('specMidsole');
+        if (specMidsole) specMidsole.textContent = product.specs.midsole;
+
+        const specOutsole = document.getElementById('specOutsole');
+        if (specOutsole) specOutsole.textContent = product.specs.outsole;
+
+        const specDrop = document.getElementById('specDrop');
+        if (specDrop) specDrop.textContent = product.specs.drop;
+
+        const specArch = document.getElementById('specArch');
+        if (specArch) specArch.textContent = product.specs.arch;
+
+        const specUsage = document.getElementById('specUsage');
+        if (specUsage) specUsage.textContent = product.specs.usage;
+
+        const specPackage = document.getElementById('specPackage');
+        if (specPackage && product.specs.package) specPackage.textContent = product.specs.package;
+      }
+    }
+
+    // Jalankan inisialisasi halaman saat dokumen selesai dimuat
+    initProductPage();
+
+    // Gallery Prev / Next Arrows
+    if (galleryPrevBtn) {
+      galleryPrevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setGalleryImage(currentGalleryIndex - 1, true);
+      });
+    }
+
+    if (galleryNextBtn) {
+      galleryNextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setGalleryImage(currentGalleryIndex + 1, true);
+      });
+    }
+
+    // Zoom Lightbox
+    function openZoomModal() {
+      if (zoomModal && zoomModalImg && mainProductImg) {
+        zoomModalImg.src = mainProductImg.src;
+        zoomModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeZoomModal() {
+      if (zoomModal) {
+        zoomModal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    if (galleryZoomBtn) galleryZoomBtn.addEventListener('click', openZoomModal);
+    if (mainImageWrap) mainImageWrap.addEventListener('click', openZoomModal);
+    if (zoomCloseBtn) zoomCloseBtn.addEventListener('click', closeZoomModal);
+    if (zoomModal) {
+      zoomModal.addEventListener('click', (e) => {
+        if (e.target === zoomModal) closeZoomModal();
+      });
+    }
+
+    // =========================================================================
+    // 3. SIZE SELECTOR & SIZE GUIDE
+    // =========================================================================
+    const sizeBtns = document.querySelectorAll('.size-btn');
+    const selectedSizeVal = document.getElementById('selectedSizeVal');
+
+    sizeBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        if (this.disabled || this.classList.contains('disabled')) {
+          showToast('Stok Habis', 'Mohon maaf, ukuran 42 untuk seri ini sedang habis stok.');
+          return;
+        }
+        sizeBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        currentSize = this.getAttribute('data-size');
+        if (selectedSizeVal) selectedSizeVal.textContent = currentSize;
+      });
+    });
+
+    const sizeGuideBtn = document.getElementById('sizeGuideBtn');
+    const sizeGuideModal = document.getElementById('sizeGuideModal');
+    const sizeGuideCloseBtn = document.getElementById('sizeGuideCloseBtn');
+    const footerSizeGuideLink = document.getElementById('footerSizeGuideLink');
+
+    function openSizeGuide(e) {
+      if (e) e.preventDefault();
+      if (sizeGuideModal) {
+        sizeGuideModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeSizeGuide() {
+      if (sizeGuideModal) {
+        sizeGuideModal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    if (sizeGuideBtn) sizeGuideBtn.addEventListener('click', openSizeGuide);
+    if (footerSizeGuideLink) footerSizeGuideLink.addEventListener('click', openSizeGuide);
+    if (sizeGuideCloseBtn) sizeGuideCloseBtn.addEventListener('click', closeSizeGuide);
+    if (sizeGuideModal) {
+      sizeGuideModal.addEventListener('click', (e) => {
+        if (e.target === sizeGuideModal) closeSizeGuide();
+      });
+    }
+
+    // =========================================================================
+    // 4. QUANTITY STEPPER
+    // =========================================================================
+    const qtyInput = document.getElementById('qtyInput');
+    const qtyMinus = document.getElementById('qtyMinus');
+    const qtyPlus = document.getElementById('qtyPlus');
+    const maxQty = 12;
+
+    if (qtyMinus && qtyInput) {
+      qtyMinus.addEventListener('click', () => {
+        let val = parseInt(qtyInput.value, 10) || 1;
+        if (val > 1) qtyInput.value = val - 1;
+      });
+    }
+
+    if (qtyPlus && qtyInput) {
+      qtyPlus.addEventListener('click', () => {
+        let val = parseInt(qtyInput.value, 10) || 1;
+        if (val < maxQty) {
+          qtyInput.value = val + 1;
+        } else {
+          showToast('Batas Maksimum', `Maksimum pembelian per transaksi adalah ${maxQty} pasang.`);
+        }
+      });
+    }
+
+    // ===== AUTH & GUEST MODE CONTROLLER =====
+    function isUserLoggedIn() {
+      try {
+        if (localStorage.getItem('soleStockRole') === 'owner') return true;
+        const raw = localStorage.getItem('soleStockUser') || localStorage.getItem('solestock_user');
+        if (!raw) return false;
+        if (raw === 'true' || raw === '1') return true;
+        if (raw === 'false' || raw === '0') return false;
+        const user = JSON.parse(raw);
+        if (typeof user === 'boolean') return user;
+        return !!(user && (user.loggedIn === true || user.loggedIn === 'true' || user.email));
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function openGuestModal(redirectUrl) {
+      const target = redirectUrl || window.location.href;
+      const modal = document.getElementById('guestAuthModal');
+      const loginLink = document.getElementById('modalLoginBtn');
+      const regLink = document.getElementById('modalRegisterBtn');
+      if (loginLink) loginLink.href = `Login.html?redirect=${encodeURIComponent(target)}`;
+      if (regLink) regLink.href = `Register.html?redirect=${encodeURIComponent(target)}`;
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeGuestModal() {
+      const modal = document.getElementById('guestAuthModal');
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    const closeGuestModalBtn = document.getElementById('closeGuestModalBtn');
+    const modalContinueBtn = document.getElementById('modalContinueBtn');
+    const guestAuthModal = document.getElementById('guestAuthModal');
+    if (closeGuestModalBtn) closeGuestModalBtn.addEventListener('click', closeGuestModal);
+    if (modalContinueBtn) modalContinueBtn.addEventListener('click', closeGuestModal);
+    if (guestAuthModal) {
+      guestAuthModal.addEventListener('click', (e) => {
+        if (e.target === guestAuthModal) closeGuestModal();
+      });
+    }
+
+    // Helper Logout untuk pengujian
+    window.logoutSoleStockUser = function() {
+      localStorage.removeItem('soleStockUser');
+      localStorage.removeItem('solestock_user');
+      showToast('Logout Berhasil', 'Anda telah kembali ke status Tamu (Guest).');
+      setTimeout(() => location.reload(), 600);
+    };
+
+    // Sinkronisasi Profile Navbar
+    function setupDetailProfileNav() {
+      const navProfileBtn = document.getElementById('navProfileBtn');
+      const navProfileText = document.getElementById('navProfileText');
+      if (!navProfileBtn) return;
+
+      const isOwner = localStorage.getItem('soleStockRole') === 'owner';
+      if (isOwner) {
+        if (navProfileText) navProfileText.textContent = 'Owner';
+        navProfileBtn.href = 'Owner.html';
+        navProfileBtn.setAttribute('title', 'Dashboard Owner SoleStock HQ');
+        navProfileBtn.onclick = null;
+        return;
+      }
+
+      if (isUserLoggedIn()) {
+        try {
+          const raw = localStorage.getItem('soleStockUser') || localStorage.getItem('solestock_user');
+          let userData = { name: 'Member' };
+          if (raw && raw !== 'true' && raw !== '1') {
+            try { userData = JSON.parse(raw); } catch (e) {}
+          }
+          const userName = userData.name || (userData.email ? userData.email.split('@')[0] : 'Member');
+          if (navProfileText) navProfileText.textContent = userName.split(' ')[0];
+          navProfileBtn.href = 'profile.html';
+          navProfileBtn.setAttribute('title', `Akun: ${userName} (Buka Profil)`);
+          navProfileBtn.onclick = null;
+        } catch (e) {}
+      } else {
+        if (navProfileText) navProfileText.textContent = 'Profile';
+        navProfileBtn.href = 'Login.html';
+        navProfileBtn.setAttribute('title', 'Masuk ke Akun Anda');
+        navProfileBtn.onclick = null;
+      }
+    }
+    setupDetailProfileNav();
+
+    // Intercept Link Cart di Header jika belum login
+    const detailHeaderCartBtn = document.querySelector('a[href="Checkout.html"].action-btn');
+    if (detailHeaderCartBtn) {
+      detailHeaderCartBtn.addEventListener('click', function(e) {
+        if (!isUserLoggedIn()) {
+          e.preventDefault();
+          openGuestModal('Checkout.html');
+        }
+      });
+    }
+
+    // =========================================================================
+    // 5. ADD TO CART & WISHLIST
+    // =========================================================================
+    const addToCartBtn = document.getElementById('addToCartBtn');
+    const wishlistBtn = document.getElementById('wishlistBtn');
+
+    if (addToCartBtn) {
+      addToCartBtn.addEventListener('click', () => {
+        // Validasi Status Tamu: Jika belum login, tahan aksi dan munculkan Pop-Up
+        if (!isUserLoggedIn()) {
+          openGuestModal(window.location.href);
+          return;
+        }
+
+        const qty = parseInt(qtyInput.value, 10) || 1;
+
+        // Simpan ke localStorage cart untuk halaman Checkout
+        try {
+          let currentCart = getCartItems();
+
+          const rawPrice = (currentProductObj && currentProductObj.priceFormatted)
+            ? parseInt(currentProductObj.priceFormatted.replace(/[^0-9]/g, ''), 10)
+            : 1499000;
+          const imgPath = (currentProductObj && currentProductObj.images && currentProductObj.images[0])
+            ? currentProductObj.images[0].src
+            : 'Images Shoes/Cloudflyer.png';
+
+          const itemIndex = currentCart.findIndex(item => item.name === currentProductName && item.variant.includes(currentSize));
+          if (itemIndex > -1) {
+            currentCart[itemIndex].qty = (currentCart[itemIndex].qty || 1) + qty;
+          } else {
+            currentCart.push({
+              id: (currentProductObj ? currentProductObj.name.toLowerCase().replace(/[^a-z0-9]/g, '-') : 'product') + '-' + currentSize,
+              name: currentProductName,
+              variant: `Ukuran ${currentSize} • ${currentColor}`,
+              price: rawPrice || 1499000,
+              qty: qty,
+              image: imgPath
+            });
+          }
+          saveCartItems(currentCart);
+        } catch (e) {}
+
+        updateCartBadge();
+        if (cartBadge) {
+          cartBadge.classList.add('bump');
+          setTimeout(() => cartBadge.classList.remove('bump'), 220);
+        }
+
+        showToast('Berhasil Ditambahkan!', `${qty}x ${currentProductName} (Ukuran ${currentSize}, ${currentColor}) telah masuk ke keranjang.`);
+      });
+    }
+
+    if (wishlistBtn) {
+      wishlistBtn.addEventListener('click', function() {
+        const isActive = this.classList.toggle('active');
+        if (isActive) {
+          showToast('Wishlist', `${currentProductName} disimpan ke daftar keinginan Anda.`);
+        } else {
+          showToast('Wishlist', `${currentProductName} dihapus dari daftar keinginan.`);
+        }
+      });
+    }
+
+    // Tombol Keranjang pada Kartu Produk Rekomendasi
+    document.querySelectorAll('.related-grid .cart-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        if (!isUserLoggedIn()) {
+          openGuestModal(window.location.href);
+          return;
+        }
+
+        const card = this.closest('.product-card');
+        const title = card ? card.getAttribute('data-title') : 'Produk Rekomendasi';
+        const imgEl = card ? card.querySelector('.product-img img') : null;
+        const imgSrc = imgEl ? imgEl.getAttribute('src') : 'Images Shoes/Cloudflyer.png';
+        const priceEl = card ? card.querySelector('.product-price strong') : null;
+        const rawPrice = priceEl ? parseInt(priceEl.textContent.replace(/[^0-9]/g, ''), 10) : 1799000;
+        const slug = title.toLowerCase().replace(/[^a-z0-9]/g, '-');
+
+        const currentCart = getCartItems();
+        const existingIdx = currentCart.findIndex(it => it.name === title);
+        if (existingIdx > -1) {
+          currentCart[existingIdx].qty = (currentCart[existingIdx].qty || 1) + 1;
+        } else {
+          currentCart.push({
+            id: slug,
+            name: title,
+            variant: 'Ukuran 42 • Standard',
+            price: rawPrice || 1799000,
+            qty: 1,
+            image: imgSrc
+          });
+        }
+        saveCartItems(currentCart);
+
+        updateCartBadge();
+        if (cartBadge) {
+          cartBadge.classList.add('bump');
+          setTimeout(() => cartBadge.classList.remove('bump'), 220);
+        }
+        showToast('Berhasil Ditambahkan!', `${title} telah masuk ke keranjang belanja.`);
+      });
+    });
+
+    // =========================================================================
+    // 6. TABS SWITCHING
+    // =========================================================================
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanes = document.querySelectorAll('.tab-pane');
+    const reviewLinkTrigger = document.getElementById('reviewLinkTrigger');
+
+    function switchTab(targetTabId) {
+      tabBtns.forEach(btn => {
+        const isTarget = btn.getAttribute('data-tab') === targetTabId;
+        btn.classList.toggle('active', isTarget);
+        btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+      });
+
+      tabPanes.forEach(pane => {
+        pane.classList.toggle('active', pane.id === targetTabId);
+      });
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const tabId = this.getAttribute('data-tab');
+        switchTab(tabId);
+      });
+    });
+
+    if (reviewLinkTrigger) {
+      reviewLinkTrigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        switchTab('tab-reviews');
+        const tabSection = document.getElementById('productTabs');
+        if (tabSection) {
+          tabSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
+
+    // Keyboard ESC to close modals
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeZoomModal();
+        closeSizeGuide();
+        closeGuestModal();
+      }
+    });
+    // ==========================================
+    // SOLESTOCK SEARCH HISTORY MANAGER
+    // ==========================================
+    const SearchHistory = {
+      STORAGE_KEY: 'solestock_search_history',
+      MAX_ITEMS: 6,
+
+      getItems() {
+        try {
+          const data = localStorage.getItem(this.STORAGE_KEY);
+          return data ? JSON.parse(data) : [];
+        } catch (e) {
+          return [];
+        }
+      },
+
+      save(keyword) {
+        const q = (keyword || '').trim();
+        if (!q || q.length < 2) return;
+        let items = this.getItems();
+        items = items.filter(item => item.toLowerCase() !== q.toLowerCase());
+        items.unshift(q);
+        if (items.length > this.MAX_ITEMS) items = items.slice(0, this.MAX_ITEMS);
+        try {
+          localStorage.setItem(this.STORAGE_KEY, JSON.stringify(items));
+        } catch (e) {}
+      },
+
+      remove(keyword) {
+        let items = this.getItems();
+        items = items.filter(item => item.toLowerCase() !== (keyword || '').toLowerCase());
+        try {
+          localStorage.setItem(this.STORAGE_KEY, JSON.stringify(items));
+        } catch (e) {}
+      },
+
+      clear() {
+        try {
+          localStorage.removeItem(this.STORAGE_KEY);
+        } catch (e) {}
+      },
+
+      init(formSelector = '.search', inputSelector = 'input[type="search"]') {
+        const forms = document.querySelectorAll(formSelector);
+        forms.forEach(form => {
+          const input = form.querySelector(inputSelector);
+          if (!input) return;
+
+          let dropdown = form.querySelector('.search-history-dropdown');
+          if (!dropdown) {
+            dropdown = document.createElement('div');
+            dropdown.className = 'search-history-dropdown';
+            form.appendChild(dropdown);
+          }
+
+          const renderDropdown = () => {
+            const history = this.getItems();
+            if (history.length === 0) {
+              dropdown.innerHTML = `
+                <div class="search-history-header">
+                  <span class="search-history-title">Riwayat Pencarian</span>
+                </div>
+                <div class="search-history-empty">Belum ada riwayat pencarian</div>
+              `;
+              return false;
+            }
+
+            let listHtml = '';
+            history.forEach(item => {
+              const safeItem = item.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+              listHtml += `
+                <li class="search-history-item" data-query="${safeItem}">
+                  <div class="search-history-item-left">
+                    <span class="search-history-icon">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                      </svg>
+                    </span>
+                    <span class="search-history-text">${safeItem}</span>
+                  </div>
+                  <button type="button" class="search-history-remove-btn" title="Hapus riwayat" data-remove="${safeItem}">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                  </button>
+                </li>
+              `;
+            });
+
+            dropdown.innerHTML = `
+              <div class="search-history-header">
+                <span class="search-history-title">Riwayat Pencarian</span>
+                <button type="button" class="search-history-clear-all" id="clearAllSearchHistoryBtn">Hapus Riwayat</button>
+              </div>
+              <ul class="search-history-list">
+                ${listHtml}
+              </ul>
+            `;
+
+            dropdown.querySelectorAll('.search-history-item').forEach(li => {
+              li.addEventListener('click', (e) => {
+                if (e.target.closest('.search-history-remove-btn')) return;
+                const q = li.getAttribute('data-query');
+                input.value = q;
+                SearchHistory.save(q);
+                dropdown.classList.remove('active');
+                window.location.href = 'Search.html?q=' + encodeURIComponent(q);
+              });
+            });
+
+            dropdown.querySelectorAll('.search-history-remove-btn').forEach(btn => {
+              btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const q = btn.getAttribute('data-remove');
+                SearchHistory.remove(q);
+                const stillHas = renderDropdown();
+                if (!stillHas) dropdown.classList.remove('active');
+              });
+            });
+
+            const clearBtn = dropdown.querySelector('#clearAllSearchHistoryBtn');
+            if (clearBtn) {
+              clearBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                SearchHistory.clear();
+                renderDropdown();
+                dropdown.classList.remove('active');
+              });
+            }
+
+            return true;
+          };
+
+          const showDropdown = () => {
+            const hasItems = renderDropdown();
+            if (hasItems) dropdown.classList.add('active');
+            else dropdown.classList.remove('active');
+          };
+
+          input.addEventListener('focus', showDropdown);
+          input.addEventListener('click', showDropdown);
+
+          document.addEventListener('click', (e) => {
+            if (!form.contains(e.target)) dropdown.classList.remove('active');
+          });
+
+          input.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') dropdown.classList.remove('active');
+          });
+        });
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      SearchHistory.init();
+    });
+  </script>
+
+</body>
+</html>
